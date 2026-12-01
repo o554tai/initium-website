@@ -39,6 +39,10 @@ from auth import (
     delete_team_key,
     list_team_keys,
     record_usage,
+    login_supabase,
+    logout_supabase,
+    refresh_supabase_token,
+    agent_name_from_user,
 )
 import db
 from seedance import (
@@ -304,7 +308,9 @@ def api_generate():
         jobs[job_id] = job
         _save_jobs()
 
-    record_usage(request.headers.get("X-API-Key").strip())
+    legacy_key = request.headers.get("X-API-Key", "").strip()
+    if legacy_key:
+        record_usage(legacy_key)
 
     return jsonify({"job": job}), 202
 
@@ -386,7 +392,9 @@ def api_generate_image():
         jobs[job_id] = job
         _save_jobs()
 
-    record_usage(request.headers.get("X-API-Key").strip())
+    legacy_key = request.headers.get("X-API-Key", "").strip()
+    if legacy_key:
+        record_usage(legacy_key)
     return jsonify({"job": job}), 202
 
 
@@ -474,10 +482,69 @@ def api_list_jobs():
     return jsonify({"jobs": sorted(user_jobs, key=lambda x: x["created_at"], reverse=True)})
 
 
+# ─────────────────────────────────────────────────────────
+# AUTHENTICATION (Supabase Auth + legacy API key fallback)
+# ─────────────────────────────────────────────────────────
+
+@app.route("/api/auth/login", methods=["POST"])
+def api_auth_login():
+    """Sign in with Supabase email/password. Returns access_token."""
+    data = request.get_json(force=True) or {}
+    email = data.get("email", "").strip().lower()
+    password = data.get("password", "")
+    if not email or not password:
+        return jsonify({"error": "Email and password required"}), 400
+
+    result = login_supabase(email, password)
+    if not result:
+        return jsonify({"error": "Invalid email or password"}), 401
+
+    user = result.get("user", {})
+    return jsonify({
+        "access_token": result.get("access_token"),
+        "refresh_token": result.get("refresh_token"),
+        "expires_at": result.get("expires_at"),
+        "user": {
+            "id": user.get("id"),
+            "email": user.get("email"),
+            "name": agent_name_from_user(user),
+        },
+    })
+
+
+@app.route("/api/auth/refresh", methods=["POST"])
+def api_auth_refresh():
+    """Refresh a Supabase session."""
+    data = request.get_json(force=True) or {}
+    refresh_token = data.get("refresh_token", "").strip()
+    if not refresh_token:
+        return jsonify({"error": "Refresh token required"}), 400
+
+    result = refresh_supabase_token(refresh_token)
+    if not result:
+        return jsonify({"error": "Invalid or expired refresh token"}), 401
+
+    return jsonify({
+        "access_token": result.get("access_token"),
+        "refresh_token": result.get("refresh_token"),
+        "expires_at": result.get("expires_at"),
+    })
+
+
+@app.route("/api/auth/logout", methods=["POST"])
+def api_auth_logout():
+    """Sign out the current Supabase session."""
+    auth_header = request.headers.get("Authorization", "")
+    token = auth_header[7:].strip() if auth_header.startswith("Bearer ") else ""
+    if token:
+        logout_supabase(token)
+    return jsonify({"message": "Logged out"})
+
+
 @app.route("/api/me", methods=["GET"])
 @require_api_key
 def api_me():
-    """Return current key info."""
+    """Return current authenticated agent info."""
     return jsonify({"key": request.api_key_entry})
 
 

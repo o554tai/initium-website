@@ -520,19 +520,13 @@
 
         <!-- Auth Gate -->
         <div class="auth-gate" id="authGate">
-            <h2>🔐 Enter Access Key</h2>
-            <p>Get your key from the team admin to unlock the studio.</p>
-            <div class="input-group">
-                <label>API Key</label>
-                <input type="text" id="apiKeyInput" placeholder="initium-xxxxxxxx..."
-                    autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-                    onkeydown="if(event.key==='Enter')login()">
-                <p style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;">
-                    ℹ️ Tip: If Safari autofills an old key, clear the field and paste the current one.</p>
-            </div>
-            <button class="btn btn-primary" onclick="login()" id="loginBtn" style="width:100%;">
-                Unlock Studio
-            </button>
+            <h2>🔐 Studio Access</h2>
+            <p>Sign in through Agent Hub to unlock the studio.</p>
+            <a href="/agent-hub.html" class="btn btn-primary" style="width:100%;display:inline-block;text-align:center;text-decoration:none;">
+                Open Agent Hub
+            </a>
+            <p style="font-size:0.75rem;color:var(--text-muted);margin-top:12px;">
+                If you just signed in, refresh this page.</p>
         </div>
 
         <!-- Studio -->
@@ -953,46 +947,33 @@
 
     <script>
     const API_BASE = 'https://initium-video-studio.onrender.com';
-    let apiKey = localStorage.getItem('initium_api_key') || '';
+    let accessToken = localStorage.getItem('initium_access_token') || '';
     let mediaList = [];
     let pollInterval = null;
 
     // ── Auth ──
-    async function login() {
-        const key = document.getElementById('apiKeyInput').value.trim();
-        if (!key) return toast('Please enter your API key', 'error');
-
-        const btn = document.getElementById('loginBtn');
-        btn.disabled = true; btn.textContent = 'Checking...';
-
+    async function loginWithToken() {
+        if (!accessToken) return;
         try {
             const res = await fetch(`${API_BASE}/api/me`, {
-                headers: { 'X-API-Key': key }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
-            if (!res.ok) throw new Error('Invalid key');
+            if (!res.ok) throw new Error('Invalid token');
             const data = await res.json();
-
-            apiKey = key;
-            localStorage.setItem('initium_api_key', apiKey);
             document.getElementById('userName').textContent = data.key.name;
             enterStudio();
             toast(`Welcome, ${data.key.name}!`, 'success');
             loadJobs(); loadAdLaunchStatus(); loadAdPackages();
         } catch (e) {
-            let msg = 'Key not recognised. Ask admin for a current key.';
-            if (e.name === 'TypeError' || e.message.includes('fetch')) {
-                msg = 'Can\'t reach the server. Check your internet or try again in a moment.';
-            }
-            toast(msg, 'error');
-            console.error('Login error:', e);
-        } finally {
-            btn.disabled = false; btn.textContent = 'Unlock Studio';
+            console.error('Studio auto-login failed:', e);
         }
     }
 
     function logout() {
-        apiKey = '';
-        localStorage.removeItem('initium_api_key');
+        accessToken = '';
+        localStorage.removeItem('initium_access_token');
+        localStorage.removeItem('initium_refresh_token');
+        localStorage.removeItem('initium_agent_name');
         location.reload();
     }
 
@@ -1112,7 +1093,7 @@
 
         fetch(`${API_BASE}/api/upload`, {
             method: 'POST',
-            headers: { 'X-API-Key': apiKey },
+            headers: { 'Authorization': `Bearer ${accessToken}` },
             body: formData
         })
         .then(r => {
@@ -1252,7 +1233,7 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-API-Key': apiKey
+                    'Authorization': `Bearer ${accessToken}`
                 },
                 body: JSON.stringify({ duration })
             });
@@ -1290,7 +1271,7 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-API-Key': apiKey
+                    'Authorization': `Bearer ${accessToken}`
                 },
                 body: JSON.stringify({
                     prompt,
@@ -1337,7 +1318,7 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-API-Key': apiKey
+                    'Authorization': `Bearer ${accessToken}`
                 },
                 body: JSON.stringify({
                     prompt,
@@ -1364,7 +1345,7 @@
     async function loadJobs() {
         try {
             const res = await fetch(`${API_BASE}/api/jobs`, {
-                headers: { 'X-API-Key': apiKey }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             if (!res.ok) return;
             const data = await res.json();
@@ -1500,7 +1481,7 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-API-Key': apiKey
+                    'Authorization': `Bearer ${accessToken}`
                 },
                 body: JSON.stringify({ description, mode })
             });
@@ -1526,7 +1507,7 @@
         statusEl.querySelector('.dot').style.animation = 'pulse 1.2s ease-in-out infinite';
         try {
             const res = await fetch(`${API_BASE}/api/me`, {
-                headers: { 'X-API-Key': apiKey || 'test' }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             if (res.status === 401 || res.status === 200) {
                 statusEl.classList.add('connected');
@@ -1576,7 +1557,7 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-API-Key': apiKey
+                    'Authorization': `Bearer ${accessToken}`
                 },
                 body: JSON.stringify({ url, name, district, badge, notes })
             });
@@ -1602,7 +1583,7 @@
     async function loadTours() {
         try {
             const res = await fetch(`${API_BASE}/api/tours`, {
-                headers: { 'X-API-Key': apiKey }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             if (!res.ok) return;
             const data = await res.json();
@@ -1697,7 +1678,7 @@
         try {
             const res = await fetch(`${API_BASE}/api/tours/${tourId}`, {
                 method: 'DELETE',
-                headers: { 'X-API-Key': apiKey }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             if (!res.ok) throw new Error('Delete failed');
             toast('Tour deleted', 'success');
@@ -1711,7 +1692,7 @@
     async function loadAdLaunchStatus() {
         try {
             const res = await fetch(`${API_BASE}/api/my/ad-launch/status`, {
-                headers: { 'X-API-Key': apiKey }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             const data = await res.json();
             const statusEl = document.getElementById('adConnectStatus');
@@ -1749,7 +1730,7 @@
         try {
             const res = await fetch(`${API_BASE}/api/my/ad-launch/disconnect`, {
                 method: 'DELETE',
-                headers: { 'X-API-Key': apiKey }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             if (!res.ok) throw new Error('Disconnect failed');
             toast('Meta Ads account disconnected', 'success');
@@ -1782,7 +1763,7 @@
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-API-Key': apiKey
+                    'Authorization': `Bearer ${accessToken}`
                 },
                 body: JSON.stringify(payload)
             });
@@ -1876,7 +1857,7 @@
     async function loadAdPackages() {
         try {
             const res = await fetch(`${API_BASE}/api/my/ad-launch/packages`, {
-                headers: { 'X-API-Key': apiKey }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             if (!res.ok) return;
             const data = await res.json();
@@ -1914,7 +1895,7 @@
     async function loadAdPackageIntoForm(id) {
         try {
             const res = await fetch(`${API_BASE}/api/my/ad-launch/packages/${id}`, {
-                headers: { 'X-API-Key': apiKey }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             if (!res.ok) throw new Error('Failed to load package');
             const data = await res.json();
@@ -1936,7 +1917,7 @@
         try {
             const res = await fetch(`${API_BASE}/api/my/ad-launch/packages/${id}`, {
                 method: 'DELETE',
-                headers: { 'X-API-Key': apiKey }
+                headers: { 'Authorization': `Bearer ${accessToken}` }
             });
             if (!res.ok) throw new Error('Delete failed');
             toast('Package deleted', 'success');
@@ -1948,9 +1929,9 @@
     loadPricing();
     handlePaymentReturn();
     checkHealth();
-    if (apiKey) {
-        // Auto-login if key stored
-        fetch(`${API_BASE}/api/me`, { headers: { 'X-API-Key': apiKey } })
+    if (accessToken) {
+        // Auto-login if token stored (set by Agent Hub)
+        fetch(`${API_BASE}/api/me`, { headers: { 'Authorization': `Bearer ${accessToken}` } })
             .then(r => r.ok ? r.json() : Promise.reject())
             .then(d => {
                 document.getElementById('userName').textContent = d.key.name;
@@ -1958,7 +1939,8 @@
             })
             .catch((e) => {
                 console.error('Auto-login failed:', e);
-                localStorage.removeItem('initium_api_key');
+                localStorage.removeItem('initium_access_token');
+                localStorage.removeItem('initium_refresh_token');
             });
     } else {
         updatePriceLabel();
