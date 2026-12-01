@@ -84,6 +84,60 @@
   }
   </script>
 
+  <style>
+    .testimonials-section {
+      padding: var(--space-20) var(--page-pad-x);
+      background: var(--surface-warm);
+    }
+    .testimonials-section .section-content {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto var(--space-12);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-7);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .testimonial-stars {
+      color: var(--accent);
+      font-size: var(--text-lg);
+      letter-spacing: 2px;
+      margin-bottom: var(--space-4);
+    }
+    .testimonial-quote {
+      font-size: var(--text-base);
+      line-height: 1.65;
+      color: var(--text-primary);
+      margin-bottom: var(--space-5);
+    }
+    .testimonial-author {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .testimonials-cta {
+      text-align: center;
+      margin-top: var(--space-10);
+    }
+    @media (max-width: 900px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
   </head>
 <body>
 
@@ -101,6 +155,7 @@
       <a href="calculators.html" class="nav-link" data-page="calculators">Calculators</a>
       <a href="school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
       <a href="about.html" class="nav-link" data-page="about">About</a>
+      <a href="team.html" class="nav-link" data-page="team">Team</a>
       <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
     </div>
   </div>
@@ -238,6 +293,28 @@
         <div class="property-price">From $1.4M</div>
       </div>
     </div>
+    <div class="property-card">
+      <div class="property-img">
+        <img src="assets/images/service-newlaunch.jpg" alt="Lentor Modern" loading="lazy">
+        <div class="property-badge">85% Sold</div>
+      </div>
+      <div class="property-info">
+        <div class="property-name">Lentor Modern</div>
+        <div class="property-loc">Lentor, District 20</div>
+        <div class="property-price">From $1.68M</div>
+      </div>
+    </div>
+    <div class="property-card">
+      <div class="property-img">
+        <img src="assets/images/service-newlaunch.jpg" alt="Chuan Park" loading="lazy">
+        <div class="property-badge">Preview Soon</div>
+      </div>
+      <div class="property-info">
+        <div class="property-name">Chuan Park</div>
+        <div class="property-loc">Serangoon, District 19</div>
+        <div class="property-price">Est. $2,400 psf</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -260,6 +337,35 @@
       <h3>14</h3>
       <p>Years in Singapore</p>
     </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-content reveal">
+    <div class="section-label">Client Stories</div>
+    <h2 class="section-headline">Trust before transactions.</h2>
+    <p class="section-sub">Real feedback from the people we’ve helped buy, sell, and invest.</p>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">“INITIUM made the entire process transparent. We always knew what was happening, and they negotiated hard on our behalf without pushing us beyond our comfort zone.”</p>
+      <div class="testimonial-author">Homeowner, District 15</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">“As a first-time investor, I needed someone patient. They walked me through ABSD, financing, and rental yield until I was confident enough to make an offer.”</p>
+      <div class="testimonial-author">Investor, District 19</div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-quote">“We sold above valuation in three weeks. Their staging advice and pricing strategy made the difference — not just marketing noise.”</p>
+      <div class="testimonial-author">Seller, District 10</div>
+    </div>
+  </div>
+  <div class="testimonials-cta reveal">
+    <a href="https://wa.me/6588464814?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20share%20my%20experience." class="secondary" target="_blank" rel="noopener">Share your story</a>
   </div>
 </section>
 
