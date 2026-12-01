@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — INTM Shop | INITIUM</title>
+  <meta name="description" content="INITIUM merchandise and curated drops. Streetwear, tools, and gear for the ascent-minded.">
+  <meta name="theme-color" content="#50C878">
+  <link rel="canonical" href="https://initium.sg/product.html">
+  <link rel="icon" type="image/png" href="assets/images/initium-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css?v=5">
+  <link rel="stylesheet" href="css/apple-shared.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <style>
+    .product-detail {
+      padding: calc(64px + var(--space-20)) 0 var(--space-20);
+      background: var(--surface);
+      min-height: 80vh;
+    }
+    .pd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .pd-grid { grid-template-columns: 1fr; gap: var(--space-8); }
+    }
+    .pd-gallery {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: sticky;
+      top: 88px;
+    }
+    .pd-main-img {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-warm);
+      position: relative;
+    }
+    .pd-main-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: var(--space-8);
+      transition: opacity 0.3s ease;
+    }
+    .pd-main-img .emoji {
+      font-size: 120px;
+      line-height: 1;
+    }
+    .pd-badge {
+      position: absolute;
+      top: var(--space-4);
+      left: var(--space-4);
+      background: var(--accent);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-sm);
+    }
+    .pd-info { padding-top: var(--space-4); }
+    .pd-category {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-3);
+    }
+    .pd-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: var(--space-4);
+    }
+    .pd-price {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      margin-bottom: var(--space-6);
+    }
+    .pd-price .original {
+      font-size: var(--text-base);
+      font-weight: 400;
+      color: var(--text-tertiary);
+      text-decoration: line-through;
+      margin-left: var(--space-3);
+    }
+    .pd-desc {
+      font-size: var(--text-base);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: var(--space-8);
+    }
+    .pd-option-label {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: var(--space-3);
+      display: block;
+    }
+    .pd-colors {
+      display: flex;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+    .pd-color-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      transition: border-color 0.2s;
+    }
+    .pd-color-btn.active { border-color: var(--accent); }
+    .pd-color-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+    .pd-color-dot.white { background: #f5f5f5; border: 1px solid #ddd; }
+    .pd-color-dot.black { background: #111; }
+    .pd-color-dot.green { background: var(--accent); }
+    .pd-actions {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-8);
+    }
+    .pd-qty {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .pd-qty button {
+      width: 44px;
+      height: 44px;
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: var(--text-base);
+    }
+    .pd-qty span {
+      min-width: 32px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .pd-add-btn {
+      flex: 1;
+      min-width: 200px;
+      padding: var(--space-4) var(--space-6);
+      background: var(--dark);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .pd-add-btn:hover { background: var(--accent); }
+    .pd-meta {
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(0,0,0,0.06);
+      font-size: var(--text-sm);
+      color: var(--text-tertiary);
+    }
+    .pd-meta span { display: inline-block; margin-right: var(--space-6); }
+    .pd-not-found {
+      text-align: center;
+      padding: var(--space-24) var(--space-8);
+    }
+    .pd-not-found h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-4);
+    }
+    .breadcrumb {
+      font-size: var(--text-sm);
+      color: var(--text-tertiary);
+      margin-bottom: var(--space-6);
+    }
+    .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .related-products {
+      padding: var(--space-20) 0;
+      background: var(--white);
+    }
+    .related-products h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-8);
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-6);
+    }
+    @media (max-width: 900px) { .mini-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .mini-grid { grid-template-columns: 1fr; } }
+    .mini-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s;
+    }
+    .mini-card:hover { transform: translateY(-4px); }
+    .mini-img {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-warm);
+    }
+    .mini-img img { width: 80%; height: 80%; object-fit: contain; }
+    .mini-img .emoji { font-size: 48px; }
+    .mini-info { padding: var(--space-4); }
+    .mini-name {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: var(--space-1);
+    }
+    .mini-price { font-size: var(--text-sm); color: var(--text-secondary); }
+  </style>
+</head>
+<body>
+
+<div class="checkout-banner" id="checkoutBanner"></div>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">INITI<span>U</span>M</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link" data-page="index">Home</a>
+      <a href="new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
+      <a href="services.html" class="nav-link" data-page="services">Services</a>
+      <a href="calculators.html" class="nav-link" data-page="calculators">Calculators</a>
+      <a href="school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
+      <a href="about.html" class="nav-link" data-page="about">About</a>
+      <a href="team.html" class="nav-link" data-page="team">Team</a>
+      <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+      <button class="cart-nav-btn" onclick="toggleCart()" aria-label="Open cart" style="margin-left:var(--space-2);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <span class="cart-badge" id="navCartBadge">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="product-detail">
+  <div class="container">
+    <div id="productRoot">
+      <div class="breadcrumb">
+        <a href="intm-shop.html">INTM Shop</a> / <span id="breadcrumbName">Product</span>
+      </div>
+      <div class="pd-grid" id="pdGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="related-products">
+  <div class="container">
+    <h2>You Might Also Like</h2>
+    <div class="mini-grid" id="relatedGrid"></div>
+  </div>
+</section>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()" aria-label="Close cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cartSubtotal">S$0</span>
+    </div>
+    <button class="checkout-btn" id="drawerCheckoutBtn" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">INITI<span>U</span>M</div>
+      <p class="footer-desc">Built on trust, systems, and the drive to lift everyone higher. Singapore, since 2010.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/initium.grp" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/Initiumsg/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <div class="footer-links">
+        <a href="new-launches.html" class="footer-link"><span class="footer-link-title">New Launches</span><span class="footer-link-desc">Early access to developments</span></a>
+        <a href="services.html" class="footer-link"><span class="footer-link-title">Services</span><span class="footer-link-desc">Buy, sell, invest</span></a>
+        <a href="about.html" class="footer-link"><span class="footer-link-title">About</span><span class="footer-link-desc">Our story and team</span></a>
+        <a href="calculators.html" class="footer-link"><span class="footer-link-title">Calculators</span><span class="footer-link-desc">Mortgage, stamp duty, yield</span></a>
+        <a href="the-post.html" class="footer-link"><span class="footer-link-title">The Post</span><span class="footer-link-desc">Market insights</span></a>
+        <a href="contact.html" class="footer-link"><span class="footer-link-title">Contact</span><span class="footer-link-desc">Start a conversation</span></a>
+        <a href="intm-shop.html" class="footer-link"><span class="footer-link-title">INTM Shop</span><span class="footer-link-desc">Merchandise and tools</span></a>
+        <a href="agent-hub.html" class="footer-link"><span class="footer-link-title">Agent Hub</span><span class="footer-link-desc">Team tools</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 INITIUM. All rights reserved.</span>
+    <span>CEA Licence No: L3010858B</span>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/products.js"></script>
+<script>
+  // Cart logic shared with intm-shop.html
+  let cart = JSON.parse(localStorage.getItem('intm_cart')) || [];
+  let currentProduct = null;
+  let selectedColor = null;
+  let selectedQty = 1;
+  const API_BASE = 'https://initium-video-studio.onrender.com';
+
+  function saveCart() { localStorage.setItem('intm_cart', JSON.stringify(cart)); updateCartUI(); }
+  function getCartTotal() { return cart.reduce((sum, item) => sum + item.price * item.qty, 0); }
+
+  function productImageHtml(product, color, classes) {
+    const src = getProductImage(product, color || Object.keys(product.images)[0]);
+    if (src) return '<img src="' + src + '" class="' + classes + '" alt="' + product.name + '">';
+    return '<span class="emoji">' + product.emoji + '</span>';
+  }
+
+  function updateCartUI() {
+    const itemsContainer = document.getElementById('cartItems');
+    const footer = document.getElementById('cartFooter');
+    const badge = document.getElementById('cartBadge');
+    const navBadge = document.getElementById('navCartBadge');
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    [badge, navBadge].forEach(b => {
+      if (!b) return;
+      b.textContent = totalQty;
+      b.classList.toggle('show', totalQty > 0);
+    });
+    const drawerCheckout = document.getElementById('drawerCheckoutBtn');
+    if (drawerCheckout) {
+      drawerCheckout.disabled = cart.length === 0;
+      drawerCheckout.textContent = cart.length === 0 ? 'Cart is Empty' : 'Checkout';
+    }
+    if (cart.length === 0) {
+      itemsContainer.innerHTML = '<div class="cart-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><p>Your cart is empty</p><p style="font-size:13px;margin-top:8px;">Add some gear and come back.</p></div>';
+      footer.style.display = 'none';
+      return;
+    }
+    footer.style.display = 'block';
+    itemsContainer.innerHTML = cart.map((item, idx) => {
+      const product = getProductById(item.productId);
+      const img = product ? (getProductImage(product, item.color) || product.emoji) : '';
+      const imgHtml = img.startsWith('assets/') ? '<img src="' + img + '" alt="">' : img;
+      return '<div class="cart-item"><div class="cart-item-img">' + imgHtml + '</div><div class="cart-item-info"><div class="cart-item-name">' + item.name + (item.color && item.color !== 'white' ? ' \u2014 ' + item.color : '') + '</div><div class="cart-item-price">S$' + item.price + ' each</div><div class="cart-item-qty"><button class="qty-btn" onclick="changeQty(' + idx + ', -1)">-</button><span>' + item.qty + '</span><button class="qty-btn" onclick="changeQty(' + idx + ', 1)">+</button></div></div><button class="cart-item-remove" onclick="removeFromCart(' + idx + ')">Remove</button></div>';
+    }).join('');
+    document.getElementById('cartSubtotal').textContent = 'S$' + getCartTotal();
+  }
+
+  function addToCartFromDetail() {
+    if (!currentProduct) return;
+    const color = selectedColor || (currentProduct.colors && currentProduct.colors[0] ? currentProduct.colors[0].key : 'white');
+    const existing = cart.find(item => item.productId === currentProduct.id && item.color === color);
+    if (existing) { existing.qty += selectedQty; }
+    else { cart.push({ productId: currentProduct.id, name: currentProduct.name, price: currentProduct.price, color: color, qty: selectedQty }); }
+    saveCart();
+    toggleCart();
+  }
+
+  function changeQty(idx, delta) { cart[idx].qty += delta; if (cart[idx].qty <= 0) cart.splice(idx, 1); saveCart(); }
+  function removeFromCart(idx) { cart.splice(idx, 1); saveCart(); }
+
+  function toggleCart() {
+    const overlay = document.getElementById('cartOverlay');
+    const drawer = document.getElementById('cartDrawer');
+    const isOpen = drawer.classList.contains('open');
+    if (isOpen) { drawer.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow = ''; }
+    else { drawer.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  }
+
+  async function checkout() {
+    if (cart.length === 0) return;
+    const btn = document.getElementById('drawerCheckoutBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Loading...'; }
+    try {
+      const res = await fetch(API_BASE + '/api/shop/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: cart.map(i => ({ name: i.name, desc: i.color && i.color !== 'white' ? 'Colour: ' + i.color : '', price: i.price, qty: i.qty })) }),
+      });
+      const data = await res.json();
+      if (data.url) { window.location.href = data.url; }
+      else { throw new Error(data.error || 'Checkout failed'); }
+    } catch (err) {
+      alert('Checkout error: ' + err.message);
+      if (btn) { btn.disabled = false; btn.textContent = 'Checkout'; }
+    }
+  }
+
+  function renderProductDetail() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const product = getProductById(id);
+    const root = document.getElementById('productRoot');
+
+    if (!product) {
+      root.innerHTML = '<div class="pd-not-found"><h1>Product not found</h1><p>We couldn\'t find that item. <a href="intm-shop.html">Back to INTM Shop</a>.</p></div>';
+      document.title = 'Product Not Found — INTM Shop | INITIUM';
+      return;
+    }
+
+    currentProduct = product;
+    selectedColor = product.colors && product.colors[0] ? product.colors[0].key : 'white';
+    document.title = product.name + ' — INTM Shop | INITIUM';
+    document.querySelector('meta[name="description"]').setAttribute('content', product.shortDesc);
+    document.getElementById('breadcrumbName').textContent = product.name;
+
+    const colorButtons = (product.colors || []).map(c => {
+      const isActive = c.key === selectedColor;
+      return '<button class="pd-color-btn' + (isActive ? ' active' : '') + '" data-color="' + c.key + '" onclick="selectColor(&quot;' + c.key + '&quot;)">' +
+        '<span class="pd-color-dot ' + c.key + '"></span>' + c.label + '</button>';
+    }).join('');
+
+    document.getElementById('pdGrid').innerHTML =
+      '<div class="pd-gallery"><div class="pd-main-img" id="pdMainImg">' +
+      (product.badge ? '<div class="pd-badge">' + product.badge + '</div>' : '') +
+      productImageHtml(product, selectedColor, 'pd-main-img') +
+      '</div></div>' +
+      '<div class="pd-info"><div class="pd-category">' + product.category + '</div>' +
+      '<h1 class="pd-title">' + product.name + '</h1>' +
+      '<div class="pd-price">S$' + product.price + (product.originalPrice ? '<span class="original">S$' + product.originalPrice + '</span>' : '') + '</div>' +
+      '<p class="pd-desc">' + product.desc + '</p>' +
+      (product.colors && product.colors.length ? '<span class="pd-option-label">Colour</span><div class="pd-colors">' + colorButtons + '</div>' : '') +
+      '<div class="pd-actions"><div class="pd-qty"><button onclick="changeDetailQty(-1)">-</button><span id="detailQty">1</span><button onclick="changeDetailQty(1)">+</button></div>' +
+      '<button class="pd-add-btn" onclick="addToCartFromDetail()">Add to Cart</button></div>' +
+      '<div class="pd-meta"><span>Category: ' + product.category + '</span><span>Tags: ' + product.tags.join(', ') + '</span></div></div>';
+
+    const related = PRODUCTS.filter(p => p.id !== product.id).slice(0, 4);
+    document.getElementById('relatedGrid').innerHTML = related.map(p => {
+      const firstColor = p.colors && p.colors[0] ? p.colors[0].key : 'white';
+      const src = getProductImage(p, firstColor);
+      const img = src ? '<img src="' + src + '" alt="">' : '<span class="emoji">' + p.emoji + '</span>';
+      return '<a href="product.html?id=' + p.id + '" class="mini-card"><div class="mini-img">' + img + '</div><div class="mini-info"><div class="mini-name">' + p.name + '</div><div class="mini-price">S$' + p.price + '</div></div></a>';
+    }).join('');
+  }
+
+  function selectColor(color) {
+    selectedColor = color;
+    document.querySelectorAll('.pd-color-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.color === color);
+    });
+    const wrap = document.getElementById('pdMainImg');
+    const src = getProductImage(currentProduct, color);
+    if (src) {
+      wrap.innerHTML = (currentProduct.badge ? '<div class="pd-badge">' + currentProduct.badge + '</div>' : '') + '<img src="' + src + '" class="pd-main-img" alt="' + currentProduct.name + '">';
+    } else {
+      wrap.innerHTML = (currentProduct.badge ? '<div class="pd-badge">' + currentProduct.badge + '</div>' : '') + '<span class="emoji">' + currentProduct.emoji + '</span>';
+    }
+  }
+
+  function changeDetailQty(delta) {
+    selectedQty = Math.max(1, selectedQty + delta);
+    document.getElementById('detailQty').textContent = selectedQty;
+  }
+
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get('status');
+    const banner = document.getElementById('checkoutBanner');
+    if (!banner || !status) return;
+    if (status === 'success') {
+      banner.textContent = '\u2713 Payment successful! We\'ll ship your order soon.';
+      banner.className = 'checkout-banner success show';
+      localStorage.removeItem('intm_cart'); cart = []; updateCartUI();
+    } else if (status === 'cancel') {
+      banner.textContent = 'Checkout cancelled. Your cart is still here.';
+      banner.className = 'checkout-banner cancel show';
+    }
+    setTimeout(() => banner.classList.remove('show'), 6000);
+    if (window.history.replaceState) { window.history.replaceState({}, document.title, window.location.pathname); }
+  })();
+
+  renderProductDetail();
+  updateCartUI();
+</script>
+
+<!-- Sticky CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <span>Need help? <strong>Fast replies, 7 days a week</strong></span>
+  <a href="https://wa.me/6588464814?text=Hi%20INITIUM%2C%20I%27m%20interested%20in%20your%20services." class="sticky-cta-btn" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div>
+
+<script>
+  (function() {
+    const sticky = document.getElementById('stickyCta');
+    if (!sticky) return;
+    let shown = false;
+    window.addEventListener('scroll', () => {
+      if (!shown && window.scrollY > 600) {
+        sticky.classList.add('visible');
+        shown = true;
+      }
+    });
+  })();
+</script>
+</body>
+</html>
