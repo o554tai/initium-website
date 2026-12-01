@@ -725,6 +725,10 @@
 
 <script src="js/nav.js"></script>
 <script>
+function slugify(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').replace(/-+/g, '-');
+}
+
 (function() {
   // ── State ───────────────────────────────────────────────────────────────
   let map = null;
@@ -820,7 +824,7 @@
         <strong style="font-size:14px;color:#1d1d1f;">${project.project_name}</strong><br>
         <span style="font-size:12px;color:#86868b;">${project.address || ''} · ${project.property_type || ''}</span><br>
         <span style="font-size:12px;color:#50C878;font-weight:600;">${price}</span><br>
-        <a href="development.html?id=${encodeURIComponent(project.project_name)}" style="font-size:12px;color:#50C878;text-decoration:underline;" target="_blank">View details →</a>
+        <a href="new-launches/${slugify(project.project_name)}/" style="font-size:12px;color:#50C878;text-decoration:underline;" target="_blank">View details →</a>
       </div>`);
     markersLayer.addLayer(marker);
     return marker;
@@ -939,7 +943,7 @@
       const dKm = (item.distance / 1000).toFixed(2);
       const card = document.createElement('a');
       card.className = 'nearby-card';
-      card.href = `development.html?id=${encodeURIComponent(p.project_name)}`;
+      card.href = `new-launches/${slugify(p.project_name)}/`;
       card.innerHTML = `
         <div class="nearby-card-img">
           <img src="${p.cover_image || ''}" alt="${p.project_name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,var(--ig-light),var(--ig-surface))'">
