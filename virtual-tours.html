@@ -24,7 +24,9 @@
 <meta name="twitter:image" content="https://initium.sg/og-image.jpg">
 <link rel="icon" type="image/png" href="assets/images/initium-icon.png">
 <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/apple-shared.css">
   <link rel="stylesheet" href="animations.css">
+  <script src="js/nav.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -734,59 +736,57 @@
 </head>
 <body>
 
-<nav id="navbar">
-  <a href="index.html" class="nav-logo">
-    <img src="logo-nav-crop.png" alt="INITIUM" height="56" style="background:transparent;" loading="lazy">
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="new-launches.html">New Launches</a></li>
-    <li><a href="services.html">Services</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="team.html">Team</a></li>
-    <li><a href="the-post.html">The Post</a></li>
-    <li><a href="contact.html">Contact</a></li>
-    <li><a href="agent-hub.html">Agent Hub</a></li>
-  </ul>
-  <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">INITI<span>U</span>M</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link" data-page="index">Home</a>
+      <a href="new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
+      <a href="services.html" class="nav-link" data-page="services">Services</a>
+      <a href="calculators.html" class="nav-link" data-page="calculators">Calculators</a>
+      <a href="school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
+      <a href="about.html" class="nav-link" data-page="about">About</a>
+      <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+    </div>
+  </div>
 </nav>
+<div style="height:64px;"></div>
 
 <header class="vt-hero">
   <div class="vt-hero-label">Virtual Tours</div>
   <h1 class="vt-hero-title">Walk Through Properties Before You Visit</h1>
-  <p class="vt-hero-sub">Photorealistic 3D tours powered by Gaussian Splatting. Experience every corner of a home from your phone, tablet, or desktop — no app download required.</p>
+  <p class="vt-hero-sub">Explore homes in 3D from your phone or desktop. No app needed. See layout, light, and space before booking a physical viewing.</p>
   <a href="#tours" class="vt-hero-cta">Explore Tours</a>
 </header>
 
 <section id="how">
   <div class="section-inner">
     <div class="section-label">How It Works</div>
-    <h2 class="section-title">From Scan to Screen Within Minutes</h2>
-    <p class="section-text">We capture your property using advanced 3D photon mapping, then deliver a lightweight, shareable tour you can embed anywhere.</p>
+    <h2 class="section-title">Tour a Home in Four Steps</h2>
+    <p class="section-text">No downloads, no scheduling, no pressure. Walk through at your own pace and only visit the properties that truly fit.</p>
     <div class="steps-grid">
       <div class="step-card">
         <div class="step-number">1</div>
-        <div class="step-title">Capture</div>
-        <div class="step-desc">We scan the property in 5–8 minutes using an iPhone or professional camera rig. Every angle, every surface.</div>
+        <div class="step-title">Pick a Property</div>
+        <div class="step-desc">Browse new launches and resale listings with a 3D tour badge.</div>
       </div>
       <div class="step-card">
         <div class="step-number">2</div>
-        <div class="step-title">Process</div>
-        <div class="step-desc">Clean, compress, and optimize the 3D data. Remove floaters, crop to boundaries, reduce file size for mobile.</div>
+        <div class="step-title">Enter the Tour</div>
+        <div class="step-desc">Tap the tour link on any device — mobile, tablet, or desktop.</div>
       </div>
       <div class="step-card">
         <div class="step-number">3</div>
-        <div class="step-title">Publish</div>
-        <div class="step-desc">Host the tour on our CDN. Get a shareable link or an embed code for your listing page.</div>
+        <div class="step-title">Look Around</div>
+        <div class="step-desc">Drag to pan, pinch to zoom, and tap hotspots to move between rooms.</div>
       </div>
       <div class="step-card">
         <div class="step-number">4</div>
-        <div class="step-title">Share</div>
-        <div class="step-desc">Buyers walk through on any device. Pinch to zoom, drag to look around, tap to move forward.</div>
+        <div class="step-title">Ask or Book</div>
+        <div class="step-desc">Message us with questions or book an in-person viewing when you're ready.</div>
       </div>
     </div>
   </div>
@@ -817,6 +817,14 @@
           </div>
           <a href="https://sketchfab.com/3d-models/modern-apartment-1fbb649cd6624f2bb7b7d6e30c6533a5" class="tour-btn" target="_blank">Enter Tour</a>
         </div>
+      </div>
+      <!-- Request a tour card -->
+      <div class="tour-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:48px 32px;background:linear-gradient(135deg,var(--ig-light),#fff);">
+        <div style="width:64px;height:64px;border-radius:50%;background:var(--ig);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:#fff;font-size:28px;">+</div>
+        <div class="tour-name">Request a 3D Tour</div>
+        <div class="tour-loc">Can't find the listing you want?</div>
+        <p style="font-size:14px;color:var(--ig-ink-2);line-height:1.6;margin:12px 0 24px;">Ask us to scan any property you're considering — new launch or resale.</p>
+        <a href="https://wa.me/6588464814?text=Hi%20INITIUM%2C%20I%20want%20to%20request%20a%203D%20virtual%20tour." class="tour-btn" target="_blank" rel="noopener">Request on WhatsApp</a>
       </div>
       <!-- Dynamic team tours will be injected here -->
     </div>
@@ -931,28 +939,8 @@
 <script>
   // Nav scroll background
   window.addEventListener('scroll', () => {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 80);
   }, { passive: true });
-
-  // Mobile menu
-  const navToggle = document.querySelector('.nav-toggle');
-  const navLinks = document.querySelector('.nav-links');
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      navToggle.classList.toggle('active');
-      navToggle.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        navToggle.classList.remove('active');
-        navToggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      });
-    });
-  }
 
   // Sticky CTA
   const stickyCta = document.getElementById('stickyCta');

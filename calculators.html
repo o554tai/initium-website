@@ -74,8 +74,16 @@
       display: flex;
       justify-content: center;
       gap: var(--space-2);
-      margin-bottom: var(--space-12);
+      margin-bottom: var(--space-6);
       flex-wrap: wrap;
+    }
+    .calc-tab-desc {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: var(--text-base);
+      max-width: 560px;
+      margin: 0 auto var(--space-10);
+      line-height: 1.5;
     }
     .calc-tab {
       padding: var(--space-3) var(--space-5);
@@ -485,14 +493,15 @@
   <div class="container">
     <div class="calc-tabs" id="calcTabs">
       <button class="calc-tab active" data-calc="mortgage">Mortgage</button>
-      <button class="calc-tab" data-calc="bsd">BSD</button>
-      <button class="calc-tab" data-calc="absd">ABSD</button>
-      <button class="calc-tab" data-calc="ssd">SSD</button>
+      <button class="calc-tab" data-calc="bsd">Buyer's Stamp Duty</button>
+      <button class="calc-tab" data-calc="absd">Additional Buyer's Stamp Duty</button>
+      <button class="calc-tab" data-calc="ssd">Seller's Stamp Duty</button>
       <button class="calc-tab" data-calc="yield">Rental Yield</button>
       <button class="calc-tab" data-calc="renovation">Renovation</button>
-      <button class="calc-tab" data-calc="progressive">Progressive</button>
-      <button class="calc-tab" data-calc="pledge">Pledge</button>
+      <button class="calc-tab" data-calc="progressive">Progressive Payment</button>
+      <button class="calc-tab" data-calc="pledge">TDSR / Pledge</button>
     </div>
+    <p class="calc-tab-desc" id="calcTabDesc">Estimate your monthly home loan repayment and total interest.</p>
   </div>
 </section>
 
@@ -1122,6 +1131,17 @@
 /* ========== Tab Switching ========== */
 const tabs = document.querySelectorAll('.calc-tab');
 const panels = document.querySelectorAll('.calc-panel');
+const tabDesc = document.getElementById('calcTabDesc');
+const tabDescriptions = {
+  mortgage: 'Estimate your monthly home loan repayment and total interest.',
+  bsd: "Buyer\u2019s Stamp Duty (BSD) is a tax paid when you buy any property in Singapore.",
+  absd: "Additional Buyer\u2019s Stamp Duty (ABSD) applies on top of BSD based on your residency and property count.",
+  ssd: "Seller\u2019s Stamp Duty (SSD) applies if you sell a residential property within 3 years of purchase.",
+  yield: 'Estimate gross and net rental yield for an investment property.',
+  renovation: 'Get an indicative renovation budget based on property size, scope, and finish quality.',
+  progressive: 'See cashflow timeline and instalments for a new launch under construction.',
+  pledge: 'Check TDSR/MSR affordability and how much assets you may need to pledge.'
+};
 
 tabs.forEach(tab => {
   tab.addEventListener('click', () => {
@@ -1130,7 +1150,34 @@ tabs.forEach(tab => {
     tab.classList.add('active');
     panels.forEach(p => p.classList.remove('active'));
     document.getElementById('panel-' + calc).classList.add('active');
+    if (tabDesc) tabDesc.textContent = tabDescriptions[calc] || '';
+    autoCalculate(calc);
   });
+});
+
+function autoCalculate(calc) {
+  if (calc === 'mortgage') calculateMortgage();
+  if (calc === 'bsd') calculateBSD();
+  if (calc === 'absd') calculateABSD();
+  if (calc === 'ssd') calculateSSD();
+  if (calc === 'yield') calculateYield();
+}
+
+// Auto-calculate simple calculators on input change
+['mortgage-price','mortgage-dp','mortgage-rate','mortgage-tenure'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', calculateMortgage);
+});
+['bsd-price'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', calculateBSD);
+});
+['absd-price','absd-profile'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', calculateABSD);
+});
+['ssd-price','ssd-period'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', calculateSSD);
+});
+['yield-price','yield-rent','yield-maint','yield-tax'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', calculateYield);
 });
 
 /* ========== Utilities ========== */
@@ -1653,6 +1700,9 @@ function calculatePledgeShortfall() {
   document.getElementById('pledge-shortfall-unpledge-amount').textContent = 'N/A';
   document.getElementById('pledge-shortfall-summary').style.display = 'block';
 }
+
+// Initial calculation for default tab
+calculateMortgage();
 
 /* ========== Scroll Reveal ========== */
 const reveals = document.querySelectorAll('.reveal');
