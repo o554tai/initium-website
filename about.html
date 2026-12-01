@@ -90,6 +90,11 @@
       position: relative;
       z-index: 2;
       max-width: 900px;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 3rem 4rem;
+      border-radius: 28px;
     }
     .page-hero-label {
       font-family: 'Space Grotesk', sans-serif;
@@ -108,6 +113,10 @@
       letter-spacing: -0.04em;
       color: #fff;
       margin-bottom: 1.5rem;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.35);
+    }
+    .page-hero-sub {
+      text-shadow: 0 1px 16px rgba(0,0,0,0.35);
     }
     .page-hero-sub {
       font-size: clamp(1.1rem, 2vw, 1.35rem);
@@ -731,6 +740,14 @@
       .timeline-item::before { top: 0; left: -9px; }
       .cta-btn, .cta-btn-outline { display: block; margin: 0.5rem auto; width: fit-content; }
     }
+    @media (max-width: 768px) {
+      .page-hero-content {
+        padding: 2rem 1.5rem;
+        margin: 0 4vw;
+        max-width: none;
+      }
+      .page-hero { padding: 14vh 0 8vh; }
+    }
     @media (max-width: 640px) {
       .pillars-grid { grid-template-columns: 1fr; }
       .team-grid { grid-template-columns: 1fr; }
@@ -767,22 +784,22 @@
 <!-- Hero with Slideshow -->
 <section class="page-hero">
   <div class="hero-slideshow" id="heroSlideshow">
-    <div class="slide active" style="background-image:url('assets/images/culture/culture-cny-gathering.jpg?v=2')"></div>
-    <div class="slide" style="background-image:url('assets/images/culture/culture-sora-gallery.jpg?v=2')"></div>
-    <div class="slide" style="background-image:url('assets/images/culture/culture-lobby-tour.jpg?v=2')"></div>
-    <div class="slide" style="background-image:url('assets/images/culture/culture-crossborders-preso.jpg?v=2')"></div>
-    <div class="slide" style="background-image:url('assets/images/culture/culture-newlaunch-training.jpg?v=2')"></div>
-    <div class="slide" style="background-image:url('assets/images/culture/culture-birthday-celebration.jpg?v=2')"></div>
-    <div class="slide" style="background-image:url('assets/images/culture/culture-crossbords-room.jpg?v=2')"></div>
-    <div class="slide" style="background-image:url('assets/images/culture/culture-monday-ignite.jpg?v=2')"></div>
+    <div class="slide active" style="background-image:url('assets/images/culture/culture-lobby-tour.jpg?v=2')"></div>
     <div class="slide" style="background-image:url('assets/images/culture/culture-investment-training.jpg?v=2')"></div>
-    <div class="slide" style="background-image:url('assets/images/culture/culture-yellow-boxes.jpg?v=2')"></div>
+    <div class="slide" style="background-image:url('assets/images/culture/culture-newlaunch-training.jpg?v=2')"></div>
+    <div class="slide" style="background-image:url('assets/images/culture/culture-sora-gallery.jpg?v=2')"></div>
+    <div class="slide" style="background-image:url('assets/images/culture/culture-crossborders-preso.jpg?v=2')"></div>
+    <div class="slide" style="background-image:url('assets/images/culture/culture-monday-ignite.jpg?v=2')"></div>
     <div class="slide" style="background-image:url('assets/images/culture/culture-investment-screen.jpg?v=2')"></div>
+    <div class="slide" style="background-image:url('assets/images/culture/culture-yellow-boxes.jpg?v=2')"></div>
+    <div class="slide" style="background-image:url('assets/images/culture/culture-crossbords-room.jpg?v=2')"></div>
+    <div class="slide" style="background-image:url('assets/images/culture/culture-cny-gathering.jpg?v=2')"></div>
+    <div class="slide" style="background-image:url('assets/images/culture/culture-birthday-celebration.jpg?v=2')"></div>
   </div>
   <div class="page-hero-content">
-    <div class="page-hero-label reveal">Our Beginning</div>
-    <h1 class="page-hero-title reveal">Started With a Sketchbook</h1>
-    <p class="page-hero-sub reveal">An art school graduate saw an industry full of noise — and decided to build something quieter, clearer, and actually worth trusting.</p>
+    <div class="page-hero-label">About INITIUM</div>
+    <h1 class="page-hero-title">Built on Trust.<br>Rise Together.</h1>
+    <p class="page-hero-sub">An art school graduate saw an industry full of noise — and decided to build something quieter, clearer, and actually worth trusting.</p>
   </div>
 </section>
 

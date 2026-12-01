@@ -31,13 +31,13 @@
     }
 
     .page-hero {
-      min-height: 80vh;
+      min-height: 48vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 14vh 6vw 8vh;
+      padding: 14vh 6vw 5vh;
       background: var(--apple-light);
     }
     .page-hero .section-label {
@@ -59,9 +59,30 @@
     }
     .page-hero p {
       font-size: clamp(1.2rem, 2.2vw, 1.5rem);
-      color: var(--apple-muted);
+      color: #6e6e73;
       max-width: 640px;
       line-height: 1.4;
+      margin-bottom: 2rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #000;
+      padding: 0.95rem 2rem;
+      border-radius: 980px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(80,200,120,0.25);
+    }
+    .hero-cta::after {
+      content: '→';
+      font-size: 0.85rem;
     }
 
     section {
@@ -102,6 +123,69 @@
       line-height: 1.5;
     }
     section.dark .section-sub { color: #a1a1a6; }
+
+    .service-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 4vw;
+    }
+    .service-summary-card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+      text-align: left;
+      text-decoration: none;
+      color: var(--apple-ink);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .service-summary-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+    }
+    .service-summary-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(80,200,120,0.12);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .service-summary-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+    }
+    .service-summary-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .service-summary-card p {
+      font-size: 0.9rem;
+      color: var(--apple-muted);
+      margin: 0;
+    }
+    @media (max-width: 900px) {
+      .service-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 560px) {
+      .service-summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-summary-card {
+        padding: 1.5rem;
+      }
+    }
 
     .service-block {
       display: grid;
@@ -311,13 +395,47 @@
 
 <!-- Hero -->
 <section class="page-hero">
-  <div class="section-label reveal">What We Do</div>
-  <h1 class="reveal">The right move,<br>every time.</h1>
-  <p class="reveal">Whether it's your first home or your fifth investment, we map the path and walk it with you.</p>
+  <div class="section-label">What We Do</div>
+  <h1>The right move,<br>every time.</h1>
+  <p>Whether it's your first home or your fifth investment, we map the path and walk it with you.</p>
+</section>
+
+<!-- Service Summary -->
+<section class="service-summary" style="padding: 0 0 6rem; background: var(--apple-light);">
+  <div class="service-summary-grid">
+    <a href="#buy" class="service-summary-card">
+      <div class="service-summary-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h4>Buy</h4>
+      <p>From wishlist to keys</p>
+    </a>
+    <a href="#sell" class="service-summary-card">
+      <div class="service-summary-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <h4>Sell</h4>
+      <p>List once. Sell right.</p>
+    </a>
+    <a href="#rent" class="service-summary-card">
+      <div class="service-summary-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      </div>
+      <h4>Rent</h4>
+      <p>Tenants & landlords</p>
+    </a>
+    <a href="#launch" class="service-summary-card">
+      <div class="service-summary-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 19-7-4-7 4 7-19z"/></svg>
+      </div>
+      <h4>New Launches</h4>
+      <p>Ballot better. Buy smarter.</p>
+    </a>
+  </div>
 </section>
 
 <!-- Buy -->
-<section class="service-block">
+<section class="service-block" id="buy">
   <div class="service-text reveal">
     <div class="section-label">Buy</div>
     <h3>From wishlist to keys.</h3>
@@ -355,12 +473,12 @@
     <a href="contact.html" class="service-cta">Start buying</a>
   </div>
   <div class="service-visual reveal">
-    <img src="assets/images/services/buy.jpg" alt="Buying a home with INITIUM" loading="lazy">
+    <img src="assets/images/services/buy-sg.jpg" alt="Buying a home with INITIUM in Singapore" loading="lazy">
   </div>
 </section>
 
 <!-- Sell -->
-<section class="service-block" style="background:#fff;">
+<section class="service-block" id="sell" style="background:#fff;">
   <div class="service-text reveal">
     <div class="section-label">Sell</div>
     <h3>List once. Sell right.</h3>
@@ -398,12 +516,12 @@
     <a href="contact.html" class="service-cta">Start selling</a>
   </div>
   <div class="service-visual reveal">
-    <img src="assets/images/services/sell.jpg" alt="Selling with INITIUM" loading="lazy">
+    <img src="assets/images/services/sell-sg.jpg" alt="Selling with INITIUM in Singapore" loading="lazy">
   </div>
 </section>
 
 <!-- Rent -->
-<section class="service-block">
+<section class="service-block" id="rent">
   <div class="service-text reveal">
     <div class="section-label">Rent</div>
     <h3>Tenants find home.<br>Landlords find peace.</h3>
@@ -441,12 +559,12 @@
     <a href="contact.html" class="service-cta">List or lease</a>
   </div>
   <div class="service-visual reveal">
-    <img src="assets/images/services/rent.jpg" alt="Renting with INITIUM" loading="lazy">
+    <img src="assets/images/services/rent-sg.jpg" alt="Renting with INITIUM in Singapore" loading="lazy">
   </div>
 </section>
 
 <!-- Launch -->
-<section class="service-block" style="background:#fff;">
+<section class="service-block" id="launch" style="background:#fff;">
   <div class="service-text reveal">
     <div class="section-label">New Launches</div>
     <h3>Ballot better.<br>Buy smarter.</h3>
@@ -484,7 +602,7 @@
     <a href="new-launches.html" class="service-cta">View new launches</a>
   </div>
   <div class="service-visual reveal">
-    <img src="assets/images/services/launch.jpg" alt="New launch advisory with INITIUM" loading="lazy">
+    <img src="assets/images/services/launch-sg.jpg" alt="New launch advisory with INITIUM in Singapore" loading="lazy">
   </div>
 </section>
 
