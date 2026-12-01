@@ -1498,7 +1498,7 @@ async function handleIgFileSelect(input) {
   formData.append('file', file);
 
   try {
-    const resp = await fetch('/api/upload', {
+    const resp = await fetch(`${API_BASE}/api/upload`, {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${localStorage.getItem('initium_access_token') || ''}` },
       body: formData
