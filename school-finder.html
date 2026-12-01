@@ -296,6 +296,107 @@
     padding: 24px 0;
   }
 
+  /* Nearby projects */
+  .nearby-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(26,26,26,0.04);
+  }
+  .nearby-section h4 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ig);
+    margin-bottom: 16px;
+  }
+  .nearby-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .nearby-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--ig-surface);
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: all 0.3s ease;
+  }
+  .nearby-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(26,26,26,0.08);
+    border-color: rgba(80,200,120,0.2);
+  }
+  .nearby-card-img {
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, var(--ig-light), var(--ig-surface));
+    overflow: hidden;
+  }
+  .nearby-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .nearby-card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+  .nearby-card-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ig-ink);
+    line-height: 1.3;
+  }
+  .nearby-card-meta {
+    font-size: 12px;
+    color: var(--ig-ink-2);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nearby-card-meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nearby-card-price {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ig-dark);
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .nearby-empty {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--ig-ink-2);
+  }
+  .nearby-empty strong {
+    display: block;
+    color: var(--ig-ink);
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+  }
+  .nearby-empty a {
+    color: var(--ig);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .nearby-grid { grid-template-columns: 1fr; }
+  }
+
   /* Lead form section */
   .lead-section { background: #fff; }
   .lead-grid {
@@ -477,6 +578,10 @@
         <div class="results-card" id="resultsCard" style="display:none;">
           <h4 id="resultsTitle">Nearby Schools</h4>
           <ul class="school-list" id="schoolList"></ul>
+        </div>
+        <div class="nearby-section" id="nearbySection" style="display:none;">
+          <h4 id="nearbyTitle">Homes Near This School</h4>
+          <div class="nearby-grid" id="nearbyGrid"></div>
         </div>
       </div>
     </div>
@@ -708,10 +813,13 @@
     const lat = parseFloat(project.latitude);
     const lng = parseFloat(project.longitude);
     if (!lat || !lng) return null;
+    const price = formatPrice(project.min_price, project.max_price, project.currency);
     const marker = L.marker([lat, lng], { icon: projectIcon })
       .bindPopup(`<div style="font-family:DM Sans,sans-serif;min-width:180px;">
         <strong style="font-size:14px;color:#1d1d1f;">${project.project_name}</strong><br>
-        <span style="font-size:12px;color:#86868b;">${project.address || ''} · ${project.property_type || ''}</span>
+        <span style="font-size:12px;color:#86868b;">${project.address || ''} · ${project.property_type || ''}</span><br>
+        <span style="font-size:12px;color:#50C878;font-weight:600;">${price}</span><br>
+        <a href="development.html?id=${encodeURIComponent(project.project_name)}" style="font-size:12px;color:#50C878;text-decoration:underline;" target="_blank">View details →</a>
       </div>`);
     markersLayer.addLayer(marker);
     return marker;
@@ -772,6 +880,11 @@
       const name = item.school ? item.school.name : (item.project ? item.project.project_name : 'Unknown');
       const address = item.school ? item.school.address : (item.project ? (item.project.address || item.project.location || '') : '');
       const meta = item.project ? `${item.project.property_type || 'Condo'} · ${dKm} km` : `${address} · ${dKm} km`;
+      if (item.project) {
+        li.setAttribute('data-project', 'true');
+        li.setAttribute('data-lat', item.lat || item.project.latitude || '');
+        li.setAttribute('data-lng', item.lng || item.project.longitude || '');
+      }
       li.innerHTML = `
         <div>
           <div class="school-name">${name}</div>
@@ -786,6 +899,73 @@
   function clearResults() {
     document.getElementById('resultsCard').style.display = 'none';
     document.getElementById('schoolList').innerHTML = '';
+    document.getElementById('nearbySection').style.display = 'none';
+    document.getElementById('nearbyGrid').innerHTML = '';
+  }
+
+  function formatPrice(min, max, currency) {
+    currency = currency || '$';
+    if (!min && !max) return 'Price on enquiry';
+    if (min === max && min > 0) return `${currency}${(min / 1e6).toFixed(2)}M`;
+    if (min > 0 && max > 0) return `${currency}${(min / 1e6).toFixed(2)}M – ${currency}${(max / 1e6).toFixed(2)}M`;
+    if (min > 0) return `From ${currency}${(min / 1e6).toFixed(2)}M`;
+    if (max > 0) return `Up to ${currency}${(max / 1e6).toFixed(2)}M`;
+    return 'Price on enquiry';
+  }
+
+  function renderNearbyProjects(school, nearbyProjects) {
+    const section = document.getElementById('nearbySection');
+    const grid = document.getElementById('nearbyGrid');
+    const title = document.getElementById('nearbyTitle');
+
+    section.style.display = 'block';
+    grid.innerHTML = '';
+    title.textContent = `Homes within 2km of ${school.name}`;
+
+    if (!nearbyProjects.length) {
+      grid.innerHTML = `
+        <div class="nearby-empty" style="grid-column:1/-1;">
+          <strong>No new launches in our database within 2km</strong>
+          <span>Many resale homes near ${school.name} are not listed here. </span>
+          <a href="https://wa.me/6588464814?text=Hi%20INITIUM%2C%20I%27m%20looking%20for%20a%20home%20near%20${encodeURIComponent(school.name)}.%20Please%20share%20resale%20and%20rental%20options%20near%20this%20school." target="_blank" rel="noopener">WhatsApp us for resale options</a>
+        </div>`;
+      return;
+    }
+
+    nearbyProjects.slice(0, 8).forEach(item => {
+      const p = item.project;
+      const price = formatPrice(p.min_price, p.max_price, p.currency);
+      const dKm = (item.distance / 1000).toFixed(2);
+      const card = document.createElement('a');
+      card.className = 'nearby-card';
+      card.href = `development.html?id=${encodeURIComponent(p.project_name)}`;
+      card.innerHTML = `
+        <div class="nearby-card-img">
+          <img src="${p.cover_image || ''}" alt="${p.project_name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,var(--ig-light),var(--ig-surface))'">
+        </div>
+        <div class="nearby-card-body">
+          <div class="nearby-card-name">${p.project_name}</div>
+          <div class="nearby-card-meta">
+            <span>${p.district || '—'}</span>
+            <span>·</span>
+            <span>${dKm} km</span>
+            <span>·</span>
+            <span>${p.tenure || p.property_type || '—'}</span>
+          </div>
+          <div class="nearby-card-price">${price}</div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    if (nearbyProjects.length > 8) {
+      const more = document.createElement('a');
+      more.className = 'nearby-card';
+      more.style.cssText = 'align-items:center;justify-content:center;background:#fff;min-height:160px;';
+      more.href = 'new-launches.html';
+      more.innerHTML = `<div style="text-align:center;padding:24px;"><div style="font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--ig);">View all ${nearbyProjects.length} homes</div><div style="font-size:12px;color:var(--ig-ink-2);margin-top:6px;">On New Launches</div></div>`;
+      grid.appendChild(more);
+    }
   }
 
   // ── Tab switching ───────────────────────────────────────────────────────
@@ -852,6 +1032,21 @@
             <span style="color:#86868b;">WhatsApp us — we can shortlist resale and rental homes near this school that may not be in the public new-launch database.</span>
           </li>`;
       }
+
+      // Render nearby project cards
+      renderNearbyProjects(school, nearbyProjects);
+
+      // Make result list items clickable to fly to project
+      document.querySelectorAll('#schoolList li[data-project]').forEach(li => {
+        li.style.cursor = 'pointer';
+        li.addEventListener('click', () => {
+          const lat = parseFloat(li.dataset.lat);
+          const lng = parseFloat(li.dataset.lng);
+          if (lat && lng && map) {
+            map.flyTo([lat, lng], 17, { duration: 1 });
+          }
+        });
+      });
 
       // Pre-fill lead form
       document.getElementById('leadTargetSchools').value = school.name;
