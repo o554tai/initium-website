@@ -288,7 +288,7 @@
       </svg>
     </button>
     <div class="pd-modal-img-wrap">
-      <img src="" alt="" id="pdModalImg">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Product preview" id="pdModalImg">
       <span class="swipe-hint" id="pdSwipeHint">&larr; Swipe &rarr;</span>
     </div>
     <div class="pd-modal-body">
@@ -433,7 +433,7 @@
     itemsContainer.innerHTML = cart.map((item, idx) => {
       const product = getProductById(item.productId);
       const img = product ? (getProductImage(product, item.color) || product.emoji) : '';
-      const imgHtml = img.startsWith('assets/') ? '<img src="' + img + '" alt="">' : img;
+      const imgHtml = img.startsWith('assets/') ? '<img src="' + img + '" alt="Product image">' : img;
       return '<div class="cart-item"><div class="cart-item-img">' + imgHtml + '</div><div class="cart-item-info"><div class="cart-item-name">' + item.name + (item.color && item.color !== 'white' ? ' — ' + item.color : '') + '</div><div class="cart-item-price">S$' + item.price + ' each</div><div class="cart-item-qty"><button class="qty-btn" onclick="changeQty(' + idx + ', -1)">-</button><span>' + item.qty + '</span><button class="qty-btn" onclick="changeQty(' + idx + ', 1)">+</button></div></div><button class="cart-item-remove" onclick="removeFromCart(' + idx + ')">Remove</button></div>';
     }).join('');
     document.getElementById('cartSubtotal').textContent = 'S$' + getCartTotal();
