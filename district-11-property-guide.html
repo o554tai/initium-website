@@ -316,12 +316,6 @@
   }
   .cta-block .btn-secondary:hover { border-color: var(--ig); }
 
-  /* Footer */
-  footer {
-    text-align: center; padding: 40px 24px;
-    font-size: 0.8125rem; color: var(--ig-ink-3);
-    border-top: 1px solid rgba(0,0,0,0.06); margin-top: 60px;
-  }
 </style>
   <link rel="stylesheet" href="css/apple-shared.css">
   <link rel="stylesheet" href="css/apple-articles.css">
@@ -329,14 +323,21 @@
 <body>
 
 <!-- Nav -->
-<nav class="nav">
+<nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">INITIUM</a>
-    <div class="nav-links">
-      <a href="/new-launches.html">New Launches</a>
-      <a href="/the-post.html">The Post</a>
-      <a href="/services.html">Services</a>
-      <a href="/contact.html" class="nav-cta">WhatsApp Us</a>
+    <a href="index.html" class="nav-logo">INITI<span>U</span>M</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link" data-page="index">Home</a>
+      <a href="new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
+      <a href="services.html" class="nav-link" data-page="services">Services</a>
+      <a href="calculators.html" class="nav-link" data-page="calculators">Calculators</a>
+      <a href="school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
+      <a href="about.html" class="nav-link" data-page="about">About</a>
+      <a href="team.html" class="nav-link" data-page="team">Team</a>
+      <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
     </div>
   </div>
 </nav>
@@ -635,8 +636,62 @@
 
 </article>
 
-<footer>
-  <p>© 2026 INITIUM. All rights reserved. <a href="/">Back to home</a></p>
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">INITI<span>U</span>M</div>
+      <p class="footer-desc">Built on trust, systems, and the drive to lift everyone higher. Singapore, since 2010.</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/initium.grp" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/Initiumsg/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <div class="footer-links">
+        <a href="new-launches.html" class="footer-link">
+          <span class="footer-link-title">New Launches</span>
+          <span class="footer-link-desc">Early access to developments</span>
+        </a>
+        <a href="services.html" class="footer-link">
+          <span class="footer-link-title">Services</span>
+          <span class="footer-link-desc">Buy, sell, invest</span>
+        </a>
+        <a href="about.html" class="footer-link">
+          <span class="footer-link-title">About</span>
+          <span class="footer-link-desc">Our story and team</span>
+        </a>
+        <a href="calculators.html" class="footer-link">
+          <span class="footer-link-title">Calculators</span>
+          <span class="footer-link-desc">Mortgage, stamp duty, yield</span>
+        </a>
+        <a href="school-finder.html" class="footer-link">
+          <span class="footer-link-title">School Finder</span>
+          <span class="footer-link-desc">Homes near top schools</span>
+        </a>
+        <a href="the-post.html" class="footer-link">
+          <span class="footer-link-title">The Post</span>
+          <span class="footer-link-desc">Market insights</span>
+        </a>
+        <a href="contact.html" class="footer-link">
+          <span class="footer-link-title">Contact</span>
+          <span class="footer-link-desc">Start a conversation</span>
+        </a>
+        <a href="intm-shop.html" class="footer-link">
+          <span class="footer-link-title">INTM Shop</span>
+          <span class="footer-link-desc">Merchandise and tools</span>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 INITIUM. All rights reserved.</span>
+    <span>CEA Licence No: L3010858B</span>
+  </div>
 </footer>
 
 
