@@ -1266,7 +1266,7 @@ def contact_submit():
     return jsonify({
         "success": True,
         "id": submission["id"],
-        "message": "Enquiry received. We will reply within 2 hours."
+        "message": "Enquiry received. We will reply as soon as we can."
     }), 201
 
 
