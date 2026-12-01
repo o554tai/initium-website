@@ -812,9 +812,13 @@
     const guideDistrict = document.getElementById('guideBannerDistrict');
     const guideLink = document.getElementById('guideBannerLink');
     const districtGuides = {
+      'D09': { name: 'District 9', url: 'district-09-property-guide.html' },
       'D10': { name: 'District 10', url: 'district-10-property-guide.html' },
       'D11': { name: 'District 11', url: 'district-11-property-guide.html' },
-      'D15': { name: 'District 15', url: 'district-15-property-guide.html' }
+      'D15': { name: 'District 15', url: 'district-15-property-guide.html' },
+      'D19': { name: 'District 19', url: 'district-19-property-guide.html' },
+      'D21': { name: 'District 21', url: 'district-21-property-guide.html' },
+      'D28': { name: 'District 28', url: 'district-28-property-guide.html' }
     };
     if (districtGuides[district]) {
       guideDistrict.textContent = districtGuides[district].name;
