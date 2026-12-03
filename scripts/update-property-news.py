@@ -776,7 +776,7 @@ def generate_archive_html(archived: list[dict]):
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Connect</div>
-      <a href="https://wa.me/6588464814" target="_blank">WhatsApp</a>
+      <a href="https://wa.me/6596452234" target="_blank">WhatsApp</a>
       <a href="https://www.instagram.com/initium.grp" target="_blank">Instagram</a>
       <a href="mailto:hello@initium.sg">Email</a>
     </div>

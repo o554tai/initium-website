@@ -13,7 +13,7 @@
 | Additional categories | Real Estate Consultant, Property Management Company, Real Estate Appraiser |
 | Address | 1 Kim Seng Promenade #17-10/12, Great World City, West Tower, Singapore 237994 |
 | Service areas | Singapore (all districts) |
-| Phone | +65 8846 4814 |
+| Phone | +65 9645 2234 |
 | Website | https://initium.sg |
 | Hours | Monday – Sunday, 00:00 – 23:59 (or set actual office hours) |
 
@@ -27,7 +27,7 @@ Google usually requires postcard verification or video verification.
 2. Write a description that includes keywords: Singapore property agent, new launch condo, resale, HDB, landed, investment property.
 3. Add services: Buyer advisory, Seller marketing, New launch advisory, Rental management, Property investment.
 4. Add products/links to `/new-launches.html`, `/services.html`, `/review-us.html`.
-5. Turn on messaging and set WhatsApp number to +65 8846 4814.
+5. Turn on messaging and set WhatsApp number to +65 9645 2234.
 
 ## Step 4: Get reviews
 Use the templates below via WhatsApp or email after a successful transaction or positive interaction.
@@ -46,7 +46,7 @@ Use the templates below via WhatsApp or email after a successful transaction or 
 >
 > Thank you,
 > Tasso Chan
-> INITIUM | +65 8846 4814
+> INITIUM | +65 9645 2234
 
 ## Step 5: Replace placeholder on the website
 After verification, Google will give you a Place ID. Replace `PLACE_ID_PLACEHOLDER` in `review-us.html` with the real Place ID so the review button opens directly to your form.

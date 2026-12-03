@@ -38,7 +38,7 @@
 4. Enter business details:
    - **Legal Name:** (as per ACRA)
    - **Address:** (registered address)
-   - **Phone:** +65 8846 4814
+   - **Phone:** +65 9645 2234
 5. Upload documents → wait for approval (usually 24–48 hours)
 
 ---
