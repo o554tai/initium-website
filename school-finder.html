@@ -787,7 +787,7 @@ function slugify(name) {
 
     // OneMap Singapore tiles (clean, no API key for 2D Default)
     L.tileLayer('https://www.onemap.gov.sg/maps/tiles/Default/{z}/{x}/{y}.png', {
-      attribution: '<img src="https://www.onemap.gov.sg/images/oneMapLogo.png" style="height:16px;vertical-align:middle;opacity:.7;"> OneMap | &copy; SLA',
+      attribution: '<img src="https://www.onemap.gov.sg/images/oneMapLogo.png" style="height:16px;vertical-align:middle;opacity:.7;" decoding="async"> OneMap | &copy; SLA',
       maxZoom: 19,
       minZoom: 11,
     }).addTo(map);
@@ -966,7 +966,7 @@ function slugify(name) {
       card.href = `new-launch/${slugify(p.project_name)}/`;
       card.innerHTML = `
         <div class="nearby-card-img">
-          <img src="${p.cover_image || ''}" alt="${p.project_name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,var(--ig-light),var(--ig-surface))'">
+          <img src="${p.cover_image || ''}" alt="${p.project_name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,var(--ig-light),var(--ig-surface))'" decoding="async">
         </div>
         <div class="nearby-card-body">
           <div class="nearby-card-name">${p.project_name}</div>

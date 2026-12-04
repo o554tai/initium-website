@@ -364,7 +364,7 @@
 
   function productImageHtml(product, color, classes) {
     const src = getProductImage(product, color || Object.keys(product.images)[0]);
-    if (src) return '<img src="' + src + '" class="' + classes + '" alt="' + product.name + '">';
+    if (src) return '<img src="' + src + '" class="' + classes + '" alt="' + product.name + '" decoding="async">';
     return '<span class="emoji">' + product.emoji + '</span>';
   }
 
@@ -393,7 +393,7 @@
     itemsContainer.innerHTML = cart.map((item, idx) => {
       const product = getProductById(item.productId);
       const img = product ? (getProductImage(product, item.color) || product.emoji) : '';
-      const imgHtml = img.startsWith('assets/') ? '<img src="' + img + '" alt="">' : img;
+      const imgHtml = img.startsWith('assets/') ? '<img src="' + img + '" alt="" decoding="async" loading="lazy">' : img;
       return '<div class="cart-item"><div class="cart-item-img">' + imgHtml + '</div><div class="cart-item-info"><div class="cart-item-name">' + item.name + (item.color && item.color !== 'white' ? ' \u2014 ' + item.color : '') + '</div><div class="cart-item-price">S$' + item.price + ' each</div><div class="cart-item-qty"><button class="qty-btn" onclick="changeQty(' + idx + ', -1)">-</button><span>' + item.qty + '</span><button class="qty-btn" onclick="changeQty(' + idx + ', 1)">+</button></div></div><button class="cart-item-remove" onclick="removeFromCart(' + idx + ')">Remove</button></div>';
     }).join('');
     document.getElementById('cartSubtotal').textContent = 'S$' + getCartTotal();
@@ -481,7 +481,7 @@
     document.getElementById('relatedGrid').innerHTML = related.map(p => {
       const firstColor = p.colors && p.colors[0] ? p.colors[0].key : 'white';
       const src = getProductImage(p, firstColor);
-      const img = src ? '<img src="' + src + '" alt="">' : '<span class="emoji">' + p.emoji + '</span>';
+      const img = src ? '<img src="' + src + '" alt="" decoding="async" loading="lazy">' : '<span class="emoji">' + p.emoji + '</span>';
       return '<a href="product.html?id=' + p.id + '" class="mini-card"><div class="mini-img">' + img + '</div><div class="mini-info"><div class="mini-name">' + p.name + '</div><div class="mini-price">S$' + p.price + '</div></div></a>';
     }).join('');
   }
@@ -494,7 +494,7 @@
     const wrap = document.getElementById('pdMainImg');
     const src = getProductImage(currentProduct, color);
     if (src) {
-      wrap.innerHTML = (currentProduct.badge ? '<div class="pd-badge">' + currentProduct.badge + '</div>' : '') + '<img src="' + src + '" class="pd-main-img" alt="' + currentProduct.name + '">';
+      wrap.innerHTML = (currentProduct.badge ? '<div class="pd-badge">' + currentProduct.badge + '</div>' : '') + '<img src="' + src + '" class="pd-main-img" alt="' + currentProduct.name + '" decoding="async" loading="lazy">';
     } else {
       wrap.innerHTML = (currentProduct.badge ? '<div class="pd-badge">' + currentProduct.badge + '</div>' : '') + '<span class="emoji">' + currentProduct.emoji + '</span>';
     }

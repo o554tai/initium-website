@@ -776,7 +776,7 @@ function slugify(name) {
       return `
         <a href="new-launch/${slugify(p.project_name || '')}/" class="project-card reveal ${staggerClass}" data-name="${(p.project_name||'').toLowerCase()}" data-district="${p.district||''}" data-type="${type}" data-tenure="${(p.tenure||'').toLowerCase()}">
           <div class="project-img">
-            <img src="${p.cover_image || ''}" alt="${p.project_name || ''}" loading="lazy" onerror="this.style.display='none'">
+            <img src="${p.cover_image || ''}" alt="${p.project_name || ''}" loading="lazy" onerror="this.style.display='none'" decoding="async">
             <span class="project-badge ${soldClass}">${badgeText}</span>
           </div>
           <div class="project-info">
