@@ -30,5 +30,6 @@
 function selectAll(){ const k=document.getElementById('key'); const r=document.createRange(); r.selectNodeContents(k); const s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
 function copyKey(){ navigator.clipboard.writeText('initium-J9hvgjbXKzyJtImRXjf_zlYSUg45v0JS').then(()=>{ document.getElementById('done').style.display='block'; selectAll(); }); }
 </script>
+  <script src="/js/tracking.js" defer></script>
 </body>
 </html>

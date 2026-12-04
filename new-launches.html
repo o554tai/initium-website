@@ -200,9 +200,81 @@
       color: var(--apple-muted);
       margin-left: auto;
     }
+    .filter-row {
+      width: 100%;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-select-xs {
+      padding: 0.7rem 2rem 0.7rem 1rem;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 980px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      background: var(--apple-light);
+      cursor: pointer;
+      min-width: 130px;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.85rem center;
+    }
+    .filter-select-xs:focus { outline: none; border-color: var(--accent); }
+    .filter-clear {
+      padding: 0.7rem 1.1rem;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 980px;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--apple-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-clear:hover { border-color: var(--accent); color: var(--accent); }
+    .active-filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    .active-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 980px;
+      background: rgba(80,200,120,0.12);
+      color: #1a5c34;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .active-filter-chip button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      color: inherit;
+      padding: 0;
+    }
+    .sold-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sold-toggle input { accent-color: var(--accent); }
     @media (max-width: 900px) {
       .filter-inner { flex-direction: column; align-items: stretch; }
       .filter-count { margin-left: 0; margin-top: 0.5rem; }
+      .filter-row { gap: 0.5rem; }
+      .filter-select-xs { flex: 1; min-width: 100px; }
     }
 
     /* Projects section */
@@ -524,6 +596,46 @@
       <option value="99-Year">99-Year</option>
       <option value="999-Year">999-Year</option>
     </select>
+    <div class="filter-row">
+      <select class="filter-select-xs" id="minPriceFilter">
+        <option value="">Min Price</option>
+        <option value="500000">$500k</option>
+        <option value="1000000">$1M</option>
+        <option value="1500000">$1.5M</option>
+        <option value="2000000">$2M</option>
+        <option value="3000000">$3M+</option>
+      </select>
+      <select class="filter-select-xs" id="maxPriceFilter">
+        <option value="">Max Price</option>
+        <option value="1000000">$1M</option>
+        <option value="1500000">$1.5M</option>
+        <option value="2000000">$2M</option>
+        <option value="3000000">$3M</option>
+        <option value="5000000">$5M+</option>
+      </select>
+      <select class="filter-select-xs" id="topFilter">
+        <option value="">TOP Year</option>
+        <option value="2025">2025</option>
+        <option value="2026">2026</option>
+        <option value="2027">2027</option>
+        <option value="2028">2028</option>
+        <option value="2029">2029</option>
+        <option value="2030">2030+</option>
+      </select>
+      <select class="filter-select-xs" id="sortFilter">
+        <option value="">Sort by</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="top-asc">TOP: Earliest</option>
+        <option value="name-asc">Name: A-Z</option>
+      </select>
+      <label class="sold-toggle" title="Show sold-out projects">
+        <input type="checkbox" id="soldOutFilter" checked>
+        <span>Show sold out</span>
+      </label>
+      <button class="filter-clear" id="clearFiltersBtn">Clear filters</button>
+    </div>
+    <div class="active-filters" id="activeFilters"></div>
     <div class="filter-pills" id="typePills">
       <button class="filter-pill active" data-type="">All</button>
       <button class="filter-pill" data-type="Condo">Condo</button>
@@ -806,6 +918,11 @@ function slugify(name) {
     const query = document.getElementById('searchInput').value.toLowerCase().trim();
     const district = document.getElementById('districtFilter').value;
     const tenure = document.getElementById('tenureFilter').value;
+    const minPrice = parseFloat(document.getElementById('minPriceFilter').value) || 0;
+    const maxPrice = parseFloat(document.getElementById('maxPriceFilter').value) || Infinity;
+    const topYear = document.getElementById('topFilter').value;
+    const sortValue = document.getElementById('sortFilter').value;
+    const showSold = document.getElementById('soldOutFilter').checked;
     const typeBtn = document.querySelector('.filter-pill.active');
     const type = typeBtn ? typeBtn.dataset.type : '';
 
@@ -827,10 +944,45 @@ function slugify(name) {
       const pType = getProjectType(p.property_type);
       const matchType = !type || pType === type;
 
-      return matchQuery && matchDistrict && matchTenure && matchType;
+      const effectiveMin = (p.min_price > 0 ? p.min_price : p.max_price) || 0;
+      const effectiveMax = (p.max_price > 0 ? p.max_price : p.min_price) || Infinity;
+      const matchPrice = effectiveMax >= minPrice && effectiveMin <= maxPrice;
+
+      const pyear = String(p.expected_top || p.top_date || '').slice(0,4);
+      const matchTop = !topYear || pyear === topYear || (topYear === '2030' && parseInt(pyear) >= 2030);
+
+      const matchSold = showSold || !p.sold_out;
+
+      return matchQuery && matchDistrict && matchTenure && matchType && matchPrice && matchTop && matchSold;
     });
 
+    // Sort
+    if (sortValue) {
+      filteredProjects.sort((a, b) => {
+        if (sortValue === 'price-asc') {
+          const pa = a.min_price || a.max_price || Infinity;
+          const pb = b.min_price || b.max_price || Infinity;
+          return pa - pb;
+        }
+        if (sortValue === 'price-desc') {
+          const pa = a.max_price || a.min_price || 0;
+          const pb = b.max_price || b.min_price || 0;
+          return pb - pa;
+        }
+        if (sortValue === 'top-asc') {
+          const ta = String(a.expected_top || a.top_date || '9999');
+          const tb = String(b.expected_top || b.top_date || '9999');
+          return ta.localeCompare(tb);
+        }
+        if (sortValue === 'name-asc') {
+          return (a.project_name || '').localeCompare(b.project_name || '');
+        }
+        return 0;
+      });
+    }
+
     renderProjects(filteredProjects);
+    renderActiveFilters();
 
     /* District guide banner */
     const banner = document.getElementById('districtGuideBanner');
@@ -859,6 +1011,12 @@ function slugify(name) {
   document.getElementById('searchInput').addEventListener('input', debounce(applyFilters, 200));
   document.getElementById('districtFilter').addEventListener('change', applyFilters);
   document.getElementById('tenureFilter').addEventListener('change', applyFilters);
+  document.getElementById('minPriceFilter').addEventListener('change', applyFilters);
+  document.getElementById('maxPriceFilter').addEventListener('change', applyFilters);
+  document.getElementById('topFilter').addEventListener('change', applyFilters);
+  document.getElementById('sortFilter').addEventListener('change', applyFilters);
+  document.getElementById('soldOutFilter').addEventListener('change', applyFilters);
+  document.getElementById('clearFiltersBtn').addEventListener('click', clearFilters);
 
   document.getElementById('typePills').addEventListener('click', e => {
     if (e.target.classList.contains('filter-pill')) {
@@ -872,6 +1030,52 @@ function slugify(name) {
     displayCount += 6;
     renderProjects(filteredProjects);
   });
+
+  function renderActiveFilters() {
+    const container = document.getElementById('activeFilters');
+    const chips = [];
+    const query = document.getElementById('searchInput').value.trim();
+    const district = document.getElementById('districtFilter').value;
+    const tenure = document.getElementById('tenureFilter').value;
+    const minPrice = document.getElementById('minPriceFilter').value;
+    const maxPrice = document.getElementById('maxPriceFilter').value;
+    const topYear = document.getElementById('topFilter').value;
+    const typeBtn = document.querySelector('.filter-pill.active');
+    const type = typeBtn ? typeBtn.dataset.type : '';
+
+    if (query) chips.push({ label: `Search: ${query}`, clear: () => document.getElementById('searchInput').value = '' });
+    if (district) chips.push({ label: districtNames[district] || district, clear: () => document.getElementById('districtFilter').value = '' });
+    if (tenure) chips.push({ label: tenure, clear: () => document.getElementById('tenureFilter').value = '' });
+    if (type) chips.push({ label: type, clear: () => { document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active')); document.querySelector('.filter-pill[data-type=""]').classList.add('active'); } });
+    if (minPrice) chips.push({ label: `Min $${(minPrice/1e6).toFixed(minPrice >= 1e6 ? 0 : 1)}M`, clear: () => document.getElementById('minPriceFilter').value = '' });
+    if (maxPrice) chips.push({ label: `Max $${(maxPrice/1e6).toFixed(maxPrice >= 1e6 ? 0 : 1)}M`, clear: () => document.getElementById('maxPriceFilter').value = '' });
+    if (topYear) chips.push({ label: `TOP ${topYear}`, clear: () => document.getElementById('topFilter').value = '' });
+
+    container.innerHTML = chips.map((c, i) => `
+      <span class="active-filter-chip">
+        ${c.label}
+        <button type="button" data-idx="${i}" aria-label="Remove filter">&times;</button>
+      </span>
+    `).join('');
+
+    container.querySelectorAll('button').forEach((btn, i) => {
+      btn.addEventListener('click', () => { chips[i].clear(); applyFilters(); });
+    });
+  }
+
+  function clearFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('districtFilter').value = '';
+    document.getElementById('tenureFilter').value = '';
+    document.getElementById('minPriceFilter').value = '';
+    document.getElementById('maxPriceFilter').value = '';
+    document.getElementById('topFilter').value = '';
+    document.getElementById('sortFilter').value = '';
+    document.getElementById('soldOutFilter').checked = true;
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    document.querySelector('.filter-pill[data-type=""]').classList.add('active');
+    applyFilters();
+  }
 
   function debounce(fn, wait) {
     let t;
@@ -921,5 +1125,6 @@ function slugify(name) {
     });
   })();
 </script>
+  <script src="/js/tracking.js" defer></script>
 </body>
 </html>
