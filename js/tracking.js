@@ -9,22 +9,33 @@
   function init(config) {
     const gaId = config.ga4_measurement_id;
     const pixelId = config.meta_pixel_id;
+    const googleAdsId = config.google_ads_conversion_id;
+    const googleAdsLabel = config.google_ads_conversion_label;
     const domain = config.domain || window.location.hostname;
+    const hasGoogleTag = (gaId && !gaId.includes('REPLACE_WITH')) || (googleAdsId && !googleAdsId.includes('REPLACE_WITH'));
 
-    // Google Analytics 4
-    if (gaId && !gaId.includes('REPLACE_WITH')) {
+    // Google tag (GA4 + Google Ads)
+    if (hasGoogleTag) {
+      const gtagId = (gaId && !gaId.includes('REPLACE_WITH')) ? gaId : googleAdsId;
       const gtagScript = document.createElement('script');
       gtagScript.async = true;
-      gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+      gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + gtagId;
       document.head.appendChild(gtagScript);
 
       window.dataLayer = window.dataLayer || [];
       window.gtag = function() { window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
-      window.gtag('config', gaId, {
-        send_page_view: true,
-        cookie_flags: 'SameSite=None;Secure'
-      });
+
+      if (gaId && !gaId.includes('REPLACE_WITH')) {
+        window.gtag('config', gaId, {
+          send_page_view: true,
+          cookie_flags: 'SameSite=None;Secure'
+        });
+      }
+
+      if (googleAdsId && !googleAdsId.includes('REPLACE_WITH')) {
+        window.gtag('config', googleAdsId);
+      }
     }
 
     // Meta Pixel
@@ -61,6 +72,17 @@
       }
     };
 
+    // Google Ads conversion helper
+    function fireGoogleAdsConversion(value) {
+      if (window.gtag && googleAdsId && !googleAdsId.includes('REPLACE_WITH') && googleAdsLabel && !googleAdsLabel.includes('REPLACE_WITH')) {
+        window.gtag('event', 'conversion', {
+          send_to: googleAdsId + '/' + googleAdsLabel,
+          value: value || 1.0,
+          currency: 'SGD'
+        });
+      }
+    }
+
     // Track WhatsApp clicks
     document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(link) {
       link.addEventListener('click', function() {
@@ -68,6 +90,7 @@
           location: link.closest('section, header, footer, .sticky-cta')?.tagName || 'body',
           url: link.href
         });
+        fireGoogleAdsConversion(1.0);
       });
     });
 
@@ -75,6 +98,7 @@
     document.querySelectorAll('a[href^="tel:"]').forEach(function(link) {
       link.addEventListener('click', function() {
         window.trackEvent('phone_click', { url: link.href });
+        fireGoogleAdsConversion(1.0);
       });
     });
 
@@ -89,6 +113,7 @@
     document.querySelectorAll('form').forEach(function(form) {
       form.addEventListener('submit', function() {
         window.trackEvent('form_submit', { form_id: form.id || 'unknown' });
+        fireGoogleAdsConversion(1.0);
       });
     });
 
