@@ -375,6 +375,25 @@
   </div>
 </section>
 
+<!-- Stats -->
+<section class="stats-section" style="padding:5rem 4vw;background:#111;color:#fff;text-align:center;">
+  <div class="stats-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2rem;max-width:1000px;margin:0 auto;">
+    <div><div style="font-size:2.5rem;font-weight:700;color:var(--accent);">70+</div><div style="color:rgba(255,255,255,0.7);">Agents</div></div>
+    <div><div style="font-size:2.5rem;font-weight:700;color:var(--accent);">300+</div><div style="color:rgba(255,255,255,0.7);">New Launches</div></div>
+    <div><div style="font-size:2.5rem;font-weight:700;color:var(--accent);">22</div><div style="color:rgba(255,255,255,0.7);">District Guides</div></div>
+    <div><div style="font-size:2.5rem;font-weight:700;color:var(--accent);">2010</div><div style="color:rgba(255,255,255,0.7);">Serving Singapore</div></div>
+  </div>
+</section>
+
+<!-- Featured In -->
+<section class="featured-section" id="featuredIn" style="padding:4rem 4vw;background:#fafafa;text-align:center;display:none;">
+  <div class="section-content reveal">
+    <h2 style="margin-bottom:2rem;">As featured in</h2>
+    <div id="featuredLogos" style="display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;align-items:center;max-width:900px;margin:0 auto;">
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="cta-section" id="contact">
   <div class="section-content reveal">
@@ -473,5 +492,19 @@
 <script src="js/apple.js"></script>
 
   <script src="/js/tracking.js" defer></script>
+  <script src="/js/exit-intent.js" defer></script>
+  <script>
+    fetch('/data/featured-in.json')
+      .then(r => r.json())
+      .then(data => {
+        if (!Array.isArray(data) || !data.length) return;
+        const section = document.getElementById('featuredIn');
+        const grid = document.getElementById('featuredLogos');
+        grid.innerHTML = data.map(item => `
+          <a href="${item.url}" target="_blank" rel="noopener" style="display:inline-block;padding:0.75rem 1.25rem;background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:0.75rem;font-weight:600;color:#111;text-decoration:none;min-width:140px;">${item.name}</a>
+        `).join('');
+        section.style.display = 'block';
+      });
+  </script>
 </body>
 </html>
