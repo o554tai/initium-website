@@ -379,24 +379,27 @@
     }
     .property-grid::-webkit-scrollbar { display: none; }
     .property-card {
-      flex: 0 0 320px;
-      background: var(--apple-light);
-      border-radius: 20px;
+      flex: 0 0 300px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 18px;
       overflow: hidden;
       scroll-snap-align: start;
       text-align: left;
-      transition: transform 0.3s, box-shadow 0.3s;
+      transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s cubic-bezier(0.16,1,0.3,1);
       text-decoration: none;
       color: inherit;
-      display: block;
+      display: flex;
+      flex-direction: column;
     }
-    .property-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+    .property-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); border-color: rgba(80,200,120,0.25); }
     .property-card.sold-out { opacity: 0.7; }
     .property-card.sold-out .property-img img { filter: grayscale(1); }
     .property-card .property-img {
-      height: 360px;
+      aspect-ratio: 3 / 2;
       overflow: hidden;
       position: relative;
+      background: linear-gradient(135deg, #f0f0f2, #e8e8eb);
     }
     .property-card .property-img img {
       width: 100%;
@@ -408,16 +411,16 @@
     .property-card:hover .property-img img { transform: scale(1.04); }
     .property-badges {
       position: absolute;
-      top: 1rem; left: 1rem; right: 1rem;
+      top: 0.875rem; left: 0.875rem; right: 0.875rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.4rem;
     }
     .property-badge {
       background: rgba(255,255,255,0.96);
       backdrop-filter: blur(8px);
-      padding: 0.35rem 0.8rem;
-      font-size: 0.7rem;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -426,26 +429,52 @@
       border: 1px solid rgba(0,0,0,0.04);
     }
     .property-badge.sold { background: #1d1d1f; color: #fff; }
-    .property-info { padding: 1.5rem; }
+    .property-info { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
     .property-name {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
       letter-spacing: -0.01em;
+      line-height: 1.2;
     }
     .property-loc {
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       color: var(--apple-muted);
       margin-bottom: 0.75rem;
     }
+    .property-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+      margin-top: auto;
+    }
+    .property-spec {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.55rem;
+      background: rgba(80,200,120,0.08);
+      color: #1a5c34;
+      border-radius: 980px;
+      font-size: 0.72rem;
+      font-weight: 500;
+    }
+    .property-spec svg {
+      width: 11px; height: 11px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
     .property-price {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--accent);
+      margin-top: auto;
     }
-    .property-price.po-eq { color: var(--apple-muted); font-weight: 500; }
+    .property-price.po-eq { color: var(--apple-muted); font-weight: 500; font-size: 0.95rem; }
     .view-all-link {
       color: var(--accent);
       text-decoration: none;
