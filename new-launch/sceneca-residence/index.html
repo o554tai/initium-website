@@ -122,63 +122,87 @@
   ]
   </script>
   <style>
-    .dev-hero { position: relative; min-height: 70vh; display: flex; align-items: flex-end; overflow: hidden; }
-    .dev-hero-bg { position: absolute; inset: 0; z-index: 0; }
-    .dev-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .dev-hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.6) 50%, rgba(26,26,26,0.3) 100%); z-index: 1; }
-    .dev-hero-inner { position: relative; z-index: 2; width: 100%; max-width: var(--container-max); margin: 0 auto; padding: var(--space-16) var(--page-pad-x) var(--space-10); }
-    .dev-hero-badge { display: inline-block; padding: var(--space-1) var(--space-3); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: var(--accent); color: var(--white); border-radius: 2px; margin-bottom: var(--space-4); }
-    .dev-hero-badge.sold-out { background: var(--text-tertiary); }
-    .dev-hero h1 { font-family: var(--font-display); font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl)); font-weight: 600; color: var(--white); margin-bottom: var(--space-3); line-height: 1.1; }
-    .dev-hero-loc { font-size: var(--text-lg); color: rgba(255,255,255,0.7); margin-bottom: var(--space-6); }
-    .dev-hero-stats { display: flex; gap: var(--space-8); flex-wrap: wrap; }
-    .dev-hero-stat { text-align: left; }
-    .dev-hero-stat-value { font-family: var(--font-mono); font-size: var(--text-xl); font-weight: 600; color: var(--white); }
-    .dev-hero-stat-label { font-size: var(--text-xs); color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; }
-    .info-bar { background: var(--white); border-bottom: 1px solid rgba(0,0,0,0.06); padding: var(--space-6) var(--page-pad-x); }
-    .info-bar-inner { max-width: var(--container-max); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-6); }
-    .info-bar-item { text-align: center; }
-    .info-bar-value { font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-1); }
-    .info-bar-label { font-size: var(--text-xs); color: var(--text-tertiary); letter-spacing: 0.06em; text-transform: uppercase; }
-    .dev-section { padding: var(--space-16) var(--page-pad-x); max-width: var(--container-max); margin: 0 auto; }
-    .dev-section + .dev-section { padding-top: 0; }
-    .dev-section-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; margin-bottom: var(--space-6); color: var(--text-primary); }
-    .dev-section-body { font-size: var(--text-base); line-height: 1.7; color: var(--text-secondary); max-width: 720px; }
-    .dev-section-body p { margin-bottom: var(--space-4); }
-    .pricing-table { width: 100%; border-collapse: collapse; margin-top: var(--space-4); }
-    .pricing-table th, .pricing-table td { padding: var(--space-3) var(--space-4); text-align: left; font-size: var(--text-sm); border-bottom: 1px solid rgba(0,0,0,0.06); }
-    .pricing-table th { font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.06em; text-transform: uppercase; font-size: var(--text-xs); background: var(--surface); }
-    .pricing-table td { color: var(--text-primary); }
-    .pricing-table tr:hover td { background: var(--surface); }
-    .floorplans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
-    .floorplan-card { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--radius-sm); padding: var(--space-5); text-align: center; cursor: pointer; transition: all var(--transition-fast); }
-    .floorplan-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
-    .floorplan-card .type-icon { width: 48px; height: 48px; margin: 0 auto var(--space-3); border-radius: var(--radius-sm); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600; color: var(--accent); }
-    .floorplan-card .type-name { font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-1); }
-    .floorplan-card .type-meta { font-size: var(--text-sm); color: var(--text-tertiary); }
-    .avail-box { background: var(--dark); color: var(--white); padding: var(--space-6); border-radius: var(--radius-sm); text-align: center; margin-bottom: var(--space-6); }
-    .avail-box .avail-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; margin-bottom: var(--space-2); }
-    .avail-box p { color: rgba(255,255,255,0.7); margin: 0; font-size: var(--text-base); }
-    .sold-out-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin: var(--space-6) 0; }
-    .sold-out-card { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--radius-sm); padding: var(--space-5); }
-    .sold-out-card-title { font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-2); }
-    .sold-out-card ul { margin: 0; padding-left: var(--space-4); font-size: var(--text-sm); }
-    .dev-cta { background: var(--dark); padding: var(--space-16) var(--page-pad-x); text-align: center; }
-    .dev-cta h2 { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 600; color: var(--white); margin-bottom: var(--space-4); }
-    .dev-cta p { color: rgba(255,255,255,0.6); max-width: 480px; margin: 0 auto var(--space-8); }
-    .dev-cta .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4) var(--space-6); border-radius: var(--radius-sm); font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; text-decoration: none; transition: all 0.2s; }
-    .dev-cta .btn-primary { background: var(--accent); color: var(--white); }
-    .dev-cta .btn-primary:hover { background: var(--dark); }
-    .dev-cta .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: var(--white); margin-left: var(--space-4); }
-    .dev-cta .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-    .faq-section { background: var(--surface); }
-    .faq-item { margin-bottom: var(--space-5); }
-    .faq-item h3 { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-2); color: var(--text-primary); }
-    .faq-item p { color: var(--text-secondary); line-height: 1.7; }
-    .breadcrumbs { font-size: var(--text-sm); color: var(--text-tertiary); margin-bottom: var(--space-4); max-width: var(--container-max); margin: 0 auto; padding: var(--space-4) var(--page-pad-x); }
-    .breadcrumbs a { color: var(--text-secondary); text-decoration: none; }
-    .breadcrumbs a:hover { text-decoration: underline; }
-    @media (max-width: 768px) { .dev-hero-stats { gap: var(--space-4); } .dev-hero-stat-value { font-size: var(--text-base); } }
+    :root { --project-hero-height: min(80vh, 720px); }
+    .project-breadcrumbs { padding: var(--space-4) 0; font-size: var(--text-sm); color: var(--text-tertiary); }
+    .project-breadcrumbs a { color: var(--text-secondary); }
+    .project-breadcrumbs a:hover { color: var(--accent); }
+    .project-hero { position: relative; min-height: var(--project-hero-height); display: flex; align-items: flex-end; overflow: hidden; background: var(--dark); }
+    .project-hero__media { position: absolute; inset: 0; z-index: 0; }
+    .project-hero__media img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+    .project-hero__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,26,26,0.3) 0%, rgba(26,26,26,0.75) 60%, rgba(26,26,26,0.95) 100%); z-index: 1; }
+    .project-hero__content { position: relative; z-index: 2; width: 100%; max-width: var(--container-max); margin: 0 auto; padding: var(--space-16) var(--page-pad-x) var(--space-10); color: var(--white); }
+    .project-hero__badge { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3); font-family: var(--font-display); font-size: var(--text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; background: var(--accent); color: var(--white); border-radius: var(--radius-sm); margin-bottom: var(--space-4); }
+    .project-hero__badge.sold { background: var(--text-tertiary); }
+    .project-hero__badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+    .project-hero__title { font-family: var(--font-display); font-size: clamp(var(--text-4xl), 6vw, var(--text-6xl)); font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-bottom: var(--space-4); max-width: 900px; }
+    .project-hero__location { font-size: var(--text-lg); color: rgba(255,255,255,0.75); margin-bottom: var(--space-8); }
+    .project-hero__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, max-content)); gap: var(--space-8); margin-bottom: var(--space-8); }
+    .project-hero__stat { display: flex; flex-direction: column; gap: var(--space-1); }
+    .project-hero__stat-value { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; color: var(--white); }
+    .project-hero__stat-label { font-size: var(--text-xs); color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.08em; }
+    .project-hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+    .project-hero__ctas .btn { padding: var(--space-3) var(--space-6); font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; border-radius: var(--radius-sm); text-decoration: none; transition: all 0.2s; }
+    .project-hero__ctas .btn-primary { background: var(--accent); color: var(--white); border: 1px solid var(--accent); }
+    .project-hero__ctas .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .project-hero__ctas .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.35); }
+    .project-hero__ctas .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    @media (max-width: 640px) { .project-hero__stats { gap: var(--space-6); } .project-hero__ctas .btn { width: 100%; text-align: center; } }
+    .info-strip { background: var(--white); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .info-strip__inner { max-width: var(--container-max); margin: 0 auto; padding: var(--space-6) var(--page-pad-x); display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-6); }
+    .info-strip__item { text-align: center; padding: var(--space-3) 0; }
+    .info-strip__value { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-1); }
+    .info-strip__label { font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; }
+    .project-section { padding: var(--space-16) 0; }
+    .project-section + .project-section { padding-top: 0; }
+    .project-section__title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-6); letter-spacing: -0.01em; }
+    .project-section__body { font-size: var(--text-base); line-height: 1.8; color: var(--text-secondary); max-width: 720px; }
+    .project-section__body p + p { margin-top: var(--space-4); }
+    .unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); }
+    .unit-card { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--radius-md); padding: var(--space-6); text-align: center; transition: all var(--transition-fast); }
+    .unit-card:hover { border-color: var(--accent); box-shadow: var(--shadow-md); }
+    .unit-card__icon { width: 56px; height: 56px; margin: 0 auto var(--space-4); border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; color: var(--accent); }
+    .unit-card__name { font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-1); }
+    .unit-card__meta { font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-2); }
+    .unit-card__price { font-size: var(--text-sm); font-weight: 600; color: var(--accent-dark); }
+    .pricing-note { font-size: var(--text-sm); color: var(--text-tertiary); margin-top: var(--space-4); }
+    .map-section__grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: var(--space-8); align-items: start; }
+    .map-frame { width: 100%; aspect-ratio: 16/10; border: 0; border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
+    .map-info { display: flex; flex-direction: column; gap: var(--space-4); }
+    .map-info__item { padding: var(--space-4) 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .map-info__label { font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--space-1); }
+    .map-info__value { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 500; color: var(--text-primary); }
+    @media (max-width: 768px) { .map-section__grid { grid-template-columns: 1fr; } }
+    .soldout-section { background: var(--surface); }
+    .soldout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+    .soldout-card { background: var(--white); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-md); padding: var(--space-6); }
+    .soldout-card__title { font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-3); }
+    .soldout-card ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+    .soldout-card li { font-size: var(--text-sm); }
+    .soldout-card a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+    .soldout-card a:hover { color: var(--dark); }
+    .faq-list { display: flex; flex-direction: column; gap: var(--space-4); max-width: 800px; }
+    .faq-item { background: var(--white); border: 1px solid rgba(0,0,0,0.06); border-radius: var(--radius-md); padding: var(--space-5) var(--space-6); }
+    .faq-item__q { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-2); }
+    .faq-item__a { font-size: var(--text-base); line-height: 1.7; color: var(--text-secondary); }
+    .project-cta { background: var(--dark); padding: var(--space-20) var(--page-pad-x); text-align: center; }
+    .project-cta__title { font-family: var(--font-display); font-size: clamp(var(--text-3xl), 4vw, var(--text-5xl)); font-weight: 700; color: var(--white); margin-bottom: var(--space-4); }
+    .project-cta__text { color: var(--text-on-dark-muted); font-size: var(--text-lg); max-width: 520px; margin: 0 auto var(--space-8); }
+    .project-cta__buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-4); }
+    .project-cta__buttons .btn { padding: var(--space-4) var(--space-8); font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; border-radius: var(--radius-sm); text-decoration: none; transition: all 0.2s; }
+    .project-cta__buttons .btn-primary { background: var(--accent); color: var(--white); }
+    .project-cta__buttons .btn-primary:hover { background: var(--accent-dark); }
+    .project-cta__buttons .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: var(--white); }
+    .project-cta__buttons .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    @media (max-width: 640px) { .project-cta__buttons .btn { width: 100%; } }
+    .site-footer { background: var(--dark-2); color: var(--text-on-dark-muted); padding: var(--space-12) var(--page-pad-x) var(--space-8); font-size: var(--text-sm); }
+    .site-footer__inner { max-width: var(--container-max); margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: var(--space-8); margin-bottom: var(--space-10); }
+    .site-footer__brand { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--white); margin-bottom: var(--space-3); }
+    .site-footer__col-title { font-family: var(--font-display); font-size: var(--text-xs); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--white); margin-bottom: var(--space-4); }
+    .site-footer__links { display: flex; flex-direction: column; gap: var(--space-3); }
+    .site-footer__links a:hover { color: var(--white); }
+    .site-footer__bottom { max-width: var(--container-max); margin: 0 auto; padding-top: var(--space-6); border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
+    @media (max-width: 768px) { .site-footer__inner { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .site-footer__inner { grid-template-columns: 1fr; } .site-footer__bottom { flex-direction: column; } }
   </style>
 </head>
 <body>
@@ -199,64 +223,101 @@
     </div>
   </nav>
   <div style="height:64px;"></div>
-  <div class="breadcrumbs"><a href="/index.html">Home</a> / <a href="/new-launches.html">New Launches</a> / Sceneca Residence</div>
 
-  <section class="dev-hero">
-    <div class="dev-hero-bg"><img src="https://img.singmap.com/upload/broke/5787345a9ed34e31a089c90dec3ebbd2/1507deee20b245dab7f4f174a638c905/imgs/20221103/9864dbda0b9e4b998a814fee7b78aa3f.jpeg" alt="Sceneca Residence" onerror="this.style.display='none';this.parentElement.style.background='var(--dark)'" decoding="async"></div>
-    <div class="dev-hero-overlay"></div>
-    <div class="dev-hero-inner">
-      <span class="dev-hero-badge sold-out">Sold Out</span>
-      <h1>Sceneca Residence</h1>
-      <div class="dev-hero-loc">D16 - D16 - Bedok / Upper East Coast · 26 Tanah Merah Kechil Link</div>
-      <div class="dev-hero-stats">
-        <div class="dev-hero-stat"><div class="dev-hero-stat-value">Sold out</div><div class="dev-hero-stat-label">Price Range</div></div>
-        <div class="dev-hero-stat"><div class="dev-hero-stat-value">99 Years</div><div class="dev-hero-stat-label">Tenure</div></div>
-        <div class="dev-hero-stat"><div class="dev-hero-stat-value">268</div><div class="dev-hero-stat-label">Total Units</div></div>
-        <div class="dev-hero-stat"><div class="dev-hero-stat-value">Dec 2027</div><div class="dev-hero-stat-label">Expected TOP</div></div>
+  <div class="container">
+    <div class="project-breadcrumbs">
+      <a href="/index.html">Home</a> / <a href="/new-launches.html">New Launches</a> / <span>Sceneca Residence</span>
+    </div>
+  </div>
+
+  <section class="project-hero">
+    <div class="project-hero__media">
+      <img src="https://img.singmap.com/upload/broke/5787345a9ed34e31a089c90dec3ebbd2/1507deee20b245dab7f4f174a638c905/imgs/20221103/9864dbda0b9e4b998a814fee7b78aa3f.jpeg" alt="Sceneca Residence new launch" onerror="this.style.display='none'" decoding="async" fetchpriority="high">
+    </div>
+    <div class="project-hero__overlay"></div>
+    <div class="project-hero__content">
+      <span class="project-hero__badge sold">Sold Out</span>
+      <h1 class="project-hero__title">Sceneca Residence</h1>
+      <div class="project-hero__location">D16 &middot; D16 - Bedok / Upper East Coast &middot; 26 Tanah Merah Kechil Link</div>
+      <div class="project-hero__stats">
+        <div class="project-hero__stat"><div class="project-hero__stat-value">Sold out</div><div class="project-hero__stat-label">Price Range</div></div>
+        <div class="project-hero__stat"><div class="project-hero__stat-value">99 Years</div><div class="project-hero__stat-label">Tenure</div></div>
+        <div class="project-hero__stat"><div class="project-hero__stat-value">268</div><div class="project-hero__stat-label">Total Units</div></div>
+        <div class="project-hero__stat"><div class="project-hero__stat-value">Dec 2027</div><div class="project-hero__stat-label">Expected TOP</div></div>
+      </div>
+      <div class="project-hero__ctas">
+        <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%20am%20interested%20in%20Sceneca%20Residence." class="btn btn-primary" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+        <a href="/new-launches.html?district=D16" class="btn btn-outline">View D16 launches</a>
       </div>
     </div>
   </section>
 
-  <div class="info-bar"><div class="info-bar-inner">
-    <div class="info-bar-item"><div class="info-bar-value">Residential Highrise</div><div class="info-bar-label">Property Type</div></div>
-    <div class="info-bar-item"><div class="info-bar-value">D16</div><div class="info-bar-label">District</div></div>
-    <div class="info-bar-item"><div class="info-bar-value">14 Jan 2023</div><div class="info-bar-label">Launch Date</div></div>
-    <div class="info-bar-item"><div class="info-bar-value">Dec 2027</div><div class="info-bar-label">Completion</div></div>
-  </div></div>
-
-  <section class="dev-section">
-    <h2 class="dev-section-title">Overview</h2>
-    <div class="dev-section-body">
-      <p><strong>Sceneca Residence</strong> is a 99 Years Residential Highrise development located in D16 - Bedok / Upper East Coast. With 268 units, this project offers a range of configurations to suit different lifestyles and investment profiles.</p>
-      <p>Expected to TOP in <strong>Dec 2027</strong>, Sceneca Residence represents a fully subscribed development.</p>
-      <p><strong>Address:</strong> 26 Tanah Merah Kechil Link</p>
-      <p>Read our <a href="/district-16-property-guide.html">D16 - Bedok / Upper East Coast district guide</a> for schools, MRT connectivity and investment outlook.</p>
+  <div class="info-strip">
+    <div class="info-strip__inner">
+      <div class="info-strip__item"><div class="info-strip__value">Residential Highrise</div><div class="info-strip__label">Property Type</div></div>
+      <div class="info-strip__item"><div class="info-strip__value">D16</div><div class="info-strip__label">District</div></div>
+      <div class="info-strip__item"><div class="info-strip__value">14 Jan 2023</div><div class="info-strip__label">Launch Date</div></div>
+      <div class="info-strip__item"><div class="info-strip__value">Dec 2027</div><div class="info-strip__label">Completion</div></div>
     </div>
-  </section>
+  </div>
 
-  
-  <section class="dev-section">
-    <h2 class="dev-section-title">Pricing &amp; Unit Mix</h2>
+  <main class="container">
+    <section class="project-section">
+      <h2 class="project-section__title">Overview</h2>
+      <div class="project-section__body">
+        <p><strong>Sceneca Residence</strong> is a 99 Years Residential Highrise development located in D16 - Bedok / Upper East Coast. With 268 units, this project offers a range of configurations to suit different lifestyles and investment profiles.</p>
+        <p>Expected to attain Temporary Occupation Permit (TOP) in <strong>Dec 2027</strong>, Sceneca Residence is a fully subscribed development.</p>
+        <p><strong>Address:</strong> 26 Tanah Merah Kechil Link</p>
+        <p>Read our <a href="/district-16-property-guide.html">D16 - Bedok / Upper East Coast district guide</a> for schools, MRT connectivity and investment outlook.</p>
+      </div>
+    </section>
+
+    
+  <section class="project-section">
+    <h2 class="project-section__title">Pricing &amp; Unit Mix</h2>
     <table class="pricing-table"><thead><tr><th>Unit Type</th><th>Est. Size (sqft)</th><th>Indicative Price</th><th>Est. PSF</th></tr></thead><tbody>
     <tr><td><strong>1 Bedroom</strong></td><td>400 – 600 sqft</td><td>Contact us</td><td>—</td></tr><tr><td><strong>2 Bedroom</strong></td><td>600 – 900 sqft</td><td>Contact us</td><td>—</td></tr><tr><td><strong>3 Bedroom</strong></td><td>900 – 1,300 sqft</td><td>Contact us</td><td>—</td></tr>
     </tbody></table>
-    <p style="font-size:var(--text-sm);color:var(--text-tertiary);margin-top:var(--space-3);">* Prices are indicative estimates based on available data. Contact us for confirmed pricing and availability.</p>
+    <p class="pricing-note">* Prices are indicative estimates based on available data. Contact us for confirmed pricing and availability.</p>
   </section>
-  <section class="dev-section">
-    <h2 class="dev-section-title">Unit Types</h2>
-    <div class="floorplans-grid">
+  <section class="project-section">
+    <h2 class="project-section__title">Unit Types</h2>
+    <div class="unit-grid">
     <div class="floorplan-card"><div class="type-icon">1</div><div class="type-name">1 Bedroom</div><div class="type-meta">400 – 600 sqft</div></div><div class="floorplan-card"><div class="type-icon">2</div><div class="type-name">2 Bedroom</div><div class="type-meta">600 – 900 sqft</div></div><div class="floorplan-card"><div class="type-icon">3</div><div class="type-name">3 Bedroom</div><div class="type-meta">900 – 1,300 sqft</div></div>
     </div>
-    <p style="font-size:var(--text-sm);color:var(--text-tertiary);margin-top:var(--space-4);">Floor plans available upon request. Contact our team for detailed layouts and stack analysis.</p>
+    <p class="pricing-note">Floor plans available upon request. Contact our team for detailed layouts and stack analysis.</p>
   </section>
 
 
-  
+    
+  <section class="project-section">
+    <h2 class="project-section__title">Location</h2>
+    <div class="map-section__grid">
+      <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100000!2d103.9456117!3d1.3279054!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z1.3279054%2C103.9456117!5e0!3m2!1sen!2ssg!4v1700000000000!5m2!1sen!2ssg" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Sceneca Residence"></iframe>
+      <div class="map-info">
+        <div class="map-info__item">
+          <div class="map-info__label">Address</div>
+          <div class="map-info__value">26 Tanah Merah Kechil Link</div>
+        </div>
+        <div class="map-info__item">
+          <div class="map-info__label">District</div>
+          <div class="map-info__value">D16</div>
+        </div>
+        <div class="map-info__item">
+          <div class="map-info__label">Location</div>
+          <div class="map-info__value">D16 - Bedok / Upper East Coast</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  
-  <section class="dev-section" style="background:var(--surface-warm);">
-    <h2 class="dev-section-title">Sceneca Residence is sold out. What now?</h2>
-    <div class="dev-section-body">
+
+    
+
+    
+  <section class="project-section soldout-section">
+    <h2 class="project-section__title">Sceneca Residence is sold out. What now?</h2>
+    <div class="project-section__body">
       <p>Being sold out does not mean the opportunity is gone. We track resale listings before they hit the portals and can alert you to similar upcoming launches in D16.</p>
       <div class="sold-out-grid">
         <div class="sold-out-card">
@@ -290,27 +351,59 @@
   </section>
 
 
-  <section class="dev-section faq-section">
-    <h2 class="dev-section-title">Frequently asked questions</h2>
-    <div class="faq-item"><h3>Where is Sceneca Residence located?</h3><p>Sceneca Residence is located in D16 - D16 - Bedok / Upper East Coast. The address is 26 Tanah Merah Kechil Link.</p></div>
+    <section class="project-section faq-section">
+      <h2 class="project-section__title">Frequently asked questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>Where is Sceneca Residence located?</h3><p>Sceneca Residence is located in D16 - D16 - Bedok / Upper East Coast. The address is 26 Tanah Merah Kechil Link.</p></div>
 <div class="faq-item"><h3>What unit types are available at Sceneca Residence?</h3><p>Sceneca Residence offers a mix of unit configurations.</p></div>
 <div class="faq-item"><h3>When is Sceneca Residence expected to TOP?</h3><p>Sceneca Residence is expected to attain Temporary Occupation Permit (TOP) in Dec 2027.</p></div>
 <div class="faq-item"><h3>Is Sceneca Residence sold out?</h3><p>Yes. Contact us for the latest status or similar launches in the area.</p></div>
-<div class="faq-item"><h3>How can I get floor plans and pricing for Sceneca Residence?</h3><p>WhatsApp us for Sceneca Residence floor plans, pricing sheets, and a personalised unit recommendation.</p></div>
+<div class="faq-item"><h3>How can I get floor plans and pricing for Sceneca Residence?</h3><p>WhatsApp us for Sceneca Residence floor plans, pricing sheets, and a personalised unit recommendation.</p></div></div>
+    </section>
+  </main>
+
+  <section class="project-cta">
+    <h2 class="project-cta__title">Interested in Sceneca Residence?</h2>
+    <p class="project-cta__text">Get floor plans, pricing sheets, and a personalised unit recommendation on WhatsApp.</p>
+    <div class="project-cta__buttons">
+      <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%20am%20interested%20in%20Sceneca%20Residence." class="btn btn-primary" target="_blank" rel="noopener">WhatsApp INITIUM</a>
+      <a href="/new-launches.html?district=D16" class="btn btn-outline">Browse D16 launches</a>
+    </div>
   </section>
 
-  <section class="dev-cta">
-    <h2>Ready to view Sceneca Residence?</h2>
-    <p>Get floor plans, pricing, and unit recommendations on WhatsApp.</p>
-    <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%20am%20interested%20in%20Sceneca%20Residence." class="btn btn-primary" target="_blank" rel="noopener">WhatsApp INITIUM</a>
-    <a href="/new-launches.html?district=D16" class="btn btn-outline">View D16 launches</a>
-  </section>
-
-  <footer class="footer">
-    <div class="footer-bottom">
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div>
+        <div class="site-footer__brand">INITIUM</div>
+        <p>Real estate advisory built on trust, craft, and honest guidance.</p>
+      </div>
+      <div>
+        <div class="site-footer__col-title">Explore</div>
+        <div class="site-footer__links">
+          <a href="/new-launches.html">New Launches</a>
+          <a href="/services.html">Services</a>
+          <a href="/calculators.html">Calculators</a>
+          <a href="/the-post.html">The Post</a>
+        </div>
+      </div>
+      <div>
+        <div class="site-footer__col-title">Company</div>
+        <div class="site-footer__links">
+          <a href="/about.html">About</a>
+          <a href="/team.html">Team</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/review-us.html">Review Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="site-footer__col-title">Legal</div>
+        <div class="site-footer__links">
+          <a href="/privacy-policy.html">Privacy Policy</a>
+          <a href="/terms-of-service.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
       <span>&copy; 2026 INITIUM. All rights reserved.</span>
-      <span><a href="/privacy-policy.html">Privacy Policy</a></span>
-      <span><a href="/terms-of-service.html">Terms of Service</a></span>
       <span>CEA Licence No: L3010858B</span>
     </div>
   </footer>

@@ -179,7 +179,7 @@ def make_realestate_schema(p: dict, slug: str) -> dict:
 
 
 def make_sold_badge(sold: bool) -> str:
-    return '<span class="dev-hero-badge sold-out">Sold Out</span>' if sold else '<span class="dev-hero-badge">New Launch</span>'
+    return '<span class="project-hero__badge sold">Sold Out</span>' if sold else '<span class="project-hero__badge">New Launch</span>'
 
 
 def make_available_text(sold: bool) -> str:
@@ -211,19 +211,19 @@ def make_unit_mix_section(p: dict) -> str:
         cards.append(f'<div class="floorplan-card"><div class="type-icon">{short}</div><div class="type-name">{name}</div><div class="type-meta">{size}</div></div>')
 
     return f'''
-  <section class="dev-section">
-    <h2 class="dev-section-title">Pricing &amp; Unit Mix</h2>
+  <section class="project-section">
+    <h2 class="project-section__title">Pricing &amp; Unit Mix</h2>
     <table class="pricing-table"><thead><tr><th>Unit Type</th><th>Est. Size (sqft)</th><th>Indicative Price</th><th>Est. PSF</th></tr></thead><tbody>
     {''.join(rows)}
     </tbody></table>
-    <p style="font-size:var(--text-sm);color:var(--text-tertiary);margin-top:var(--space-3);">* Prices are indicative estimates based on available data. Contact us for confirmed pricing and availability.</p>
+    <p class="pricing-note">* Prices are indicative estimates based on available data. Contact us for confirmed pricing and availability.</p>
   </section>
-  <section class="dev-section">
-    <h2 class="dev-section-title">Unit Types</h2>
-    <div class="floorplans-grid">
+  <section class="project-section">
+    <h2 class="project-section__title">Unit Types</h2>
+    <div class="unit-grid">
     {''.join(cards)}
     </div>
-    <p style="font-size:var(--text-sm);color:var(--text-tertiary);margin-top:var(--space-4);">Floor plans available upon request. Contact our team for detailed layouts and stack analysis.</p>
+    <p class="pricing-note">Floor plans available upon request. Contact our team for detailed layouts and stack analysis.</p>
   </section>
 '''
 
@@ -232,11 +232,51 @@ def make_availability_section(p: dict) -> str:
     if p.get("sold_out"):
         return ""
     return f'''
-  <section class="dev-section">
-    <h2 class="dev-section-title">Availability</h2>
-    <div class="avail-box">
-      <div class="avail-title">Limited units available</div>
-      <p>Availability changes quickly. WhatsApp us for real-time unit status, floor plans, and pricing.</p>
+  <section class="project-section">
+    <h2 class="project-section__title">Availability</h2>
+    <div class="project-section__body">
+      <p><strong>Limited units available.</strong> Availability changes quickly. WhatsApp us for real-time unit status, floor plans, and pricing.</p>
+      <div class="project-hero__ctas" style="margin-top: var(--space-4);">
+        <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%20am%20interested%20in%20{quote(p['project_name'])}." class="btn btn-primary" target="_blank" rel="noopener">Check availability on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+'''
+
+
+def make_map_section(p: dict) -> str:
+    lat = p.get("latitude")
+    lng = p.get("longitude")
+    address = p.get("address", "")
+    location = p.get("location", "")
+    district = p.get("district", "")
+    map_src = ""
+    if lat and lng:
+        map_src = f"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100000!2d{lng}!3d{lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z{lat}%2C{lng}!5e0!3m2!1sen!2ssg!4v1700000000000!5m2!1sen!2ssg"
+    elif address:
+        q = quote(address)
+        map_src = f"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d100000!2d103.851959!3d1.352083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!5e0!3m2!1sen!2ssg!4v1700000000000!5m2!1sen!2ssg&q={q}"
+    else:
+        return ""
+    return f'''
+  <section class="project-section">
+    <h2 class="project-section__title">Location</h2>
+    <div class="map-section__grid">
+      <iframe class="map-frame" src="{map_src}" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of {p['project_name']}"></iframe>
+      <div class="map-info">
+        <div class="map-info__item">
+          <div class="map-info__label">Address</div>
+          <div class="map-info__value">{address or 'Singapore'}</div>
+        </div>
+        <div class="map-info__item">
+          <div class="map-info__label">District</div>
+          <div class="map-info__value">{district}</div>
+        </div>
+        <div class="map-info__item">
+          <div class="map-info__label">Location</div>
+          <div class="map-info__value">{location}</div>
+        </div>
+      </div>
     </div>
   </section>
 '''
@@ -248,9 +288,9 @@ def make_sold_out_section(p: dict) -> str:
     project = p["project_name"]
     district = p.get("district", "")
     return f'''
-  <section class="dev-section" style="background:var(--surface-warm);">
-    <h2 class="dev-section-title">{project} is sold out. What now?</h2>
-    <div class="dev-section-body">
+  <section class="project-section soldout-section">
+    <h2 class="project-section__title">{project} is sold out. What now?</h2>
+    <div class="project-section__body">
       <p>Being sold out does not mean the opportunity is gone. We track resale listings before they hit the portals and can alert you to similar upcoming launches in {district}.</p>
       <div class="sold-out-grid">
         <div class="sold-out-card">
@@ -354,6 +394,7 @@ def render_project_page(template: str, p: dict) -> str:
         "available_text": make_available_text(sold),
         "district_guide_link": district_guide_link,
         "unit_mix_section": make_unit_mix_section(p),
+        "map_section": make_map_section(p),
         "availability_section": make_availability_section(p),
         "sold_out_section": make_sold_out_section(p),
         "faq_html": make_faq_html(p),
