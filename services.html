@@ -64,22 +64,34 @@
       line-height: 1.4;
       margin-bottom: 2rem;
     }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
     .hero-cta {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: var(--accent);
-      color: #000;
       padding: 0.95rem 2rem;
       border-radius: 980px;
       text-decoration: none;
       font-weight: 600;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .hero-cta:hover {
-      transform: translateY(-2px);
+    .hero-cta:hover { transform: translateY(-2px); }
+    .hero-cta.primary {
+      background: var(--accent);
+      color: #000;
       box-shadow: 0 8px 24px rgba(80,200,120,0.25);
     }
+    .hero-cta.primary:hover { box-shadow: 0 12px 32px rgba(80,200,120,0.35); }
+    .hero-cta.secondary {
+      background: rgba(0,0,0,0.04);
+      color: var(--apple-ink);
+    }
+    .hero-cta.secondary:hover { background: rgba(0,0,0,0.08); }
     .hero-cta::after {
       content: '→';
       font-size: 0.85rem;
@@ -135,16 +147,19 @@
     .service-summary-card {
       background: #fff;
       border: 1px solid rgba(0,0,0,0.06);
-      border-radius: 24px;
+      border-radius: 20px;
       padding: 2rem 1.5rem;
       text-align: left;
       text-decoration: none;
       color: var(--apple-ink);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), box-shadow 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s;
+      display: flex;
+      flex-direction: column;
     }
     .service-summary-card:hover {
       transform: translateY(-6px);
       box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+      border-color: rgba(80,200,120,0.35);
     }
     .service-summary-icon {
       width: 44px;
@@ -156,6 +171,11 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 1.25rem;
+      transition: background 0.3s, color 0.3s;
+    }
+    .service-summary-card:hover .service-summary-icon {
+      background: var(--accent);
+      color: #000;
     }
     .service-summary-icon svg {
       width: 22px;
@@ -171,7 +191,24 @@
     .service-summary-card p {
       font-size: 0.9rem;
       color: var(--apple-muted);
-      margin: 0;
+      margin: 0 0 1rem;
+    }
+    .service-summary-link {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: auto;
+    }
+    .service-summary-link::after {
+      content: '→';
+      transition: transform 0.2s;
+    }
+    .service-summary-card:hover .service-summary-link::after {
+      transform: translateX(4px);
     }
     @media (max-width: 900px) {
       .service-summary-grid {
@@ -200,9 +237,9 @@
     .service-block:nth-child(even) .service-visual { order: 1; }
     .service-visual img {
       width: 100%;
-      height: 500px;
+      height: 420px;
       object-fit: cover;
-      border-radius: 24px;
+      border-radius: 20px;
       display: block;
     }
     .service-text { padding: 0 2vw; }
@@ -360,7 +397,7 @@
       }
       .service-block:nth-child(even) .service-text,
       .service-block:nth-child(even) .service-visual { order: unset; }
-      .service-visual img { height: 320px; }
+      .service-visual img { height: 280px; }
       .why-grid { grid-template-columns: repeat(2, 1fr); }
       section { padding: 5rem 0; }
     }
@@ -396,7 +433,10 @@
   <div class="section-label">What We Do</div>
   <h1>The right move,<br>every time.</h1>
   <p>Whether it's your first home or your fifth investment, we map the path and walk it with you.</p>
-  <a href="contact.html" class="hero-cta">Get in touch</a>
+  <div class="hero-ctas">
+    <a href="contact.html" class="hero-cta primary">Get in touch</a>
+    <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." class="hero-cta secondary" target="_blank" rel="noopener">WhatsApp us</a>
+  </div>
 </section>
 
 <!-- Service Summary -->
@@ -408,6 +448,7 @@
       </div>
       <h4>Buy</h4>
       <p>From wishlist to keys</p>
+      <span class="service-summary-link">Explore</span>
     </a>
     <a href="#sell" class="service-summary-card">
       <div class="service-summary-icon">
@@ -415,6 +456,7 @@
       </div>
       <h4>Sell</h4>
       <p>List once. Sell right.</p>
+      <span class="service-summary-link">Explore</span>
     </a>
     <a href="#rent" class="service-summary-card">
       <div class="service-summary-icon">
@@ -422,6 +464,7 @@
       </div>
       <h4>Rent</h4>
       <p>Tenants & landlords</p>
+      <span class="service-summary-link">Explore</span>
     </a>
     <a href="#launch" class="service-summary-card">
       <div class="service-summary-icon">
@@ -429,6 +472,7 @@
       </div>
       <h4>New Launches</h4>
       <p>Ballot better. Buy smarter.</p>
+      <span class="service-summary-link">Explore</span>
     </a>
   </div>
 </section>
@@ -507,7 +551,7 @@
       <div class="process-item">
         <div class="process-num">4</div>
         <div class="process-body">
-          <h4>Close above ask</h4>
+          <h4>Close with confidence</h4>
           <p>Multiple offers? We orchestrate. Single offer? We know when to push.</p>
         </div>
       </div>
@@ -587,7 +631,7 @@
         <div class="process-num">3</div>
         <div class="process-body">
           <h4>Ballot & negotiate</h4>
-          <p>Priority queue tactics and VVIP pricing to get the unit you want.</p>
+          <p>Priority queue tactics and pricing guidance to get the unit you want.</p>
         </div>
       </div>
       <div class="process-item">
@@ -654,12 +698,12 @@
 </section>
 
 <!-- Footer -->
-<footer class="footer">
-  <div class="footer-grid">
+<footer class="site-footer">
+  <div class="site-footer__inner">
     <div>
-      <div class="footer-brand">INITI<span>U</span>M</div>
-      <p class="footer-desc">Built on trust, systems, and the drive to lift everyone higher. Singapore, since 2010.</p>
-      <div class="footer-socials">
+      <div class="site-footer__brand">INITI<span>U</span>M</div>
+      <p>Real estate advisory built on trust, craft, and honest guidance.</p>
+      <div class="site-footer__socials">
         <a href="https://www.instagram.com/initium.grp" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
@@ -669,67 +713,33 @@
       </div>
     </div>
     <div>
-      <div class="footer-heading">Quick Links</div>
-      <div class="footer-links">
-        <a href="new-launches.html" class="footer-link">
-          <span class="footer-link-title">New Launches</span>
-          <span class="footer-link-desc">Early access to developments</span>
-        </a>
-        <a href="services.html" class="footer-link">
-          <span class="footer-link-title">Services</span>
-          <span class="footer-link-desc">Buy, sell, invest</span>
-        </a>
-        <a href="about.html" class="footer-link">
-          <span class="footer-link-title">About</span>
-          <span class="footer-link-desc">Our story and team</span>
-        </a>
-        <a href="calculators.html" class="footer-link">
-          <span class="footer-link-title">Calculators</span>
-          <span class="footer-link-desc">Mortgage, stamp duty, yield</span>
-        </a>
-        <a href="the-post.html" class="footer-link">
-          <span class="footer-link-title">The Post</span>
-          <span class="footer-link-desc">Market insights</span>
-        </a>
-        <a href="contact.html" class="footer-link">
-          <span class="footer-link-title">Contact</span>
-          <span class="footer-link-desc">Start a conversation</span>
-        </a>
-        <a href="intm-shop.html" class="footer-link">
-          <span class="footer-link-title">INTM Shop</span>
-          <span class="footer-link-desc">Merchandise and tools</span>
-        </a>
-        <a href="agent-hub.html" class="footer-link">
-          <span class="footer-link-title">Agent Hub</span>
-          <span class="footer-link-desc">Team tools</span>
-        </a>
+      <div class="site-footer__col-title">Explore</div>
+      <div class="site-footer__links">
+        <a href="new-launches.html">New Launches</a>
+        <a href="services.html">Services</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="school-finder.html">School Finder</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Company</div>
+      <div class="site-footer__links">
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="review-us.html">Review Us</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Legal</div>
+      <div class="site-footer__links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
       </div>
     </div>
   </div>
-    <div class="footer-nap" style="padding: var(--space-6) var(--space-8); border-top: 1px solid rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.08); margin: var(--space-8) 0;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); font-size: var(--text-sm); color: var(--text-secondary);">
-      <div>
-        <strong style="color: var(--text-primary); display: block; margin-bottom: var(--space-1);">Address</strong>
-        1 Kim Seng Promenade #17-10/12<br>Great World City, West Tower<br>Singapore 237994
-      </div>
-      <div>
-        <strong style="color: var(--text-primary); display: block; margin-bottom: var(--space-1);">Phone</strong>
-        <a href="tel:+6596452234">+65 9645 2234</a>
-      </div>
-      <div>
-        <strong style="color: var(--text-primary); display: block; margin-bottom: var(--space-1);">Email</strong>
-        <a href="mailto:hello@initium.sg">hello@initium.sg</a>
-      </div>
-      <div>
-        <strong style="color: var(--text-primary); display: block; margin-bottom: var(--space-1);">Reviews</strong>
-        <a href="review-us.html">Review us on Google</a>
-      </div>
-    </div>
-  </div>
-<div class="footer-bottom">
+  <div class="site-footer__bottom">
     <span>&copy; 2026 INITIUM. All rights reserved.</span>
-    <span><a href="/privacy-policy.html">Privacy Policy</a></span>
-    <span><a href="/terms-of-service.html">Terms of Service</a></span>
     <span>CEA Licence No: L3010858B</span>
   </div>
 </footer>
