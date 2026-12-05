@@ -958,30 +958,32 @@ function slugify(name) {
       return matchQuery && matchDistrict && matchTenure && matchType && matchPrice && matchTop && matchSold;
     });
 
-    // Sort
-    if (sortValue) {
-      filteredProjects.sort((a, b) => {
-        if (sortValue === 'price-asc') {
-          const pa = a.min_price || a.max_price || Infinity;
-          const pb = b.min_price || b.max_price || Infinity;
-          return pa - pb;
-        }
-        if (sortValue === 'price-desc') {
-          const pa = a.max_price || a.min_price || 0;
-          const pb = b.max_price || b.min_price || 0;
-          return pb - pa;
-        }
-        if (sortValue === 'top-asc') {
-          const ta = String(a.expected_top || a.top_date || '9999');
-          const tb = String(b.expected_top || b.top_date || '9999');
-          return ta.localeCompare(tb);
-        }
-        if (sortValue === 'name-asc') {
-          return (a.project_name || '').localeCompare(b.project_name || '');
-        }
-        return 0;
-      });
-    }
+    // Sort: sold-out projects always last, then apply selected sort
+    filteredProjects.sort((a, b) => {
+      const aSold = a.sold_out ? 1 : 0;
+      const bSold = b.sold_out ? 1 : 0;
+      if (aSold !== bSold) return aSold - bSold;
+
+      if (sortValue === 'price-asc') {
+        const pa = a.min_price || a.max_price || Infinity;
+        const pb = b.min_price || b.max_price || Infinity;
+        return pa - pb;
+      }
+      if (sortValue === 'price-desc') {
+        const pa = a.max_price || a.min_price || 0;
+        const pb = b.max_price || b.min_price || 0;
+        return pb - pa;
+      }
+      if (sortValue === 'top-asc') {
+        const ta = String(a.expected_top || a.top_date || '9999');
+        const tb = String(b.expected_top || b.top_date || '9999');
+        return ta.localeCompare(tb);
+      }
+      if (sortValue === 'name-asc') {
+        return (a.project_name || '').localeCompare(b.project_name || '');
+      }
+      return 0;
+    });
 
     renderProjects(filteredProjects);
     renderActiveFilters();
