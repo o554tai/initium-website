@@ -77,6 +77,18 @@
       margin-bottom: var(--space-6);
       flex-wrap: wrap;
     }
+    @media (max-width: 900px) {
+      .calc-tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: var(--space-2);
+        -webkit-overflow-scrolling: touch;
+      }
+      .calc-tabs::-webkit-scrollbar { display: none; }
+      .calc-tab { flex: 0 0 auto; }
+    }
     .calc-tab-desc {
       text-align: center;
       color: var(--text-secondary);
@@ -448,6 +460,80 @@
     .amort-table th { font-family: var(--font-display); font-weight: 500; color: rgba(255,255,255,0.6); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.08em; }
     .amort-table td:last-child,
     .amort-table th:last-child { text-align: right; }
+
+    /* Pledge / TDSR calculator */
+    .pledge-inner-tabs {
+      display: flex;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .pledge-inner-tab {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-3) var(--space-4);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .pledge-inner-tab:hover { color: var(--white); }
+    .pledge-inner-tab.active {
+      color: var(--white);
+      border-bottom-color: var(--accent);
+    }
+    .pledge-panel { display: none; }
+    .pledge-panel.active { display: block; }
+    .pledge-summary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    .pledge-summary-box {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-sm);
+      padding: var(--space-5);
+      text-align: center;
+    }
+    .pledge-summary-label {
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-2);
+    }
+    .pledge-summary-value {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .pledge-summary-value.muted { color: rgba(255,255,255,0.4); }
+    .client-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+    .client-heading {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 var(--space-4);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    @media (max-width: 640px) {
+      .pledge-summary { grid-template-columns: 1fr; }
+      .client-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+    }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -1064,17 +1150,20 @@
     <div class="label reveal">Next Step</div>
     <h2 class="headline-md reveal">Numbers Checked. What's the Move?</h2>
     <p class="body-lg reveal" style="color: var(--text-on-dark-muted); margin-bottom: var(--space-8);">Talk to an agent who can turn these figures into a plan — whether you're buying, selling, or holding.</p>
-    <a href="contact.html" class="btn btn-primary reveal">Speak to an Agent</a>
+    <div class="reveal" style="display:flex;gap:var(--space-4);justify-content:center;flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn-primary">Speak to an Agent</a>
+      <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27ve%20been%20using%20your%20calculators%20and%20have%20some%20questions." class="btn btn-outline-light" target="_blank" rel="noopener">WhatsApp Us</a>
+    </div>
   </div>
 </section>
 
 <!-- Footer -->
-<footer class="footer">
-  <div class="footer-grid">
+<footer class="site-footer">
+  <div class="site-footer__inner">
     <div>
-      <div class="footer-brand">INITI<span>U</span>M</div>
-      <p class="footer-desc">Built on trust, systems, and the drive to lift everyone higher. Singapore, since 2010.</p>
-      <div class="footer-socials">
+      <div class="site-footer__brand">INITI<span>U</span>M</div>
+      <p>Real estate advisory built on trust, craft, and honest guidance.</p>
+      <div class="site-footer__socials">
         <a href="https://www.instagram.com/initium.grp" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
         </a>
@@ -1084,67 +1173,33 @@
       </div>
     </div>
     <div>
-      <div class="footer-heading">Quick Links</div>
-      <div class="footer-links">
-        <a href="new-launches.html" class="footer-link">
-          <span class="footer-link-title">New Launches</span>
-          <span class="footer-link-desc">Early access to developments</span>
-        </a>
-        <a href="services.html" class="footer-link">
-          <span class="footer-link-title">Services</span>
-          <span class="footer-link-desc">Buy, sell, invest</span>
-        </a>
-        <a href="about.html" class="footer-link">
-          <span class="footer-link-title">About</span>
-          <span class="footer-link-desc">Our story and team</span>
-        </a>
-        <a href="calculators.html" class="footer-link">
-          <span class="footer-link-title">Calculators</span>
-          <span class="footer-link-desc">Mortgage, stamp duty, yield</span>
-        </a>
-        <a href="the-post.html" class="footer-link">
-          <span class="footer-link-title">The Post</span>
-          <span class="footer-link-desc">Market insights</span>
-        </a>
-        <a href="contact.html" class="footer-link">
-          <span class="footer-link-title">Contact</span>
-          <span class="footer-link-desc">Start a conversation</span>
-        </a>
-        <a href="intm-shop.html" class="footer-link">
-          <span class="footer-link-title">INTM Shop</span>
-          <span class="footer-link-desc">Merchandise and tools</span>
-        </a>
-        <a href="agent-hub.html" class="footer-link">
-          <span class="footer-link-title">Agent Hub</span>
-          <span class="footer-link-desc">Team tools</span>
-        </a>
+      <div class="site-footer__col-title">Explore</div>
+      <div class="site-footer__links">
+        <a href="new-launches.html">New Launches</a>
+        <a href="services.html">Services</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="school-finder.html">School Finder</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Company</div>
+      <div class="site-footer__links">
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="review-us.html">Review Us</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Legal</div>
+      <div class="site-footer__links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
       </div>
     </div>
   </div>
-    <div class="footer-nap" style="padding: var(--space-6) var(--space-8); border-top: 1px solid rgba(0,0,0,0.08); border-bottom: 1px solid rgba(0,0,0,0.08); margin: var(--space-8) 0;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); font-size: var(--text-sm); color: var(--text-secondary);">
-      <div>
-        <strong style="color: var(--text-primary); display: block; margin-bottom: var(--space-1);">Address</strong>
-        1 Kim Seng Promenade #17-10/12<br>Great World City, West Tower<br>Singapore 237994
-      </div>
-      <div>
-        <strong style="color: var(--text-primary); display: block; margin-bottom: var(--space-1);">Phone</strong>
-        <a href="tel:+6596452234">+65 9645 2234</a>
-      </div>
-      <div>
-        <strong style="color: var(--text-primary); display: block; margin-bottom: var(--space-1);">Email</strong>
-        <a href="mailto:hello@initium.sg">hello@initium.sg</a>
-      </div>
-      <div>
-        <strong style="color: var(--text-primary); display: block; margin-bottom: var(--space-1);">Reviews</strong>
-        <a href="review-us.html">Review us on Google</a>
-      </div>
-    </div>
-  </div>
-<div class="footer-bottom">
+  <div class="site-footer__bottom">
     <span>&copy; 2026 INITIUM. All rights reserved.</span>
-    <span><a href="/privacy-policy.html">Privacy Policy</a></span>
-    <span><a href="/terms-of-service.html">Terms of Service</a></span>
     <span>CEA Licence No: L3010858B</span>
   </div>
 </footer>
@@ -1184,6 +1239,9 @@ function autoCalculate(calc) {
   if (calc === 'absd') calculateABSD();
   if (calc === 'ssd') calculateSSD();
   if (calc === 'yield') calculateYield();
+  if (calc === 'renovation') calculateRenovation();
+  if (calc === 'progressive') calculateProgressive();
+  if (calc === 'pledge') calculatePledgeIncome();
 }
 
 // Auto-calculate simple calculators on input change
@@ -1732,7 +1790,7 @@ const reveals = document.querySelectorAll('.reveal');
 const io = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.classList.add('revealed');
+      entry.target.classList.add('visible');
       io.unobserve(entry.target);
     }
   });
@@ -1748,7 +1806,6 @@ reveals.forEach(el => io.observe(el));
   <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27m%20interested%20in%20your%20services." class="sticky-cta-btn" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div>
 
-<script src="js/nav.js"></script>
 <script>
   // Sticky CTA
   (function() {
