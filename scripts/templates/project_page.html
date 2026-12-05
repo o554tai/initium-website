@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[[project_name]] | New Launch [[district]]</title>
+  <meta name="description" content="Explore [[project_name]] new launch in [[location]]. Floor plans, pricing, unit mix and availability. Enquire via WhatsApp.">
+  <meta name="theme-color" content="#50C878">
+  <link rel="canonical" href="https://initium.sg/new-launch/[[slug]]/">
+  <meta property="og:title" content="[[project_name]] | New Launch [[district]]">
+  <meta property="og:description" content="Explore [[project_name]] new launch in [[location]]. Floor plans, pricing, unit mix and availability. Enquire via WhatsApp.">
+  <meta property="og:url" content="https://initium.sg/new-launch/[[slug]]/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="INITIUM">
+  <meta property="og:image" content="[[cover_image]]">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[[project_name]] | New Launch [[district]]">
+  <meta name="twitter:description" content="Explore [[project_name]] new launch in [[location]]. Floor plans, pricing, unit mix and availability. Enquire via WhatsApp.">
+  <meta name="twitter:image" content="[[cover_image]]">
+  <link rel="icon" type="image/png" href="/assets/images/initium-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/components.css?v=5">
+  <link rel="stylesheet" href="/css/apple-shared.css">
+  <link rel="stylesheet" href="/css/apple-articles.css">
+  <script type="application/ld+json">
+  [
+    [[faq_schema]],
+    [[breadcrumb_schema]],
+    [[realestate_schema]]
+  ]
+  </script>
+  <style>
+    .dev-hero { position: relative; min-height: 70vh; display: flex; align-items: flex-end; overflow: hidden; }
+    .dev-hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .dev-hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dev-hero-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.6) 50%, rgba(26,26,26,0.3) 100%); z-index: 1; }
+    .dev-hero-inner { position: relative; z-index: 2; width: 100%; max-width: var(--container-max); margin: 0 auto; padding: var(--space-16) var(--page-pad-x) var(--space-10); }
+    .dev-hero-badge { display: inline-block; padding: var(--space-1) var(--space-3); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: var(--accent); color: var(--white); border-radius: 2px; margin-bottom: var(--space-4); }
+    .dev-hero-badge.sold-out { background: var(--text-tertiary); }
+    .dev-hero h1 { font-family: var(--font-display); font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl)); font-weight: 600; color: var(--white); margin-bottom: var(--space-3); line-height: 1.1; }
+    .dev-hero-loc { font-size: var(--text-lg); color: rgba(255,255,255,0.7); margin-bottom: var(--space-6); }
+    .dev-hero-stats { display: flex; gap: var(--space-8); flex-wrap: wrap; }
+    .dev-hero-stat { text-align: left; }
+    .dev-hero-stat-value { font-family: var(--font-mono); font-size: var(--text-xl); font-weight: 600; color: var(--white); }
+    .dev-hero-stat-label { font-size: var(--text-xs); color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; }
+    .info-bar { background: var(--white); border-bottom: 1px solid rgba(0,0,0,0.06); padding: var(--space-6) var(--page-pad-x); }
+    .info-bar-inner { max-width: var(--container-max); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-6); }
+    .info-bar-item { text-align: center; }
+    .info-bar-value { font-family: var(--font-mono); font-size: var(--text-lg); font-weight: 600; color: var(--text-primary); margin-bottom: var(--space-1); }
+    .info-bar-label { font-size: var(--text-xs); color: var(--text-tertiary); letter-spacing: 0.06em; text-transform: uppercase; }
+    .dev-section { padding: var(--space-16) var(--page-pad-x); max-width: var(--container-max); margin: 0 auto; }
+    .dev-section + .dev-section { padding-top: 0; }
+    .dev-section-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; margin-bottom: var(--space-6); color: var(--text-primary); }
+    .dev-section-body { font-size: var(--text-base); line-height: 1.7; color: var(--text-secondary); max-width: 720px; }
+    .dev-section-body p { margin-bottom: var(--space-4); }
+    .pricing-table { width: 100%; border-collapse: collapse; margin-top: var(--space-4); }
+    .pricing-table th, .pricing-table td { padding: var(--space-3) var(--space-4); text-align: left; font-size: var(--text-sm); border-bottom: 1px solid rgba(0,0,0,0.06); }
+    .pricing-table th { font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.06em; text-transform: uppercase; font-size: var(--text-xs); background: var(--surface); }
+    .pricing-table td { color: var(--text-primary); }
+    .pricing-table tr:hover td { background: var(--surface); }
+    .floorplans-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-4); margin-top: var(--space-6); }
+    .floorplan-card { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--radius-sm); padding: var(--space-5); text-align: center; cursor: pointer; transition: all var(--transition-fast); }
+    .floorplan-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+    .floorplan-card .type-icon { width: 48px; height: 48px; margin: 0 auto var(--space-3); border-radius: var(--radius-sm); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600; color: var(--accent); }
+    .floorplan-card .type-name { font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; margin-bottom: var(--space-1); }
+    .floorplan-card .type-meta { font-size: var(--text-sm); color: var(--text-tertiary); }
+    .avail-box { background: var(--dark); color: var(--white); padding: var(--space-6); border-radius: var(--radius-sm); text-align: center; margin-bottom: var(--space-6); }
+    .avail-box .avail-title { font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 600; margin-bottom: var(--space-2); }
+    .avail-box p { color: rgba(255,255,255,0.7); margin: 0; font-size: var(--text-base); }
+    .sold-out-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin: var(--space-6) 0; }
+    .sold-out-card { background: var(--white); border: 1px solid rgba(0,0,0,0.08); border-radius: var(--radius-sm); padding: var(--space-5); }
+    .sold-out-card-title { font-family: var(--font-display); font-weight: 600; margin-bottom: var(--space-2); }
+    .sold-out-card ul { margin: 0; padding-left: var(--space-4); font-size: var(--text-sm); }
+    .dev-cta { background: var(--dark); padding: var(--space-16) var(--page-pad-x); text-align: center; }
+    .dev-cta h2 { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 600; color: var(--white); margin-bottom: var(--space-4); }
+    .dev-cta p { color: rgba(255,255,255,0.6); max-width: 480px; margin: 0 auto var(--space-8); }
+    .dev-cta .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4) var(--space-6); border-radius: var(--radius-sm); font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; text-decoration: none; transition: all 0.2s; }
+    .dev-cta .btn-primary { background: var(--accent); color: var(--white); }
+    .dev-cta .btn-primary:hover { background: var(--dark); }
+    .dev-cta .btn-outline { border: 1px solid rgba(255,255,255,0.3); color: var(--white); margin-left: var(--space-4); }
+    .dev-cta .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .faq-section { background: var(--surface); }
+    .faq-item { margin-bottom: var(--space-5); }
+    .faq-item h3 { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; margin-bottom: var(--space-2); color: var(--text-primary); }
+    .faq-item p { color: var(--text-secondary); line-height: 1.7; }
+    .breadcrumbs { font-size: var(--text-sm); color: var(--text-tertiary); margin-bottom: var(--space-4); max-width: var(--container-max); margin: 0 auto; padding: var(--space-4) var(--page-pad-x); }
+    .breadcrumbs a { color: var(--text-secondary); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .dev-hero-stats { gap: var(--space-4); } .dev-hero-stat-value { font-size: var(--text-base); } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/index.html" class="nav-logo">INITI<span>U</span>M</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="/index.html" class="nav-link" data-page="index">Home</a>
+        <a href="/new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
+        <a href="/services.html" class="nav-link" data-page="services">Services</a>
+        <a href="/calculators.html" class="nav-link" data-page="calculators">Calculators</a>
+        <a href="/school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
+        <a href="/about.html" class="nav-link" data-page="about">About</a>
+        <a href="/team.html" class="nav-link" data-page="team">Team</a>
+        <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+  <div style="height:64px;"></div>
+  <div class="breadcrumbs"><a href="/index.html">Home</a> / <a href="/new-launches.html">New Launches</a> / [[project_name]]</div>
+
+  <section class="dev-hero">
+    <div class="dev-hero-bg"><img src="[[cover_image]]" alt="[[project_name]]" onerror="this.style.display='none';this.parentElement.style.background='var(--dark)'" decoding="async"></div>
+    <div class="dev-hero-overlay"></div>
+    <div class="dev-hero-inner">
+      [[sold_badge]]
+      <h1>[[project_name]]</h1>
+      <div class="dev-hero-loc">[[district]] - [[location]] · [[address]]</div>
+      <div class="dev-hero-stats">
+        <div class="dev-hero-stat"><div class="dev-hero-stat-value">[[price_display]]</div><div class="dev-hero-stat-label">Price Range</div></div>
+        <div class="dev-hero-stat"><div class="dev-hero-stat-value">[[tenure]]</div><div class="dev-hero-stat-label">Tenure</div></div>
+        <div class="dev-hero-stat"><div class="dev-hero-stat-value">[[units]]</div><div class="dev-hero-stat-label">Total Units</div></div>
+        <div class="dev-hero-stat"><div class="dev-hero-stat-value">[[expected_top]]</div><div class="dev-hero-stat-label">Expected TOP</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="info-bar"><div class="info-bar-inner">
+    <div class="info-bar-item"><div class="info-bar-value">[[property_type]]</div><div class="info-bar-label">Property Type</div></div>
+    <div class="info-bar-item"><div class="info-bar-value">[[district]]</div><div class="info-bar-label">District</div></div>
+    <div class="info-bar-item"><div class="info-bar-value">[[launch_date]]</div><div class="info-bar-label">Launch Date</div></div>
+    <div class="info-bar-item"><div class="info-bar-value">[[expected_top]]</div><div class="info-bar-label">Completion</div></div>
+  </div></div>
+
+  <section class="dev-section">
+    <h2 class="dev-section-title">Overview</h2>
+    <div class="dev-section-body">
+      <p><strong>[[project_name]]</strong> is a [[tenure]] [[property_type]] development located in [[location]]. With [[units]] units, this project offers a range of configurations to suit different lifestyles and investment profiles.</p>
+      <p>Expected to TOP in <strong>[[expected_top]]</strong>, [[project_name]] represents [[available_text]].</p>
+      <p><strong>Address:</strong> [[address]]</p>
+      [[district_guide_link]]
+    </div>
+  </section>
+
+  [[unit_mix_section]]
+
+  [[availability_section]]
+
+  [[sold_out_section]]
+
+  <section class="dev-section faq-section">
+    <h2 class="dev-section-title">Frequently asked questions</h2>
+    [[faq_html]]
+  </section>
+
+  <section class="dev-cta">
+    <h2>Ready to view [[project_name]]?</h2>
+    <p>Get floor plans, pricing, and unit recommendations on WhatsApp.</p>
+    <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%20am%20interested%20in%20[[project_name_escaped]]." class="btn btn-primary" target="_blank" rel="noopener">WhatsApp INITIUM</a>
+    <a href="/new-launches.html?district=[[district]]" class="btn btn-outline">View [[district]] launches</a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <span>&copy; 2026 INITIUM. All rights reserved.</span>
+      <span><a href="/privacy-policy.html">Privacy Policy</a></span>
+      <span><a href="/terms-of-service.html">Terms of Service</a></span>
+      <span>CEA Licence No: L3010858B</span>
+    </div>
+  </footer>
+
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/tracking.js" defer></script>
+  <script src="/js/exit-intent.js" defer></script>
+</body>
+</html>
