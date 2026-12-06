@@ -320,12 +320,6 @@
     color: var(--ig-ink-3);
   }
 
-  footer {
-    border-top: 1px solid var(--ig-light);
-    padding: 64px 48px 32px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
   .footer-main {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -380,9 +374,6 @@
     section { padding: 60px 24px; }
     .blog-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .archive-scroll-container { max-height: 520px; }
-    footer { padding: 48px 24px 24px; }
-    .footer-main { grid-template-columns: 1fr 1fr; gap: 32px; }
-    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
   }
   @media (max-width: 600px) {
     .blog-grid { grid-template-columns: 1fr; }
@@ -870,41 +861,50 @@
   </div>
 </section>
 
-<footer>
-  <div class="footer-main">
-    <div class="footer-brand">
-      <div style="font-family:var(--font-display); font-weight:700; font-size:20px; color:var(--ig);">INITIUM</div>
-      <p style="font-size:13px; color:var(--ig-ink-3); margin-top:8px; max-width:240px;">Igniting Journeys</p>
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="site-footer__brand">INITI<span>U</span>M</div>
+      <p>Real estate advisory built on trust, craft, and honest guidance.</p>
+      <div class="site-footer__socials">
+        <a href="https://www.instagram.com/initium.grp" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/Initiumsg/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
     </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Explore</div>
-      <a href="index.html">Home</a>
-      <a href="new-launches.html">New Launches</a>
-      <a href="services.html">Services</a>
-      <a href="calculators.html">Calculators</a>
-      <a href="school-finder.html">School Finder</a>
-      <a href="about.html">About</a>
+    <div>
+      <div class="site-footer__col-title">Explore</div>
+      <div class="site-footer__links">
+        <a href="new-launches.html">New Launches</a>
+        <a href="services.html">Services</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="school-finder.html">School Finder</a>
+      </div>
     </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Resources</div>
-      <a href="the-post.html">The Post</a>
-      <a href="team.html">Team</a>
-      <a href="join.html">Join Us</a>
-      <a href="contact.html">Contact</a>
+    <div>
+      <div class="site-footer__col-title">Company</div>
+      <div class="site-footer__links">
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="review-us.html">Review Us</a>
+      </div>
     </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Connect</div>
-      <a href="https://wa.me/6596452234" target="_blank">WhatsApp</a>
-      <a href="https://www.instagram.com/initium.grp" target="_blank">Instagram</a>
-      <a href="mailto:hello@initium.sg">Email</a>
+    <div>
+      <div class="site-footer__col-title">Legal</div>
+      <div class="site-footer__links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div class="footer-copy">&copy; 2026 INITIUM. Igniting Journeys.</div>
-    <div class="footer-legal">
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-    </div>
+  <div class="site-footer__bottom">
+    <span>&copy; 2026 INITIUM. All rights reserved.</span>
+    <span>CEA Licence No: L3010858B</span>
   </div>
 </footer>
 
