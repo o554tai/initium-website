@@ -28,3 +28,6 @@ test_video.mp4
 
 # Sample HDB transaction data (regenerate from data.gov.sg)
 data/hdb_transactions.json
+
+# GBP Place ID monitor state (generated)
+logs/gbp_place_id_status.json
