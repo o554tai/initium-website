@@ -218,17 +218,17 @@ def index():
     return send_from_directory(app.static_folder, "index.html")
 
 
+@app.route("/data-deletion")
+@app.route("/data-deletion/")
+def data_deletion():
+    return send_from_directory(app.static_folder, "data-deletion.html")
+
+
 @app.route("/<path:path>")
 def static_files(path):
     if path.startswith("api/"):
         abort(404)
     return send_from_directory(app.static_folder, path)
-
-
-@app.route("/data-deletion")
-@app.route("/data-deletion/")
-def data_deletion():
-    return send_from_directory(app.static_folder, "data-deletion.html")
 
 
 # ═══════════════════════════════════════════════════════════
