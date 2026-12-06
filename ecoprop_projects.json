@@ -1,7 +1,7 @@
 {
   "source": "singmap.com",
   "total": 338,
-  "scraped_at": "2026-12-05T08:47:37.674561+00:00",
+  "scraped_at": "2026-12-06T08:08:04.926915+00:00",
   "projects": [
     {
       "project_name": "10 Evelyn",
@@ -2261,7 +2261,7 @@
       "property_type": "Residential Highrise",
       "tenure": "99 Years",
       "min_price": 1352000.0,
-      "max_price": 7497000.0,
+      "max_price": 6452000.0,
       "currency": "$",
       "units": "1008",
       "completion_date": "TOP Obtained",
@@ -3335,7 +3335,7 @@
       "address": "32 , 36 , 38 Lentor Hills Road,",
       "property_type": "Residential Highrise",
       "tenure": "99 Years",
-      "min_price": 1308000.0,
+      "min_price": 1398000.0,
       "max_price": 2354000.0,
       "currency": "$",
       "units": "267",
