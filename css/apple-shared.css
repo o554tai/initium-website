@@ -276,3 +276,97 @@
   .site-footer__inner { grid-template-columns: 1fr; }
   .site-footer__bottom { flex-direction: column; }
 }
+
+
+/* Exit-intent modal */
+#initium-exit-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#initium-exit-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.exit-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(4px);
+}
+.exit-modal-card {
+  position: relative;
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+  text-align: center;
+}
+#initium-exit-modal.active .exit-modal-card {
+  transform: translateY(0);
+}
+.exit-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: #888;
+}
+.exit-modal-card h2 {
+  font-family: 'Playfair Display', serif;
+  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+}
+.exit-modal-card p {
+  color: #555;
+  margin: 0 0 1.25rem;
+}
+.exit-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.exit-modal-form input {
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(0,0,0,0.12);
+  border-radius: 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.exit-modal-form input:focus {
+  outline: none;
+  border-color: #50C878;
+  box-shadow: 0 0 0 3px rgba(80,200,120,0.12);
+}
+.exit-modal-cta {
+  background: #50C878;
+  color: #000;
+  border: none;
+  border-radius: 980px;
+  padding: 1rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.exit-modal-cta:hover { background: #3aa05d; color: #fff; }
+.exit-modal-foot {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #888;
+}
+.exit-modal-foot a { color: #50C878; text-decoration: none; }
