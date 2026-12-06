@@ -554,61 +554,6 @@
     box-shadow: 0 12px 40px rgba(0,0,0,0.15);
   }
 
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--ig-light);
-    padding: 64px 48px 32px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .footer-main {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 48px;
-    margin-bottom: 48px;
-  }
-  .footer-col {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .footer-col-title {
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ig-ink);
-    margin-bottom: 4px;
-  }
-  .footer-col a {
-    font-size: 14px;
-    color: var(--ig-ink-2);
-    text-decoration: none;
-    transition: color 0.3s ease;
-  }
-  .footer-col a:hover { color: var(--ig); }
-  .footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 24px;
-    border-top: 1px solid var(--ig-light);
-  }
-  .footer-copy {
-    font-size: 13px;
-    color: var(--ig-ink-3);
-  }
-  .footer-legal {
-    display: flex;
-    gap: 24px;
-  }
-  .footer-legal a {
-    font-size: 13px;
-    color: var(--ig-ink-3);
-    text-decoration: none;
-    transition: color 0.3s ease;
-  }
-  .footer-legal a:hover { color: var(--ig); }
-
   /* Sticky CTA */
   .sticky-cta {
     position: fixed;
@@ -650,8 +595,6 @@
     .steps-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .tour-grid { grid-template-columns: 1fr; }
     .compare-table th, .compare-table td { padding: 14px 16px; font-size: 13px; }
-    .footer-main { grid-template-columns: 1fr 1fr; gap: 32px; }
-    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
     .cta-section { margin: 0 12px 12px; border-radius: 24px; padding: 60px 24px; }
     .vt-hero { padding: 120px 24px 60px; }
   }
@@ -901,40 +844,50 @@
   <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27m%20interested%20in%20your%203D%20virtual%20tours." class="sticky-cta-btn" target="_blank">Chat on WhatsApp</a>
 </div>
 
-<footer>
-  <div class="footer-main">
-    <div class="footer-brand">
-      <div style="font-family:var(--font-display); font-weight:700; font-size:20px; color:var(--ig);">INITIUM</div>
-      <p style="font-size:13px; color:var(--ig-ink-3); margin-top:8px; max-width:240px;">Igniting Journeys</p>
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="site-footer__brand">INITI<span>U</span>M</div>
+      <p>Real estate advisory built on trust, craft, and honest guidance.</p>
+      <div class="site-footer__socials">
+        <a href="https://www.instagram.com/initium.grp" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/Initiumsg/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
     </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Explore</div>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="new-launches.html">New Launches</a>
-      <a href="calculators.html">Calculators</a>
+    <div>
+      <div class="site-footer__col-title">Explore</div>
+      <div class="site-footer__links">
+        <a href="new-launches.html">New Launches</a>
+        <a href="services.html">Services</a>
+        <a href="calculators.html">Calculators</a>
+        <a href="school-finder.html">School Finder</a>
+      </div>
     </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Company</div>
-      <a href="join.html">Join Us</a>
-      <a href="the-post.html">Blog</a>
-      <a href="contact.html">Contact</a>
-      <a href="intm-shop.html">INTM Shop</a>
+    <div>
+      <div class="site-footer__col-title">Company</div>
+      <div class="site-footer__links">
+        <a href="about.html">About</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <a href="review-us.html">Review Us</a>
+      </div>
     </div>
-    <div class="footer-col">
-      <div class="footer-col-title">Connect</div>
-      <a href="https://wa.me/6596452234" target="_blank">WhatsApp</a>
-      <a href="https://www.instagram.com/initium.grp" target="_blank">Instagram</a>
-      <a href="mailto:hello@initium.sg">Email</a>
+    <div>
+      <div class="site-footer__col-title">Legal</div>
+      <div class="site-footer__links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+      </div>
     </div>
   </div>
-  <div class="footer-bottom">
-    <div class="footer-copy">© 2026 INITIUM. Igniting Journeys.</div>
-    <div class="footer-legal">
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-    </div>
+  <div class="site-footer__bottom">
+    <span>&copy; 2026 INITIUM. All rights reserved.</span>
+    <span>CEA Licence No: L3010858B</span>
   </div>
 </footer>
 
