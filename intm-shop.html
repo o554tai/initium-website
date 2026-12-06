@@ -217,19 +217,19 @@
 
 <nav class="nav" id="nav">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo">INITI<span>U</span>M</a>
+    <a href="/index.html" class="nav-logo">INITI<span>U</span>M</a>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="index.html" class="nav-link" data-page="index">Home</a>
-      <a href="new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
-      <a href="services.html" class="nav-link" data-page="services">Services</a>
-      <a href="calculators.html" class="nav-link" data-page="calculators">Calculators</a>
-      <a href="school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
-      <a href="about.html" class="nav-link" data-page="about">About</a>
-      <a href="team.html" class="nav-link" data-page="team">Team</a>
-      <a href="contact.html" class="nav-link" data-page="contact">Contact</a>
+      <a href="/index.html" class="nav-link" data-page="index">Home</a>
+      <a href="/new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
+      <a href="/services.html" class="nav-link" data-page="services">Services</a>
+      <a href="/calculators.html" class="nav-link" data-page="calculators">Calculators</a>
+      <a href="/school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
+      <a href="/about.html" class="nav-link" data-page="about">About</a>
+      <a href="/team.html" class="nav-link" data-page="team">Team</a>
+      <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
       <button class="cart-nav-btn" onclick="toggleCart()" aria-label="Open cart" style="margin-left:var(--space-2);">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
         <span class="cart-badge" id="navCartBadge">0</span>
@@ -323,26 +323,26 @@
     <div>
       <div class="site-footer__col-title">Explore</div>
       <div class="site-footer__links">
-        <a href="new-launches.html">New Launches</a>
-        <a href="services.html">Services</a>
-        <a href="calculators.html">Calculators</a>
-        <a href="school-finder.html">School Finder</a>
+        <a href="/new-launches.html">New Launches</a>
+        <a href="/services.html">Services</a>
+        <a href="/calculators.html">Calculators</a>
+        <a href="/school-finder.html">School Finder</a>
       </div>
     </div>
     <div>
       <div class="site-footer__col-title">Company</div>
       <div class="site-footer__links">
-        <a href="about.html">About</a>
-        <a href="team.html">Team</a>
-        <a href="contact.html">Contact</a>
-        <a href="review-us.html">Review Us</a>
+        <a href="/about.html">About</a>
+        <a href="/team.html">Team</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/review-us.html">Review Us</a>
       </div>
     </div>
     <div>
       <div class="site-footer__col-title">Legal</div>
       <div class="site-footer__links">
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms-of-service.html">Terms of Service</a>
       </div>
     </div>
   </div>
@@ -382,11 +382,11 @@
     const grid = document.getElementById('shopGrid');
     grid.innerHTML = PRODUCTS.map(p => {
       const firstColor = p.colors && p.colors[0] ? p.colors[0].key : 'white';
-      const imgHtml = '<a href="product.html?id=' + p.id + '" class="product-img-link">' + productImageHtml(p, firstColor, 'cardigan-img', 'id="img-' + p.id + '"') + '</a>';
+      const imgHtml = '<a href="/product.html?id=' + p.id + '" class="product-img-link">' + productImageHtml(p, firstColor, 'cardigan-img', 'id="img-' + p.id + '"') + '</a>';
       return '<div class="product-card">' +
         '<div class="product-img">' + (p.badge ? '<div class="product-badge">' + p.badge + '</div>' : '') + imgHtml + '</div>' +
         colorBarHtml(p) +
-        '<div class="product-info"><a href="product.html?id=' + p.id + '" class="product-name">' + p.name + '</a>' +
+        '<div class="product-info"><a href="/product.html?id=' + p.id + '" class="product-name">' + p.name + '</a>' +
         '<div class="product-desc">' + p.shortDesc + '</div>' +
         '<div class="product-footer"><div class="product-price">S$' + p.price + (p.originalPrice ? '<span class="original">S$' + p.originalPrice + '</span>' : '') + '</div>' +
         '<button class="add-to-cart" data-product="' + p.id + '" onclick="event.stopPropagation(); addToCart(&quot;' + p.id + '&quot;)"><span>Add to Cart</span></button></div></div></div>';
