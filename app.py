@@ -26,6 +26,10 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).parent
 
+# Load environment variables from .env for local/VPS parity
+from dotenv import load_dotenv
+load_dotenv(BASE_DIR / ".env")
+
 from flask import Flask, request, jsonify, send_from_directory, abort
 from flask_cors import CORS
 from werkzeug.utils import secure_filename
@@ -1409,6 +1413,82 @@ def lead_capture():
         "id": lead["id"],
         "message": "Registration confirmed. We will contact you within 2 hours."
     }), 201
+
+
+# Meta leadgen webhook verify token
+META_WEBHOOK_VERIFY_TOKEN = os.environ.get("META_WEBHOOK_VERIFY_TOKEN", "initium-leadgen-verify")
+META_ACCESS_TOKEN = os.environ.get("META_ACCESS_TOKEN", "")
+META_PAGE_ID = os.environ.get("META_PAGE_ID", "615454622276480")
+
+
+def _fetch_meta_lead(leadgen_id: str):
+    """Fetch lead details from Meta Graph API."""
+    if not META_ACCESS_TOKEN:
+        return None
+    url = f"https://graph.facebook.com/v18.0/{leadgen_id}"
+    params = {"access_token": META_ACCESS_TOKEN}
+    try:
+        req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params))
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except Exception as e:
+        app.logger.error(f"Failed to fetch lead {leadgen_id}: {e}")
+        return None
+
+
+@app.route("/webhook/meta-leadgen", methods=["GET", "POST"])
+def meta_leadgen_webhook():
+    """Receive Meta leadgen form submissions in real time."""
+    if request.method == "GET":
+        mode = request.args.get("hub.mode")
+        token = request.args.get("hub.verify_token")
+        challenge = request.args.get("hub.challenge")
+        if mode == "subscribe" and token == META_WEBHOOK_VERIFY_TOKEN and challenge:
+            return challenge, 200
+        return "Forbidden", 403
+
+    # POST: lead event
+    data = request.get_json(silent=True) or {}
+    entries = data.get("entry", [])
+    for entry in entries:
+        changes = entry.get("changes", [])
+        for change in changes:
+            value = change.get("value", {})
+            leadgen_id = value.get("leadgen_id")
+            form_id = value.get("form_id")
+            page_id = value.get("page_id")
+            if not leadgen_id:
+                continue
+
+            lead_data = _fetch_meta_lead(leadgen_id)
+            if not lead_data:
+                continue
+
+            field_data = {f["name"]: f["values"][0] if f.get("values") else ""
+                          for f in lead_data.get("field_data", [])}
+
+            submission = {
+                "id": str(lead_data.get("id", uuid.uuid4())),
+                "name": field_data.get("full_name", "Unknown"),
+                "mobile": field_data.get("phone_number", ""),
+                "email": field_data.get("email", ""),
+                "enquiryType": "Meta Lead Ad",
+                "district": field_data.get("property_address_district", field_data.get("preferred_areas", "")),
+                "message": " | ".join(
+                    f"{k}: {v}" for k, v in field_data.items()
+                    if k not in ("full_name", "phone_number", "email")
+                ),
+                "project": f"form:{form_id}",
+                "timestamp": datetime.utcnow().isoformat() + "Z",
+                "source": f"meta_leadgen | page:{page_id} | form:{form_id}",
+            }
+
+            subs = _load_submissions()
+            subs.insert(0, submission)
+            _save_submissions(subs)
+            _send_telegram_notification(submission)
+
+    return jsonify({"success": True}), 200
 
 
 @app.route("/api/school-lead", methods=["POST"])
