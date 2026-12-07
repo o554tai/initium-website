@@ -69,7 +69,7 @@ function calculateRSD() {
   const leaseMonths = +document.getElementById('rsd-lease-months').value || 24;
   const totalRent = leaseMonths <= 48 ? monthlyRent * leaseMonths : monthlyRent * 12 * 4;
   const duty = totalRent * 0.004;
-  const finalDuty = Math.max(0, duty); // no cap in current regime
+  const finalDuty = Math.max(0, Math.ceil(duty)); // rounded up to nearest dollar
 
   document.getElementById('rsd-total-rent').textContent = fmt(totalRent);
   document.getElementById('rsd-duty').textContent = fmt(finalDuty);
