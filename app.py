@@ -50,6 +50,7 @@ from auth import (
 )
 import db
 import property_data as pd
+import research_data as rd
 from seedance import (
     submit_task,
     get_task_status,
@@ -702,6 +703,85 @@ def api_focus_project_units(project_id):
         purchase_status=request.args.get("status", "AVAILABLE"),
     )
     return jsonify({"total": len(units), "units": units})
+
+
+# ═══════════════════════════════════════════════════════════
+# RESEARCH+ (SRI Polaris) — project / transaction / listing data
+# ═══════════════════════════════════════════════════════════
+
+@app.route("/api/research/projects", methods=["GET"])
+def api_research_projects():
+    """List cached Research+ projects."""
+    try:
+        return jsonify(
+            rd.list_projects(
+                limit=request.args.get("limit", 50, type=int),
+                offset=request.args.get("offset", 0, type=int),
+            )
+        )
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/research/projects/<uuid>", methods=["GET"])
+def api_research_project_detail(uuid):
+    """Return a single cached Research+ project record."""
+    project = rd.get_project(uuid)
+    if not project:
+        return jsonify({"error": "Project not found"}), 404
+    return jsonify(project)
+
+
+@app.route("/api/research/projects/<uuid>/transactions", methods=["GET"])
+def api_research_project_transactions(uuid):
+    """Return sales transactions for a Research+ project."""
+    try:
+        result = rd.get_transactions(
+            uuid,
+            limit=request.args.get("limit", 100, type=int),
+            offset=request.args.get("offset", 0, type=int),
+        )
+        if result is None:
+            return jsonify({"error": "Project not found"}), 404
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/research/projects/<uuid>/listings", methods=["GET"])
+def api_research_project_listings(uuid):
+    """Return cached listings/aggregates for a Research+ project."""
+    try:
+        result = rd.get_listings(uuid)
+        if result is None:
+            return jsonify({"error": "Project not found"}), 404
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/research/projects/<uuid>/nearby", methods=["GET"])
+def api_research_project_nearby(uuid):
+    """Return nearby projects/land lots for a Research+ project."""
+    try:
+        result = rd.get_nearby(uuid)
+        if result is None:
+            return jsonify({"error": "Project not found"}), 404
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/research/lookup", methods=["GET"])
+def api_research_lookup():
+    """Look up cached Research+ mapping by project name."""
+    name = request.args.get("name", "").strip()
+    if not name:
+        return jsonify({"error": "name query required"}), 400
+    meta = rd.lookup_by_name(name)
+    if not meta:
+        return jsonify({"error": "Not found"}), 404
+    return jsonify(meta)
 
 
 # ═══════════════════════════════════════════════════════════
