@@ -155,7 +155,7 @@ def make_breadcrumb_schema(project: str, slug: str) -> dict:
     }
 
 
-def make_realestate_schema(p: dict, slug: str) -> dict:
+def make_realestate_schema(p: dict, slug: str, description: str) -> dict:
     project = p["project_name"]
     price = format_price(p)
     return {
@@ -163,7 +163,7 @@ def make_realestate_schema(p: dict, slug: str) -> dict:
         "@type": "RealEstateListing",
         "name": project,
         "url": f"https://initium.sg/new-launch/{slug}/",
-        "description": f"Explore {project} new launch in {p.get('location', '')}. Floor plans, pricing, unit mix and availability.",
+        "description": description,
         "image": p.get("cover_image", ""),
         "address": {
             "@type": "PostalAddress",
@@ -370,6 +370,12 @@ def render_project_page(template: str, p: dict) -> str:
     cover_image = p.get("cover_image", "") or "/assets/images/og-default.jpg"
     sold = bool(p.get("sold_out"))
 
+    # SEO description: keep under 160 chars without cutting mid-sentence
+    raw_desc = f"Explore {project} in {location}. Floor plans, pricing, units and availability."
+    if len(raw_desc) > 160:
+        raw_desc = raw_desc[:157].rsplit(" ", 1)[0] + "..."
+    description = raw_desc
+
     district_num = district.replace("D", "") if district.startswith("D") else ""
     district_guide_link = (
         f'<p>Read our <a href="/district-{district_num}-property-guide.html">{location} district guide</a> for schools, MRT connectivity and investment outlook.</p>'
@@ -389,6 +395,7 @@ def render_project_page(template: str, p: dict) -> str:
         "expected_top": expected_top,
         "launch_date": launch_date,
         "cover_image": cover_image,
+        "description": description,
         "price_display": format_price(p),
         "sold_badge": make_sold_badge(sold),
         "available_text": make_available_text(sold),
@@ -400,7 +407,7 @@ def render_project_page(template: str, p: dict) -> str:
         "faq_html": make_faq_html(p),
         "faq_schema": json.dumps(make_faq_schema(p, slug), indent=2),
         "breadcrumb_schema": json.dumps(make_breadcrumb_schema(project, slug), indent=2),
-        "realestate_schema": json.dumps(make_realestate_schema(p, slug), indent=2)
+        "realestate_schema": json.dumps(make_realestate_schema(p, slug, description), indent=2)
     }
     html = template
     for key, val in values.items():

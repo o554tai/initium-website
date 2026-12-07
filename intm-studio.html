@@ -1423,7 +1423,7 @@
                         <div class="job-actions">
                             <a href="${j.image_path}" download class="btn btn-sm btn-primary">⬇️ Download</a>
                         </div>
-                        <img src="${j.image_path}" style="width:100%;border-radius:10px;margin-top:10px;" decoding="async">
+                        <img src="${j.image_path}" style="width:100%;border-radius:10px;margin-top:10px;" decoding="async" loading="lazy">
                     ` : ''}
                     ${j.error ? `<div style="margin-top:10px;font-size:0.75rem;color:var(--error);">❌ ${escapeHtml(j.error)}</div>` : ''}
                 </div>

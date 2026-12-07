@@ -755,7 +755,7 @@ function slugify(name) {
 
     // OneMap Singapore tiles (clean, no API key for 2D Default)
     L.tileLayer('https://www.onemap.gov.sg/maps/tiles/Default/{z}/{x}/{y}.png', {
-      attribution: '<img src="https://www.onemap.gov.sg/images/oneMapLogo.png" style="height:16px;vertical-align:middle;opacity:.7;" decoding="async"> OneMap | &copy; SLA',
+      attribution: '<img src="https://www.onemap.gov.sg/images/oneMapLogo.png" style="height:16px;vertical-align:middle;opacity:.7;" decoding="async" loading="lazy"> OneMap | &copy; SLA',
       maxZoom: 19,
       minZoom: 11,
     }).addTo(map);

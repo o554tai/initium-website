@@ -377,7 +377,7 @@
 
   function productImageHtml(product, color, classes) {
     const src = getProductImage(product, color || Object.keys(product.images)[0]);
-    if (src) return '<img src="' + src + '" class="' + classes + '" alt="' + product.name + '" decoding="async">';
+    if (src) return '<img src="' + src + '" class="' + classes + '" alt="' + product.name + '" decoding="async" loading="lazy">';
     return '<span class="emoji">' + product.emoji + '</span>';
   }
 
