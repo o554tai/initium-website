@@ -596,6 +596,210 @@
     @media (prefers-reduced-motion: reduce) {
       .reveal, .reveal-scale { transition: none; opacity: 1; transform: none; }
     }
+  
+    /* Project detail modal */
+    .project-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .project-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .project-modal__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+    }
+    .project-modal__content {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      background: #fff;
+      border-radius: 24px 24px 0 0;
+      overflow: hidden;
+      overflow-y: auto;
+      transform: translateY(40px);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-modal.active .project-modal__content {
+      transform: translateY(0);
+    }
+    .project-modal__close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 10;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.95);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-loading {
+      padding: 4rem;
+      text-align: center;
+      color: var(--apple-muted);
+    }
+    .modal-hero {
+      position: relative;
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+    }
+    .modal-hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.1));
+    }
+    .modal-hero__content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      color: #fff;
+    }
+    .modal-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .modal-badges .project-badge { color: var(--accent); }
+    .modal-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 0 0 0.25rem;
+      letter-spacing: -0.02em;
+    }
+    .modal-loc {
+      margin: 0;
+      opacity: 0.9;
+      font-size: 1rem;
+    }
+    .modal-body {
+      padding: 1.5rem;
+    }
+    .modal-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .modal-stats div {
+      background: rgba(80,200,120,0.08);
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .modal-stats strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      color: var(--apple-ink);
+      margin-bottom: 0.2rem;
+    }
+    .modal-stats span {
+      font-size: 0.78rem;
+      color: var(--apple-muted);
+    }
+    .modal-section { margin-bottom: 1.5rem; }
+    .modal-section h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .modal-defs {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0.5rem 1rem;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .modal-defs dt {
+      font-weight: 600;
+      color: var(--apple-muted);
+    }
+    .modal-defs dd {
+      margin: 0;
+      color: var(--apple-ink);
+    }
+    .units-table-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 16px;
+    }
+    .units-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .units-table th, .units-table td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      white-space: nowrap;
+    }
+    .units-table th {
+      background: rgba(80,200,120,0.08);
+      font-weight: 600;
+      color: var(--apple-ink);
+    }
+    .units-table tr:last-child td { border-bottom: none; }
+    .unit-status {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 980px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: rgba(80,200,120,0.15);
+      color: #1a5c34;
+    }
+    .unit-status.sold { background: #1d1d1f; color: #fff; }
+    .modal-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .project-btn--outline {
+      background: transparent;
+      color: var(--apple-ink);
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .project-btn--outline:hover { background: rgba(0,0,0,0.04); }
+    @media (max-width: 500px) {
+      .modal-defs { grid-template-columns: 1fr; gap: 0.15rem 0; }
+      .modal-defs dt { margin-top: 0.5rem; }
+      .modal-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 700px) {
+      .project-modal { align-items: center; }
+      .project-modal__content {
+        border-radius: 24px;
+        max-height: 88vh;
+      }
+      .modal-hero { height: 320px; }
+    }
+
   </style>
 </head>
 <body>
@@ -728,6 +932,16 @@
   </div>
 </section>
 
+
+<!-- Project Detail Modal -->
+<div class="project-modal" id="projectModal" aria-hidden="true">
+  <div class="project-modal__overlay"></div>
+  <div class="project-modal__content">
+    <button class="project-modal__close" aria-label="Close">&times;</button>
+    <div id="projectModalBody"></div>
+  </div>
+</div>
+
 <!-- CTA Section -->
 <section class="cta-section">
   <div class="container">
@@ -789,361 +1003,7 @@
 
 
 <script src="js/nav.js"></script>
-<script>
-function slugify(name) {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').replace(/-+/g, '-');
-}
-
-  /* ========== Data & State ========== */
-  let allProjects = [];
-  let filteredProjects = [];
-  let displayCount = 6;
-
-  const typeMap = {
-    'Residential Highrise': 'Condo',
-    'Residential Lowrise': 'Condo',
-    'Residential Low to Mid-rise': 'Condo',
-    'Executive Condominium': 'EC',
-    'Cluster Housing': 'Landed',
-    'Terrace House': 'Landed',
-    'Semi-Detached': 'Landed',
-    'Detached House': 'Landed',
-    'Bungalow': 'Landed',
-    'Commercial': 'Commercial',
-    'Commercial/Residential': 'Commercial',
-    'Industrial': 'Commercial',
-    'Mixed Developments': 'Condo',
-  };
-
-  const districtNames = {
-    'D01': 'D1 - Boat Quay / Raffles Place',
-    'D02': 'D2 - Chinatown / Tanjong Pagar',
-    'D03': 'D3 - Alexandra / Commonwealth',
-    'D04': 'D4 - Harbourfront / Telok Blangah',
-    'D05': 'D5 - Buona Vista / West Coast',
-    'D06': 'D6 - City Hall / Clarke Quay',
-    'D07': 'D7 - Beach Road / Bugis / Rochor',
-    'D08': 'D8 - Farrer Park / Serangoon Road',
-    'D09': 'D9 - Orchard / River Valley',
-    'D10': 'D10 - Tanglin / Holland',
-    'D11': 'D11 - Newton / Novena',
-    'D12': 'D12 - Balestier / Toa Payoh',
-    'D13': 'D13 - Macpherson / Potong Pasir',
-    'D14': 'D14 - Eunos / Geylang / Paya Lebar',
-    'D15': 'D15 - East Coast / Marine Parade',
-    'D16': 'D16 - Bedok / Upper East Coast',
-    'D17': 'D17 - Loyang / Changi',
-    'D18': 'D18 - Pasir Ris / Tampines',
-    'D19': 'D19 - Hougang / Punggol / Sengkang',
-    'D20': 'D20 - Ang Mo Kio / Bishan / Thomson',
-    'D21': 'D21 - Clementi / Upper Bukit Timah',
-    'D22': 'D22 - Boon Lay / Jurong / Tuas',
-    'D23': 'D23 - Bukit Batok / Bukit Panjang',
-    'D24': 'D24 - Choa Chu Kang / Tengah',
-    'D25': 'D25 - Admiralty / Woodlands',
-    'D26': 'D26 - Mandai / Upper Thomson',
-    'D27': 'D27 - Sembawang / Yishun',
-    'D28': 'D28 - Seletar / Yio Chu Kang',
-  };
-
-  function getProjectType(pt) {
-    return typeMap[pt] || 'Condo';
-  }
-
-  function formatPrice(min, max, currency) {
-    if (!min && !max) return 'Price on enquiry';
-    if (min === max && min > 0) return `${currency}${(min/1e6).toFixed(2)}M`;
-    if (min > 0 && max > 0) return `${currency}${(min/1e6).toFixed(2)}M – ${currency}${(max/1e6).toFixed(2)}M`;
-    if (min > 0) return `From ${currency}${(min/1e6).toFixed(2)}M`;
-    if (max > 0) return `Up to ${currency}${(max/1e6).toFixed(2)}M`;
-    return 'Price on enquiry';
-  }
-
-  /* ========== Load Data ========== */
-  async function loadProjects() {
-    try {
-      const res = await fetch('ecoprop_projects.json?v=' + Date.now());
-      const data = await res.json();
-      allProjects = data.projects || [];
-      populateDistricts();
-      applyFilters();
-    } catch (e) {
-      console.error('Failed to load projects:', e);
-      document.getElementById('projectsGrid').innerHTML =
-        '<div class="projects-empty"><h3>Unable to load projects</h3><p>Please refresh or try again later.</p></div>';
-    }
-  }
-
-  /* ========== Populate Filters ========== */
-  function populateDistricts() {
-    const districts = [...new Set(allProjects.map(p => p.district).filter(Boolean))].sort();
-    const select = document.getElementById('districtFilter');
-    districts.forEach(d => {
-      const opt = document.createElement('option');
-      opt.value = d;
-      opt.textContent = districtNames[d] || d;
-      select.appendChild(opt);
-    });
-  }
-
-  /* ========== Render ========== */
-  function renderProjects(projects) {
-    const grid = document.getElementById('projectsGrid');
-    const count = document.getElementById('resultCount');
-    const loadMoreWrap = document.getElementById('loadMoreWrap');
-
-    count.textContent = `Showing ${Math.min(displayCount, projects.length)} of ${projects.length} projects`;
-
-    if (projects.length === 0) {
-      grid.innerHTML = '<div class="projects-empty"><h3>No projects found</h3><p>Try adjusting your filters.</p></div>';
-      loadMoreWrap.style.display = 'none';
-      return;
-    }
-
-    const toShow = projects.slice(0, displayCount);
-
-    grid.innerHTML = toShow.map((p, i) => {
-      const priceText = formatPrice(p.min_price, p.max_price, p.currency || '$');
-      const isPOE = priceText === 'Price on enquiry';
-      const type = getProjectType(p.property_type);
-      const soldClass = p.sold_out ? 'sold' : '';
-      const soldOutClass = p.sold_out ? 'sold-out' : '';
-      const staggerClass = `stagger-${(i % 6) + 1}`;
-      const topYear = String(p.expected_top || p.top_date || '').slice(0,4) || 'TBC';
-
-      return `
-        <a href="new-launch/${slugify(p.project_name || '')}/" class="project-card reveal ${soldOutClass} ${staggerClass}" data-name="${(p.project_name||'').toLowerCase()}" data-district="${p.district||''}" data-type="${type}" data-tenure="${(p.tenure||'').toLowerCase()}">
-          <div class="project-img">
-            <img src="${p.cover_image || ''}" alt="${p.project_name || ''}" loading="lazy" onerror="this.style.display='none'" decoding="async">
-            <div class="project-badges">
-              <span class="project-badge ${soldClass}">${p.sold_out ? 'Sold Out' : type}</span>
-              <span class="project-badge" style="${p.sold_out ? 'display:none;' : ''}">${p.district || ''}</span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-name">${p.project_name || ''}</div>
-            <div class="project-loc">${districtNames[p.district] || p.location || p.district || ''}</div>
-            <div class="project-specs">
-              <span class="project-spec">
-                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-                ${p.tenure || 'TBC'}
-              </span>
-              <span class="project-spec">
-                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                ${p.units || '—'} units
-              </span>
-              <span class="project-spec">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                TOP ${topYear}
-              </span>
-            </div>
-            <div class="project-price ${isPOE ? 'po-eq' : ''}">${priceText}</div>
-            <span class="project-btn">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-          </div>
-        </a>
-      `;
-    }).join('');
-
-    loadMoreWrap.style.display = displayCount < projects.length ? 'block' : 'none';
-
-    // Re-observe newly rendered cards
-    observeReveals();
-  }
-
-  /* ========== Filter Logic ========== */
-  function applyFilters() {
-    displayCount = 6; // reset pagination on filter change
-
-    const query = document.getElementById('searchInput').value.toLowerCase().trim();
-    const district = document.getElementById('districtFilter').value;
-    const tenure = document.getElementById('tenureFilter').value;
-    const minPrice = parseFloat(document.getElementById('minPriceFilter').value) || 0;
-    const maxPrice = parseFloat(document.getElementById('maxPriceFilter').value) || Infinity;
-    const topYear = document.getElementById('topFilter').value;
-    const sortValue = document.getElementById('sortFilter').value;
-    const showSold = document.getElementById('soldOutFilter').checked;
-    const typeBtn = document.querySelector('.filter-pill.active');
-    const type = typeBtn ? typeBtn.dataset.type : '';
-
-    filteredProjects = allProjects.filter(p => {
-      const matchQuery = !query ||
-        (p.project_name || '').toLowerCase().includes(query) ||
-        (p.district || '').toLowerCase().includes(query) ||
-        (p.location || '').toLowerCase().includes(query) ||
-        (p.property_type || '').toLowerCase().includes(query);
-
-      const matchDistrict = !district || p.district === district;
-
-      const pTenure = (p.tenure || '').toLowerCase();
-      const matchTenure = !tenure ||
-        pTenure === tenure.toLowerCase() ||
-        (tenure === '99-Year' && pTenure.includes('99')) ||
-        (tenure === '999-Year' && pTenure.includes('999'));
-
-      const pType = getProjectType(p.property_type);
-      const matchType = !type || pType === type;
-
-      const effectiveMin = (p.min_price > 0 ? p.min_price : p.max_price) || 0;
-      const effectiveMax = (p.max_price > 0 ? p.max_price : p.min_price) || Infinity;
-      const matchPrice = effectiveMax >= minPrice && effectiveMin <= maxPrice;
-
-      const pyear = String(p.expected_top || p.top_date || '').slice(0,4);
-      const matchTop = !topYear || pyear === topYear || (topYear === '2030' && parseInt(pyear) >= 2030);
-
-      const matchSold = showSold || !p.sold_out;
-
-      return matchQuery && matchDistrict && matchTenure && matchType && matchPrice && matchTop && matchSold;
-    });
-
-    // Sort: sold-out projects always last, then apply selected sort
-    filteredProjects.sort((a, b) => {
-      const aSold = a.sold_out ? 1 : 0;
-      const bSold = b.sold_out ? 1 : 0;
-      if (aSold !== bSold) return aSold - bSold;
-
-      if (sortValue === 'price-asc') {
-        const pa = a.min_price || a.max_price || Infinity;
-        const pb = b.min_price || b.max_price || Infinity;
-        return pa - pb;
-      }
-      if (sortValue === 'price-desc') {
-        const pa = a.max_price || a.min_price || 0;
-        const pb = b.max_price || b.min_price || 0;
-        return pb - pa;
-      }
-      if (sortValue === 'top-asc') {
-        const ta = String(a.expected_top || a.top_date || '9999');
-        const tb = String(b.expected_top || b.top_date || '9999');
-        return ta.localeCompare(tb);
-      }
-      if (sortValue === 'name-asc') {
-        return (a.project_name || '').localeCompare(b.project_name || '');
-      }
-      return 0;
-    });
-
-    renderProjects(filteredProjects);
-    renderActiveFilters();
-
-    /* District guide banner */
-    const banner = document.getElementById('districtGuideBanner');
-    const guideDistrict = document.getElementById('guideBannerDistrict');
-    const guideLink = document.getElementById('guideBannerLink');
-    const districtGuides = {
-      'D09': { name: 'District 9', url: 'district-09-property-guide.html' },
-      'D10': { name: 'District 10', url: 'district-10-property-guide.html' },
-      'D11': { name: 'District 11', url: 'district-11-property-guide.html' },
-      'D15': { name: 'District 15', url: 'district-15-property-guide.html' },
-      'D19': { name: 'District 19', url: 'district-19-property-guide.html' },
-      'D21': { name: 'District 21', url: 'district-21-property-guide.html' },
-      'D28': { name: 'District 28', url: 'district-28-property-guide.html' }
-    };
-    if (districtGuides[district]) {
-      guideDistrict.textContent = districtGuides[district].name;
-      guideLink.textContent = districtGuides[district].name + ' Guide';
-      guideLink.href = districtGuides[district].url;
-      banner.style.display = 'block';
-    } else {
-      banner.style.display = 'none';
-    }
-  }
-
-  /* ========== Event Listeners ========== */
-  document.getElementById('searchInput').addEventListener('input', debounce(applyFilters, 200));
-  document.getElementById('districtFilter').addEventListener('change', applyFilters);
-  document.getElementById('tenureFilter').addEventListener('change', applyFilters);
-  document.getElementById('minPriceFilter').addEventListener('change', applyFilters);
-  document.getElementById('maxPriceFilter').addEventListener('change', applyFilters);
-  document.getElementById('topFilter').addEventListener('change', applyFilters);
-  document.getElementById('sortFilter').addEventListener('change', applyFilters);
-  document.getElementById('soldOutFilter').addEventListener('change', applyFilters);
-  document.getElementById('clearFiltersBtn').addEventListener('click', clearFilters);
-
-  document.getElementById('typePills').addEventListener('click', e => {
-    if (e.target.classList.contains('filter-pill')) {
-      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-      applyFilters();
-    }
-  });
-
-  document.getElementById('loadMoreBtn').addEventListener('click', () => {
-    displayCount += 6;
-    renderProjects(filteredProjects);
-  });
-
-  function renderActiveFilters() {
-    const container = document.getElementById('activeFilters');
-    const chips = [];
-    const query = document.getElementById('searchInput').value.trim();
-    const district = document.getElementById('districtFilter').value;
-    const tenure = document.getElementById('tenureFilter').value;
-    const minPrice = document.getElementById('minPriceFilter').value;
-    const maxPrice = document.getElementById('maxPriceFilter').value;
-    const topYear = document.getElementById('topFilter').value;
-    const typeBtn = document.querySelector('.filter-pill.active');
-    const type = typeBtn ? typeBtn.dataset.type : '';
-
-    if (query) chips.push({ label: `Search: ${query}`, clear: () => document.getElementById('searchInput').value = '' });
-    if (district) chips.push({ label: districtNames[district] || district, clear: () => document.getElementById('districtFilter').value = '' });
-    if (tenure) chips.push({ label: tenure, clear: () => document.getElementById('tenureFilter').value = '' });
-    if (type) chips.push({ label: type, clear: () => { document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active')); document.querySelector('.filter-pill[data-type=""]').classList.add('active'); } });
-    if (minPrice) chips.push({ label: `Min $${(minPrice/1e6).toFixed(minPrice >= 1e6 ? 0 : 1)}M`, clear: () => document.getElementById('minPriceFilter').value = '' });
-    if (maxPrice) chips.push({ label: `Max $${(maxPrice/1e6).toFixed(maxPrice >= 1e6 ? 0 : 1)}M`, clear: () => document.getElementById('maxPriceFilter').value = '' });
-    if (topYear) chips.push({ label: `TOP ${topYear}`, clear: () => document.getElementById('topFilter').value = '' });
-
-    container.innerHTML = chips.map((c, i) => `
-      <span class="active-filter-chip">
-        ${c.label}
-        <button type="button" data-idx="${i}" aria-label="Remove filter">&times;</button>
-      </span>
-    `).join('');
-
-    container.querySelectorAll('button').forEach((btn, i) => {
-      btn.addEventListener('click', () => { chips[i].clear(); applyFilters(); });
-    });
-  }
-
-  function clearFilters() {
-    document.getElementById('searchInput').value = '';
-    document.getElementById('districtFilter').value = '';
-    document.getElementById('tenureFilter').value = '';
-    document.getElementById('minPriceFilter').value = '';
-    document.getElementById('maxPriceFilter').value = '';
-    document.getElementById('topFilter').value = '';
-    document.getElementById('sortFilter').value = '';
-    document.getElementById('soldOutFilter').checked = true;
-    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-    document.querySelector('.filter-pill[data-type=""]').classList.add('active');
-    applyFilters();
-  }
-
-  function debounce(fn, wait) {
-    let t;
-    return (...args) => {
-      clearTimeout(t);
-      t = setTimeout(() => fn(...args), wait);
-    };
-  }
-
-  /* ========== Scroll Reveal ========== */
-  function observeReveals() {
-    const reveals = document.querySelectorAll('.reveal:not(.visible)');
-    reveals.forEach(el => revealObserver.observe(el));
-  }
-
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-
-  /* ========== Init ========== */
-  loadProjects();
-  observeReveals();
-</script>
+<script src="js/focus-explorer.js" defer></script>
 
 <!-- Sticky CTA -->
 <div class="sticky-cta" id="stickyCta">

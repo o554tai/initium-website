@@ -49,6 +49,7 @@ from auth import (
     agent_name_from_user,
 )
 import db
+import property_data as pd
 from seedance import (
     submit_task,
     get_task_status,
@@ -648,6 +649,59 @@ def api_projects():
         },
         "projects": filtered,
     })
+
+
+# ═══════════════════════════════════════════════════════════
+# PROPERTY TOOLS (Focus+ / calculators / valuation)
+# ═══════════════════════════════════════════════════════════
+
+@app.route("/api/focus/filters", methods=["GET"])
+def api_focus_filters():
+    """Return available filter options for Focus+ projects."""
+    return jsonify(pd.get_filter_summary())
+
+
+@app.route("/api/focus/projects", methods=["GET"])
+def api_focus_projects():
+    """List Focus+ projects with filters and pagination."""
+    try:
+        result = pd.list_projects(
+            search=request.args.get("search"),
+            district=request.args.get("district"),
+            region=request.args.get("region"),
+            property_type=request.args.get("property_type"),
+            tenure=request.args.get("tenure"),
+            bedrooms=request.args.get("bedrooms", type=int),
+            min_price=request.args.get("min_price", type=int),
+            max_price=request.args.get("max_price", type=int),
+            sort=request.args.get("sort", "launch_date"),
+            limit=request.args.get("limit", 48, type=int),
+            offset=request.args.get("offset", 0, type=int),
+        )
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/focus/projects/<project_id>", methods=["GET"])
+def api_focus_project_detail(project_id):
+    """Return a single Focus+ project."""
+    project = pd.get_project(project_id)
+    if not project:
+        return jsonify({"error": "Project not found"}), 404
+    return jsonify(project)
+
+
+@app.route("/api/focus/projects/<project_id>/units", methods=["GET"])
+def api_focus_project_units(project_id):
+    """Return available units for a Focus+ project."""
+    if not pd.get_project(project_id):
+        return jsonify({"error": "Project not found"}), 404
+    units = pd.get_project_units(
+        project_id,
+        purchase_status=request.args.get("status", "AVAILABLE"),
+    )
+    return jsonify({"total": len(units), "units": units})
 
 
 # ═══════════════════════════════════════════════════════════
