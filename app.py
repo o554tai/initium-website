@@ -51,6 +51,7 @@ from auth import (
 import db
 import property_data as pd
 import research_data as rd
+import realvalue_client as rvc
 from seedance import (
     submit_task,
     get_task_status,
@@ -782,6 +783,51 @@ def api_research_lookup():
     if not meta:
         return jsonify({"error": "Not found"}), 404
     return jsonify(meta)
+
+
+# ═══════════════════════════════════════════════════════════
+# REALVALUE (RealAgent automated valuation API)
+# ═══════════════════════════════════════════════════════════
+
+@app.route("/api/realvalue/search", methods=["GET"])
+def api_realvalue_search():
+    """Search RealValue address/project suggestions."""
+    q = request.args.get("q", "").strip()
+    if not q:
+        return jsonify({"error": "q query required"}), 400
+    try:
+        results = rvc.search_addresses(q, limit=request.args.get("limit", 5, type=int))
+        return jsonify({"query": q, "results": results})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/api/realvalue/estimate", methods=["GET"])
+def api_realvalue_estimate():
+    """Return RealValue sale/rent estimate for a free-text address query."""
+    q = request.args.get("q", "").strip()
+    if not q:
+        return jsonify({"error": "q query required"}), 400
+    try:
+        result = rvc.estimate(q)
+        if not result:
+            return jsonify({"error": "No results"}), 404
+        # Attach cached Research+ transactions if we have a mapping.
+        project_name = result.get("project", {}).get("projectDisplayName")
+        if project_name:
+            research_meta = rd.lookup_by_name(project_name)
+            if research_meta:
+                uuid = research_meta.get("uuid")
+                if uuid:
+                    result["research"] = {
+                        "uuid": uuid,
+                        "transactions_url": f"/api/research/projects/{uuid}/transactions",
+                        "transactions": rd.get_transactions(uuid, limit=20),
+                        "listings": rd.get_listings(uuid),
+                    }
+        return jsonify(result)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 # ═══════════════════════════════════════════════════════════

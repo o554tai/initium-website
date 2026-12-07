@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Valuation Checker | RealValue + Research+ | INITIUM</title>
+  <meta name="description" content="Free instant property valuation for Singapore homes. RealAgent RealValue estimates plus recent caveats and rental data from Research+.">
+  <meta name="theme-color" content="#50C878">
+
+  <link rel="canonical" href="https://initium.sg/valuation.html">
+  <meta property="og:title" content="Property Valuation Checker | RealValue + Research+ | INITIUM">
+  <meta property="og:description" content="Free instant property valuation for Singapore homes. RealAgent RealValue estimates plus recent caveats and rental data from Research+.">
+  <meta property="og:url" content="https://initium.sg/valuation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="INITIUM">
+
+  <link rel="icon" type="image/png" href="assets/images/initium-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="/css/components.css?v=5">
+  <link rel="stylesheet" href="css/apple-shared.css">
+
+  <style>
+    :root {
+      --accent: #50C878;
+      --accent-dark: #3DA65F;
+      --apple-light: #fbfbfd;
+      --apple-dark: #0a0a0a;
+      --apple-ink: #1d1d1f;
+      --apple-muted: #86868b;
+      --card-bg: #fff;
+      --border: rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--apple-light);
+      color: var(--apple-ink);
+      letter-spacing: -0.022em;
+    }
+
+    /* Hero */
+    .page-hero {
+      position: relative;
+      min-height: 45vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16vh 6vw 8vh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0a0a0a 0%, #161616 100%);
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(80,200,120,0.18), transparent 55%);
+      pointer-events: none;
+    }
+    .page-hero .container {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .page-hero .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: #fff;
+      margin-bottom: 1.25rem;
+    }
+    .page-hero .hero-sub {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    .section-content {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 5rem 6vw;
+    }
+    .section-content.narrow {
+      max-width: 720px;
+    }
+
+    /* Contact gate */
+    .contact-gate {
+      background: #fff;
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+    .contact-gate h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-gate p {
+      color: var(--apple-muted);
+      margin-bottom: 1.5rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .contact-gate { padding: 1.5rem; }
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fafafa;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(80,200,120,0.12);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      padding: 0.95rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .form-status {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      display: none;
+    }
+    .form-status.success { background: rgba(80,200,120,0.1); color: #2a7a45; }
+    .form-status.error { background: rgba(255,59,48,0.08); color: #c41e1e; }
+
+    /* Tool */
+    .tool-section.hidden,
+    .contact-section.hidden {
+      display: none;
+    }
+    .tool-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .tool-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .tool-header p { color: var(--apple-muted); }
+
+    .search-wrap {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 1.1rem 1.5rem 1.1rem 3rem;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      background: #fff;
+    }
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(80,200,120,0.12);
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 1.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      color: var(--apple-muted);
+      pointer-events: none;
+    }
+
+    .address-suggestions {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      z-index: 50;
+      overflow: hidden;
+    }
+    .address-suggestions.hidden { display: none; }
+    .address-suggestions__list { list-style: none; margin: 0; padding: 0.5rem 0; }
+    .address-suggestions__item {
+      padding: 0.85rem 1.25rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .address-suggestions__item:hover,
+    .address-suggestions__item:focus { background: #f6f6f6; }
+    .suggestion-main { font-weight: 500; }
+    .suggestion-sub { font-size: 0.8rem; color: var(--apple-muted); margin-top: 0.15rem; }
+
+    .loading {
+      text-align: center;
+      color: var(--apple-muted);
+      padding: 2rem;
+    }
+    .loading.hidden { display: none; }
+
+    /* Cards */
+    .valuation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .valuation-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+    .valuation-card.highlight {
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(80,200,120,0.1);
+    }
+    .card-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--apple-muted);
+      margin-bottom: 0.5rem;
+    }
+    .card-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+    .card-meta { color: var(--apple-muted); font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--apple-muted);
+      margin-top: 0.5rem;
+    }
+    .trend-row { display: flex; gap: 0.75rem; margin-top: 0.75rem; }
+    .trend {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 100px;
+      background: rgba(80,200,120,0.1);
+      color: #2a7a45;
+    }
+    .trend.down { background: rgba(255,59,48,0.1); color: #c41e1e; }
+
+    .valuation-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .valuation-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .table-wrap { overflow-x: auto; }
+    .valuation-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .valuation-table th,
+    .valuation-table td {
+      text-align: left;
+      padding: 0.75rem 0.5rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .valuation-table th {
+      font-weight: 600;
+      color: var(--apple-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .valuation-table tr:last-child td { border-bottom: none; }
+    .source-note {
+      font-size: 0.8rem;
+      color: var(--apple-muted);
+      margin-top: 0.75rem;
+    }
+    .valuation-error {
+      text-align: center;
+      color: #c41e1e;
+      padding: 2rem;
+    }
+    .valuation-project-header {
+      margin-bottom: 1.5rem;
+    }
+    .valuation-project-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+    }
+    .valuation-project-header p { color: var(--apple-muted); }
+    .valuation-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .disclaimer {
+      max-width: 720px;
+      margin: 2rem auto 0;
+      font-size: 0.8rem;
+      color: var(--apple-muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/index.html" class="nav-logo">INITI<span>U</span>M</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="/index.html" class="nav-link" data-page="index">Home</a>
+      <a href="/new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
+      <a href="/services.html" class="nav-link" data-page="services">Services</a>
+      <a href="/calculators.html" class="nav-link" data-page="calculators">Calculators</a>
+      <a href="/school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
+      <a href="/about.html" class="nav-link" data-page="about">About</a>
+      <a href="/team.html" class="nav-link" data-page="team">Team</a>
+      <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<div style="height:64px;"></div>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="container">
+    <div class="section-label">Valuation Checker</div>
+    <h1>Know what your property is worth.</h1>
+    <p class="hero-sub">Instant RealValue estimate + recent caveats and rental data. Free, no login required.</p>
+  </div>
+</section>
+
+<!-- Contact gate -->
+<section class="section-content narrow contact-section" id="contactSection">
+  <div class="contact-gate">
+    <h2>Unlock your free valuation report</h2>
+    <p>Leave your details and we'll send you a detailed valuation + comparable transactions.</p>
+    <form id="valuationContactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="phone">Mobile</label>
+        <input type="tel" id="phone" name="phone" required placeholder="+65 9123 4567">
+      </div>
+      <div class="form-group">
+        <label for="message">Property / address (optional)</label>
+        <textarea id="message" name="message" rows="3" placeholder="e.g. 21 Stirling Road, 4-bed condo"></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Unlock Valuation Tool</button>
+      <div class="form-status" id="contactStatus"></div>
+    </form>
+  </div>
+</section>
+
+<!-- Valuation tool -->
+<section class="section-content narrow tool-section hidden" id="toolSection">
+  <div class="tool-header">
+    <h2>Search an address or project</h2>
+    <p>RealAgent RealValue estimates combined with Research+ transaction history.</p>
+  </div>
+
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="addressInput" placeholder="e.g. 21 Stirling Road, Nava Grove, The Orie" autocomplete="off">
+    <div id="addressSuggestions" class="address-suggestions hidden"></div>
+  </div>
+
+  <div id="valuationLoading" class="loading hidden">Calculating estimate...</div>
+  <div id="estimateResults" class="hidden"></div>
+
+  <p class="disclaimer">
+    Estimates are generated by RealAgent RealValue's automated valuation model and are indicative only. Past transactions are sourced from Research+ (URA caveat data). For a certified valuation, please <a href="/contact.html">contact us</a>.
+  </p>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="site-footer__brand">INITI<span>U</span>M</div>
+      <p>Real estate advisory built on trust, craft, and honest guidance.</p>
+      <div class="site-footer__socials">
+        <a href="https://www.instagram.com/initium.grp" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/Initiumsg/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Explore</div>
+      <div class="site-footer__links">
+        <a href="/new-launches.html">New Launches</a>
+        <a href="/services.html">Services</a>
+        <a href="/calculators.html">Calculators</a>
+        <a href="/school-finder.html">School Finder</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Company</div>
+      <div class="site-footer__links">
+        <a href="/about.html">About</a>
+        <a href="/team.html">Team</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/review-us.html">Review Us</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Legal</div>
+      <div class="site-footer__links">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms-of-service.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>&copy; 2026 INITIUM. All rights reserved.</span>
+    <span>CEA Licence No: L3010858B</span>
+  </div>
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/valuation.js" defer></script>
+<script src="js/tracking.js" defer></script>
+</body>
+</html>
