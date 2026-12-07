@@ -168,6 +168,7 @@ def run_batch(
     out_dir: Path = DATA_DIR / "research_projects",
     dry_run: bool = False,
     sleep: float = 0.5,
+    max_age_days: float = 1.0,
 ) -> dict:
     """Search + fetch Research+ data for a list of project names."""
     session = requests.Session()
@@ -194,10 +195,10 @@ def run_batch(
 
             uuid = meta["uuid"]
             out_path = out_dir / f"{uuid}.json"
-            # Refresh if file older than 1 day (for cron runs)
+            # Refresh if file older than max_age_days (for cron runs)
             if out_path.exists():
                 age_days = (time.time() - out_path.stat().st_mtime) / 86400
-                if age_days < 1:
+                if age_days < max_age_days:
                     print(f"  cached ({age_days:.1f}d): {name}")
                     cached = _load_json(out_path)
                     stats["records"].append(
@@ -277,6 +278,12 @@ def main() -> int:
         default=0.5,
         help="Seconds between requests",
     )
+    parser.add_argument(
+        "--max-age-days",
+        type=float,
+        default=1.0,
+        help="Skip cached files newer than this many days",
+    )
     args = parser.parse_args()
 
     if args.build_mapping:
@@ -308,7 +315,12 @@ def main() -> int:
     names = [p.get("project_title") for p in focus if p.get("project_title")]
     if args.limit:
         names = names[: args.limit]
-    stats = run_batch(names, dry_run=args.dry_run, sleep=args.sleep)
+    stats = run_batch(
+        names,
+        dry_run=args.dry_run,
+        sleep=args.sleep,
+        max_age_days=args.max_age_days,
+    )
     print(json.dumps(stats, indent=2, default=str))
     return 0
 
