@@ -534,6 +534,9 @@
       .pledge-summary { grid-template-columns: 1fr; }
       .client-grid { grid-template-columns: 1fr; gap: var(--space-4); }
     }
+      .calc-result-value.pass { color: var(--accent); }
+    .calc-result-value.fail { color: #ff4d4f; }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -587,6 +590,14 @@
       <button class="calc-tab" data-calc="renovation">Renovation</button>
       <button class="calc-tab" data-calc="progressive">Progressive Payment</button>
       <button class="calc-tab" data-calc="pledge">TDSR / Pledge</button>
+      <button class="calc-tab" data-calc="resale">Resale Timeline</button>
+      <button class="calc-tab" data-calc="rsd">Rental Stamp Duty</button>
+      <button class="calc-tab" data-calc="term">Term Loan</button>
+      <button class="calc-tab" data-calc="decouple">Decouple</button>
+      <button class="calc-tab" data-calc="affordability">Affordability</button>
+      <button class="calc-tab" data-calc="savings">Interest Savings</button>
+      <button class="calc-tab" data-calc="tax">Property Tax</button>
+      <button class="calc-tab" data-calc="tdsr">TDSR Stress Test</button>
     </div>
     <p class="calc-tab-desc" id="calcTabDesc">Estimate your monthly home loan repayment and total interest.</p>
   </div>
@@ -1144,6 +1155,418 @@
   </div>
 </section>
 
+
+    <!-- Resale Timeline Calculator -->
+    <div class="calc-panel" id="panel-resale">
+      <div class="calc-card">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label class="calc-label">Purchase Price (S$)</label>
+            <input type="number" class="calc-input" id="resale-price" value="1500000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">OTP Date</label>
+            <input type="date" class="calc-input" id="resale-otp-date" value="2026-06-01">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Completion (months after OTP)</label>
+            <input type="number" class="calc-input" id="resale-completion-months" value="3">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Residency</label>
+            <select class="calc-select" id="resale-residency">
+              <option value="sc">Singapore Citizen</option>
+              <option value="pr">PR</option>
+              <option value="foreigner">Foreigner</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Property Count</label>
+            <select class="calc-select" id="resale-property-count">
+              <option value="1">1st Property</option>
+              <option value="2">2nd Property</option>
+              <option value="3">3rd Property+</option>
+            </select>
+          </div>
+          <div class="calc-field" style="display:flex;align-items:center;gap:0.5rem;">
+            <input type="checkbox" id="resale-use-cpf" style="width:auto;cursor:pointer;">
+            <label for="resale-use-cpf" class="calc-label" style="margin-bottom:0;cursor:pointer;text-transform:none;letter-spacing:0;">Use CPF for downpayment</label>
+          </div>
+          <div class="calc-field full">
+            <button class="calc-btn" onclick="calculateResaleTimeline()">Build Timeline</button>
+          </div>
+        </div>
+        <div class="calc-result-box" id="resale-result" style="display:none;">
+          <div class="calc-result-row">
+            <span class="calc-result-label">BSD</span>
+            <span class="calc-result-value" id="resale-sum-bsd">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">ABSD</span>
+            <span class="calc-result-value" id="resale-sum-absd">—</span>
+          </div>
+          <div class="calc-result-row" style="border-top:2px solid rgba(80,200,120,0.3);margin-top:var(--space-2);padding-top:var(--space-4);">
+            <span class="calc-result-label">Total Stamp Duty</span>
+            <span class="calc-result-value accent large" id="resale-sum-stamp">—</span>
+          </div>
+          <div id="resale-timeline-list" style="margin-top:var(--space-6);"></div>
+        </div>
+        <p class="calc-note">Indicative resale transaction timeline for private property in Singapore. Assumes 1% option fee, 4% exercise fee and a typical 25% total downpayment. Dates and cash/CPF splits may vary by agreement.</p>
+      </div>
+    </div>
+
+    <!-- Rental Stamp Duty Calculator -->
+    <div class="calc-panel" id="panel-rsd">
+      <div class="calc-card dark">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label class="calc-label">Monthly Rent (S$)</label>
+            <input type="number" class="calc-input" id="rsd-monthly-rent" value="4500">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Lease Term (months)</label>
+            <input type="number" class="calc-input" id="rsd-lease-months" value="24">
+          </div>
+          <div class="calc-field full">
+            <button class="calc-btn" onclick="calculateRSD()">Calculate RSD</button>
+          </div>
+        </div>
+        <div class="calc-result-box" id="rsd-result" style="display:none;">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Total Rent Over Lease</span>
+            <span class="calc-result-value" id="rsd-total-rent">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Stamp Duty Payable</span>
+            <span class="calc-result-value accent large" id="rsd-duty">—</span>
+          </div>
+        </div>
+        <p class="calc-note">Rental stamp duty is 0.4% of the total rent for leases up to 4 years. For leases longer than 4 years, 0.4% of 4 times the average annual rent. Tenant usually pays.</p>
+      </div>
+    </div>
+
+    <!-- Term Loan Calculator -->
+    <div class="calc-panel" id="panel-term">
+      <div class="calc-card">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label class="calc-label">Loan Amount (S$)</label>
+            <input type="number" class="calc-input" id="term-loan-amount" value="500000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Interest Rate (% p.a.)</label>
+            <input type="number" class="calc-input" id="term-loan-rate" value="4.0" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Tenure (years)</label>
+            <input type="number" class="calc-input" id="term-loan-tenure" value="20">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Interest-Only Period (years)</label>
+            <input type="number" class="calc-input" id="term-loan-io" value="0">
+          </div>
+          <div class="calc-field full">
+            <button class="calc-btn" onclick="calculateTermLoan()">Calculate Term Loan</button>
+          </div>
+        </div>
+        <div class="calc-result-box" id="term-loan-result" style="display:none;">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Monthly Instalment</span>
+            <span class="calc-result-value accent large" id="term-loan-monthly">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Total Interest</span>
+            <span class="calc-result-value" id="term-loan-interest">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Total Repayment</span>
+            <span class="calc-result-value" id="term-loan-total">—</span>
+          </div>
+        </div>
+        <p class="calc-note">Term loan instalment after any interest-only period. Interest-only payments during the IO period are not included in the total repayment figure shown.</p>
+      </div>
+    </div>
+
+    <!-- Decouple Calculator -->
+    <div class="calc-panel" id="panel-decouple">
+      <div class="calc-card dark">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label class="calc-label">Property Value (S$)</label>
+            <input type="number" class="calc-input" id="decouple-value" value="2000000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Share Being Transferred (%)</label>
+            <input type="number" class="calc-input" id="decouple-share" value="50">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Existing Loan (S$)</label>
+            <input type="number" class="calc-input" id="decouple-loan" value="1500000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Holding Period (years)</label>
+            <input type="number" class="calc-input" id="decouple-holding" value="4">
+          </div>
+          <div class="calc-field full">
+            <label class="calc-label">Buyer Profile (transferee)</label>
+            <select class="calc-select" id="decouple-buyer">
+              <option value="sc1">SC — 1st Property</option>
+              <option value="sc2">SC — 2nd Property</option>
+              <option value="sc3">SC — 3rd Property+</option>
+              <option value="pr1">PR — 1st Property</option>
+              <option value="pr2">PR — 2nd Property+</option>
+              <option value="foreigner">Foreigner</option>
+            </select>
+          </div>
+          <div class="calc-field full">
+            <button class="calc-btn" onclick="calculateDecouple()">Estimate Decouple Cost</button>
+          </div>
+        </div>
+        <div class="calc-result-box" id="decouple-result" style="display:none;">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Transfer Value</span>
+            <span class="calc-result-value" id="decouple-transfer-value">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">BSD on Transfer</span>
+            <span class="calc-result-value" id="decouple-bsd">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">ABSD on Transfer</span>
+            <span class="calc-result-value" id="decouple-absd">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">SSD on Transfer (if any)</span>
+            <span class="calc-result-value" id="decouple-ssd">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Indicative Legal Fees</span>
+            <span class="calc-result-value" id="decouple-legal">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Indicative Loan Refinance Cost</span>
+            <span class="calc-result-value" id="decouple-loan-cost">—</span>
+          </div>
+          <div class="calc-result-row" style="border-top:2px solid rgba(80,200,120,0.3);margin-top:var(--space-2);padding-top:var(--space-4);">
+            <span class="calc-result-label">Estimated Total Cost</span>
+            <span class="calc-result-value accent large" id="decouple-total-cost">—</span>
+          </div>
+        </div>
+        <p class="calc-note">Estimates the cost of transferring a partial share to a spouse/family member to free up one party’s property count. Assumes arm’s-length valuation. Legal fees and refinance costs are indicative.</p>
+      </div>
+    </div>
+
+    <!-- Affordability Calculator -->
+    <div class="calc-panel" id="panel-affordability">
+      <div class="calc-card">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label class="calc-label">Fixed Monthly Income (S$)</label>
+            <input type="number" class="calc-input" id="afford-income" value="12000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Variable Monthly Income (S$)</label>
+            <input type="number" class="calc-input" id="afford-variable" value="0">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Existing Monthly Debt (S$)</label>
+            <input type="number" class="calc-input" id="afford-debts" value="0">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Age of Youngest Buyer</label>
+            <input type="number" class="calc-input" id="afford-age" value="35">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Property Type</label>
+            <select class="calc-select" id="afford-property-type">
+              <option value="private">Private / EC</option>
+              <option value="hdb">HDB</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Stress Test Rate (%)</label>
+            <input type="number" class="calc-input" id="afford-rate" value="4.0" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Downpayment (%)</label>
+            <input type="number" class="calc-input" id="afford-dp" value="25">
+          </div>
+          <div class="calc-field full">
+            <button class="calc-btn" onclick="calculateAffordability()">Check Affordability</button>
+          </div>
+        </div>
+        <div class="calc-result-box" id="afford-result" style="display:none;">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Max Loan Tenure</span>
+            <span class="calc-result-value" id="afford-max-tenure">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Max Monthly Instalment</span>
+            <span class="calc-result-value" id="afford-monthly">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Max Loan Amount</span>
+            <span class="calc-result-value" id="afford-max-loan">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Max Property Price</span>
+            <span class="calc-result-value accent large" id="afford-max-price">—</span>
+          </div>
+        </div>
+        <p class="calc-note">Based on MAS TDSR (55% for private) or MSR (30% for HDB), with a 30% haircut on variable income and stress-test floor rate. Does not include CPF limits or bank-specific criteria.</p>
+      </div>
+    </div>
+
+    <!-- Interest Savings Calculator -->
+    <div class="calc-panel" id="panel-savings">
+      <div class="calc-card dark">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label class="calc-label">Outstanding Loan (S$)</label>
+            <input type="number" class="calc-input" id="savings-loan" value="1000000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Remaining Tenure (years)</label>
+            <input type="number" class="calc-input" id="savings-tenure" value="25">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Current Rate (% p.a.)</label>
+            <input type="number" class="calc-input" id="savings-current-rate" value="4.0" step="0.01">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">New Rate (% p.a.)</label>
+            <input type="number" class="calc-input" id="savings-new-rate" value="3.0" step="0.01">
+          </div>
+          <div class="calc-field full">
+            <label class="calc-label">Switching Costs (S$)</label>
+            <input type="number" class="calc-input" id="savings-costs" value="3000">
+          </div>
+          <div class="calc-field full">
+            <button class="calc-btn" onclick="calculateInterestSavings()">Calculate Savings</button>
+          </div>
+        </div>
+        <div class="calc-result-box" id="savings-result" style="display:none;">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Current Monthly</span>
+            <span class="calc-result-value" id="savings-current-monthly">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">New Monthly</span>
+            <span class="calc-result-value" id="savings-new-monthly">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Monthly Savings</span>
+            <span class="calc-result-value accent" id="savings-monthly">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Total Savings (net of costs)</span>
+            <span class="calc-result-value accent large" id="savings-total">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Breakeven</span>
+            <span class="calc-result-value" id="savings-breakeven">—</span>
+          </div>
+        </div>
+        <p class="calc-note">Compares total interest between current and new loan packages over the remaining tenure. Switching costs include legal/valuation fees and any clawback.</p>
+      </div>
+    </div>
+
+    <!-- Property Tax Calculator -->
+    <div class="calc-panel" id="panel-tax">
+      <div class="calc-card">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label class="calc-label">Annual Value (S$)</label>
+            <input type="number" class="calc-input" id="tax-av" value="36000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Property Type</label>
+            <select class="calc-select" id="tax-type">
+              <option value="owner">Owner-Occupied Residential</option>
+              <option value="nonowner">Non-Owner-Occupied Residential</option>
+              <option value="commercial">Commercial / Industrial</option>
+            </select>
+          </div>
+          <div class="calc-field full">
+            <button class="calc-btn" onclick="calculatePropertyTax()">Calculate Tax</button>
+          </div>
+        </div>
+        <div class="calc-result-box" id="tax-result" style="display:none;">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Annual Property Tax</span>
+            <span class="calc-result-value accent large" id="tax-annual">—</span>
+          </div>
+          <table class="calc-breakdown" id="tax-table"></table>
+        </div>
+        <p class="calc-note">Property tax rates for residential properties are progressive. Owner-occupied rates are lower than non-owner-occupied. Commercial properties are taxed at 10% of Annual Value.</p>
+      </div>
+    </div>
+
+    <!-- TDSR Stress Test Calculator -->
+    <div class="calc-panel" id="panel-tdsr">
+      <div class="calc-card dark">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label class="calc-label">Fixed Monthly Income (S$)</label>
+            <input type="number" class="calc-input" id="tdsr-income" value="12000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Variable Monthly Income (S$)</label>
+            <input type="number" class="calc-input" id="tdsr-variable" value="0">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Other Monthly Debt (S$)</label>
+            <input type="number" class="calc-input" id="tdsr-debts" value="0">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Loan Amount (S$)</label>
+            <input type="number" class="calc-input" id="tdsr-loan" value="1000000">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Tenure (years)</label>
+            <input type="number" class="calc-input" id="tdsr-tenure" value="25">
+          </div>
+          <div class="calc-field">
+            <label class="calc-label">Stress Rate (% p.a.)</label>
+            <input type="number" class="calc-input" id="tdsr-rate" value="4.0" step="0.01">
+          </div>
+          <div class="calc-field full">
+            <label class="calc-label">Property Type</label>
+            <select class="calc-select" id="tdsr-property-type">
+              <option value="private">Private / EC (TDSR 55%)</option>
+              <option value="hdb">HDB (MSR 30%)</option>
+            </select>
+          </div>
+          <div class="calc-field full">
+            <button class="calc-btn" onclick="calculateTDSRStress()">Run Stress Test</button>
+          </div>
+        </div>
+        <div class="calc-result-box" id="tdsr-result" style="display:none;">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Monthly Instalment (stressed)</span>
+            <span class="calc-result-value" id="tdsr-monthly">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Debt Ratio</span>
+            <span class="calc-result-value" id="tdsr-ratio">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Limit</span>
+            <span class="calc-result-value" id="tdsr-limit">—</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Max Loan Under Limit</span>
+            <span class="calc-result-value" id="tdsr-max-loan">—</span>
+          </div>
+          <div class="calc-result-row" style="border-top:2px solid rgba(80,200,120,0.3);margin-top:var(--space-2);padding-top:var(--space-4);">
+            <span class="calc-result-label">Result</span>
+            <span class="calc-result-value accent large" id="tdsr-pass">—</span>
+          </div>
+        </div>
+        <p class="calc-note">Uses the MAS 4% stress-test floor (or higher if entered), 30% variable-income haircut and TDSR 55% / MSR 30% limits. Results are indicative.</p>
+      </div>
+    </div>
+
 <!-- CTA -->
 <section class="section results-section">
   <div class="container text-center" style="max-width: 640px;">
@@ -1205,6 +1628,7 @@
 </footer>
 
 <script src="js/nav.js"></script>
+<script src="js/calculators-extra.js"></script>
 <script>
 /* ========== Tab Switching ========== */
 const tabs = document.querySelectorAll('.calc-tab');
@@ -1218,7 +1642,15 @@ const tabDescriptions = {
   yield: 'Estimate gross and net rental yield for an investment property.',
   renovation: 'Get an indicative renovation budget based on property size, scope, and finish quality.',
   progressive: 'See cashflow timeline and instalments for a new launch under construction.',
-  pledge: 'Check TDSR/MSR affordability and how much assets you may need to pledge.'
+  pledge: 'Check TDSR/MSR affordability and how much assets you may need to pledge.',
+  resale: 'Build a cashflow timeline for a resale private property purchase.',
+  rsd: 'Calculate rental stamp duty for a tenancy agreement in Singapore.',
+  term: 'Estimate monthly instalments for a term loan or equity term loan.',
+  decouple: 'Estimate the cost of transferring a property share to decouple ownership.',
+  affordability: 'Find the maximum property price you can afford under TDSR / MSR.',
+  savings: 'Compare interest savings between current and refinanced loan packages.',
+  tax: 'Estimate annual property tax based on Annual Value and occupancy type.',
+  tdsr: 'Stress-test a loan application against MAS TDSR / MSR limits.'
 };
 
 tabs.forEach(tab => {
@@ -1242,6 +1674,14 @@ function autoCalculate(calc) {
   if (calc === 'renovation') calculateRenovation();
   if (calc === 'progressive') calculateProgressive();
   if (calc === 'pledge') calculatePledgeIncome();
+  if (calc === 'resale') calculateResaleTimeline();
+  if (calc === 'rsd') calculateRSD();
+  if (calc === 'term') calculateTermLoan();
+  if (calc === 'decouple') calculateDecouple();
+  if (calc === 'affordability') calculateAffordability();
+  if (calc === 'savings') calculateInterestSavings();
+  if (calc === 'tax') calculatePropertyTax();
+  if (calc === 'tdsr') calculateTDSRStress();
 }
 
 // Auto-calculate simple calculators on input change
