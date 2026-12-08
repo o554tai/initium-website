@@ -177,7 +177,7 @@ def _save_submissions(subs):
 
 
 # Submissions guardrails: block obvious test data and duplicate bursts.
-TEST_EMAIL_DOMAINS = {"example.com", "test.com"}
+TEST_EMAIL_DOMAINS = {"example.com", "test.com", "example.org", "test.org"}
 TEST_NAMES = {"test user", "test", "testing"}
 DUPLICATE_WINDOW_SECONDS = 3600
 
