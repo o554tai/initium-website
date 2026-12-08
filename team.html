@@ -400,6 +400,263 @@
     .footer-main { grid-template-columns: 1fr 1fr; gap: 32px; }
     .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
   }
+
+  /* Nav CTA */
+  .nav-links a.nav-cta {
+    background: var(--ig);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 100px;
+    margin-left: 8px;
+  }
+  .nav-links a.nav-cta::after { display: none; }
+  .nav-links a.nav-cta:hover {
+    background: var(--ig-dark);
+    color: #fff;
+  }
+
+  /* Hero */
+  .page-hero { min-height: auto; padding: 84px 24px 12px; }
+  .page-hero-title { font-size: clamp(28px, 4vw, 48px); margin-bottom: 10px; }
+  .page-hero-sub { font-size: clamp(14px, 1.6vw, 17px); max-width: 620px; }
+
+  /* Leadership strip */
+  .leadership-strip {
+    background: #fff;
+    padding: 24px 48px 0;
+  }
+  .leadership-strip-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+  }
+  .leadership-strip-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ig-ink);
+    transition: transform 0.3s ease;
+  }
+  .leadership-strip-item:hover { transform: translateY(-3px); }
+  .leadership-strip-item img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 15%;
+    border: 2px solid rgba(80,200,120,0.15);
+  }
+  .leadership-strip-info { display: flex; flex-direction: column; }
+  .leadership-strip-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .leadership-strip-title {
+    font-size: 11px;
+    color: var(--ig-ink-2);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Agent cards */
+  .agents-section { background: #fff; padding: 0 48px 80px; }
+  .agents-section .section-label { margin-bottom: 8px; }
+  .agents-section .section-title { font-size: clamp(28px, 3.5vw, 44px); margin-bottom: 8px; }
+  .agents-section .section-text { font-size: 15px; margin-bottom: 0; }
+  .agents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 56px;
+  }
+  .agent-card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(80,200,120,0.08);
+    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .agent-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(80,200,120,0.10);
+    border-color: rgba(80,200,120,0.15);
+  }
+  .agent-photo {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+  }
+  .agent-body { padding: 28px; }
+  .agent-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--ig-ink);
+  }
+  .agent-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ig);
+    margin-bottom: 10px;
+  }
+  .agent-cea {
+    font-size: 12px;
+    color: var(--ig-ink-3);
+    margin-bottom: 14px;
+  }
+  .agent-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .agent-tags span {
+    font-size: 12px;
+    color: var(--ig-ink-2);
+    background: var(--ig-surface);
+    padding: 6px 12px;
+    border-radius: 100px;
+  }
+  .agent-bio {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--ig-ink-2);
+    margin-bottom: 20px;
+  }
+  .agent-actions {
+    display: flex;
+    gap: 12px;
+  }
+  .agent-btn {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 100px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+  .agent-btn-primary {
+    background: var(--ig);
+    color: #fff;
+  }
+  .agent-btn-primary:hover { background: var(--ig-dark); }
+  .agent-btn-secondary {
+    background: transparent;
+    color: var(--ig);
+    border: 1.5px solid var(--ig);
+  }
+  .agent-btn-secondary:hover { background: var(--ig-light); }
+
+  .founder-agent-card .agent-photo { object-position: center 5%; }
+
+  /* Stats / Credentials */
+  .stats-section { background: var(--ig-ink); color: #fff; }
+  .stats-section .section-label,
+  .stats-section .section-title { color: #fff; }
+  .stats-section .section-label::before { background: var(--ig); }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 32px;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--ig);
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+  }
+  .stats-note {
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    max-width: 700px;
+    margin: 40px auto 0;
+    line-height: 1.7;
+  }
+
+  /* Three Pillars */
+  .pillars-section { background: var(--ig-surface); }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1200px;
+    margin: 56px auto 0;
+  }
+  .pillar-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px 32px;
+    border: 1px solid rgba(80,200,120,0.08);
+  }
+  .pillar-icon {
+    width: 48px;
+    height: 48px;
+    color: var(--ig);
+    margin-bottom: 24px;
+  }
+  .pillar-icon svg { width: 100%; height: 100%; stroke-width: 1.5; }
+  .pillar-number {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ig);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .pillar-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--ig-ink);
+  }
+  .pillar-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ig-ink-2);
+  }
+  .pillar-desc strong { color: var(--ig-ink); }
+
+  @media (max-width: 900px) {
+    .agents-grid { grid-template-columns: 1fr; }
+    .founder-agent-card { grid-column: span 1; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .agent-actions { flex-direction: column; }
+    .leadership-strip-inner { gap: 16px; }
+  }
 </style>
   <link rel="canonical" href="https://initium.sg/team.html">
 
@@ -502,62 +759,235 @@
       <a href="/school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
       <a href="/about.html" class="nav-link" data-page="about">About</a>
       <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+      <a href="/contact.html" class="nav-link nav-cta" data-page="contact">Enquire</a>
     </div>
   </div>
 </nav>
 <div style="height:64px;"></div>
 
 <section class="page-hero">
-  <div class="page-hero-label">Our People</div>
-  <h1 class="page-hero-title" data-char-revealed="1">Meet the Minds Behind INITIUM</h1>
-  <p class="page-hero-sub">A team built on trust, excellence, and the drive to lift everyone higher.</p>
+  <div class="page-hero-label">70+ Advisors Under SRI</div>
+  <h1 class="page-hero-title" data-char-revealed="1">Founder-Led. SRI-Backed. 70+ Advisors Strong.</h1>
+  <p class="page-hero-sub">From new launches to resale and portfolio moves, every client gets a licensed advisor backed by a top-performing team under SRI Pte Ltd (CEA L3010858B).</p>
 </section>
 
-<section>
+
+<section class="leadership-strip">
+  <div class="leadership-strip-inner">
+    <a href="/agent/tasso-chan.html" class="leadership-strip-item">
+      <img src="assets/images/tasso-chan.jpg" alt="Tasso Chan" loading="lazy" decoding="async">
+      <div class="leadership-strip-info">
+        <span class="leadership-strip-name">Tasso Chan</span>
+        <span class="leadership-strip-title">Founder & Vision Lead</span>
+      </div>
+    </a>
+    <a href="/agent/ainsley-chong.html" class="leadership-strip-item">
+      <img src="assets/images/ainsley.jpg" alt="Ainsley Chong" loading="lazy" decoding="async">
+      <div class="leadership-strip-info">
+        <span class="leadership-strip-name">Ainsley Chong</span>
+        <span class="leadership-strip-title">Planning & Execution</span>
+      </div>
+    </a>
+    <a href="/agent/grace-yong.html" class="leadership-strip-item">
+      <img src="assets/images/grace-v3.jpg" alt="Grace Yong" loading="lazy" decoding="async">
+      <div class="leadership-strip-info">
+        <span class="leadership-strip-name">Grace Yong</span>
+        <span class="leadership-strip-title">Events & Culture</span>
+      </div>
+    </a>
+    <a href="/agent/kesang.html" class="leadership-strip-item">
+      <img src="assets/images/kesang.jpg" alt="Kesang Labattu" loading="lazy" decoding="async">
+      <div class="leadership-strip-info">
+        <span class="leadership-strip-name">Kesang Labattu</span>
+        <span class="leadership-strip-title">Strategist & Mentor</span>
+      </div>
+    </a>
+    <a href="/agent/william-tan.html" class="leadership-strip-item">
+      <img src="assets/images/william.jpg" alt="William Tan" loading="lazy" decoding="async">
+      <div class="leadership-strip-info">
+        <span class="leadership-strip-name">William Tan</span>
+        <span class="leadership-strip-title">Top Producer & Team Lead</span>
+      </div>
+    </a>
+  </div>
+</section>
+<section class="agents-section">
   <div class="section-inner">
     <div class="section-label">Leadership</div>
-    <h2 class="section-title">The People Who Make It Happen</h2>
-    <p class="section-text">Every great result starts with great people. Here are the leaders steering INITIUM forward.</p>
+    <h2 class="section-title">They Show Up.</h2>
+    <p class="section-text">Not because it's in a job description. Because your timeline doesn't wait, your questions don't sleep, and your deal deserves someone who actually answers the phone.</p>
 
-    <div class="team-grid">
-      <div class="team-card founder-card">
-        <img class="team-avatar" src="assets/images/tasso-chan.jpg" alt="Tasso Chan" decoding="async" width="800" height="1200" loading="lazy">
-        <div class="founder-info">
-          <h3>Tasso Chan</h3>
-          <div class="team-role">Founder & Vision Lead</div>
-          <p>Studied visual communication. Built INITIUM from the ground up with a belief that real estate should be about people first, transactions second. His north star: to be remembered as trustworthy, reliable, and the go-to person for work and personal matters.</p>
-          <p>Outside of work, he is a son, a husband and a dad who enjoys cooking for his family and friends and hunting down the next streetwear drop.</p>
+    <div class="agents-grid">
+      <article class="agent-card founder-agent-card">
+        <img class="agent-photo" src="assets/images/tasso-chan.jpg" alt="Tasso Chan" decoding="async" width="800" height="1200" loading="lazy">
+        <div class="agent-body">
+          <div class="agent-name">Tasso Chan</div>
+          <div class="agent-title">Founder & Vision Lead</div>
+          <div class="agent-cea">SRI CEA Licence L3010858B</div>
+          <div class="agent-tags">
+            <span>New launches</span>
+            <span>Landed homes</span>
+            <span>Investment strategy</span>
+            <span>Brand vision</span>
+          </div>
+          <p class="agent-bio">Studied visual communication. Built INITIUM from the ground up with a belief that real estate should be about people first, transactions second. His north star: to be remembered as trustworthy, reliable, and the go-to person for work and personal matters.</p>
+          <div class="agent-actions">
+            <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20Tasso%20about%20my%20property%20plans." class="agent-btn agent-btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="/agent/tasso-chan.html" class="agent-btn agent-btn-secondary">Enquire</a>
+          </div>
         </div>
-      </div>
+      </article>
 
-      <div class="team-card">
-        <img class="team-avatar" src="assets/images/ainsley.jpg" alt="Ainsley Chong" style="object-fit:cover;object-position:center 15%;" decoding="async" width="800" height="1000" loading="lazy">
-        <div class="team-name">Ainsley Chong</div>
-        <div class="team-role">Planning & Execution</div>
-        <div class="team-bio">The architect behind INITIUM's operations. Ainsley turns vision into action, ensuring every initiative is planned, resourced, and delivered with precision.</div>
-      </div>
+      <article class="agent-card">
+        <img class="agent-photo" src="assets/images/ainsley.jpg" alt="Ainsley Chong" decoding="async" width="800" height="1000" loading="lazy">
+        <div class="agent-body">
+          <div class="agent-name">Ainsley Chong</div>
+          <div class="agent-title">Planning & Execution</div>
+          <div class="agent-cea">SRI CEA Licence L3010858B</div>
+          <div class="agent-tags">
+            <span>Operations</span>
+            <span>Project management</span>
+            <span>Process design</span>
+            <span>Team scaling</span>
+          </div>
+          <p class="agent-bio">The architect behind INITIUM's operations. Ainsley turns vision into action, ensuring every initiative is planned, resourced, and delivered with precision.</p>
+          <div class="agent-actions">
+            <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20Ainsley%20about%20my%20property%20plans." class="agent-btn agent-btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="/agent/ainsley-chong.html" class="agent-btn agent-btn-secondary">Enquire</a>
+          </div>
+        </div>
+      </article>
 
-      <div class="team-card">
-        <div class="team-avatar">G</div>
-        <div class="team-name">Grace Yong</div>
-        <div class="team-role">Events & Culture</div>
-        <div class="team-bio">Grace builds the moments that bring people together. From team celebrations to client experiences, she creates the culture that makes INITIUM feel like family.</div>
-      </div>
+      <article class="agent-card">
+        <img class="agent-photo" src="assets/images/grace-v3.jpg" alt="Grace Yong" decoding="async" width="800" height="1200" loading="lazy">
+        <div class="agent-body">
+          <div class="agent-name">Grace Yong</div>
+          <div class="agent-title">Events & Culture</div>
+          <div class="agent-cea">SRI CEA Licence L3010858B</div>
+          <div class="agent-tags">
+            <span>Events</span>
+            <span>Client experience</span>
+            <span>Team culture</span>
+            <span>Community building</span>
+          </div>
+          <p class="agent-bio">Grace builds the moments that bring people together. From team celebrations to client experiences, she creates the culture that makes INITIUM feel like family.</p>
+          <div class="agent-actions">
+            <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20Grace%20about%20my%20property%20plans." class="agent-btn agent-btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="/agent/grace-yong.html" class="agent-btn agent-btn-secondary">Enquire</a>
+          </div>
+        </div>
+      </article>
 
-      <div class="team-card">
-        <img class="team-avatar" src="assets/images/kesang.jpg" alt="Kesang" style="object-fit:cover;object-position:center 15%;" decoding="async" width="800" height="1200" loading="lazy">
-        <div class="team-name">Kesang</div>
-        <div class="team-role">Knowledge & Training</div>
-        <div class="team-bio">The brain trust of the team. Kesang ensures every agent has the market intelligence, legal know-how, and negotiation skills to represent clients at the highest level.</div>
-      </div>
+      <article class="agent-card">
+        <img class="agent-photo" src="assets/images/kesang.jpg" alt="Kesang Labattu" decoding="async" width="800" height="1200" loading="lazy">
+        <div class="agent-body">
+          <div class="agent-name">Kesang Labattu</div>
+          <div class="agent-title">Real Estate Strategist & Mentor</div>
+          <div class="agent-cea">SRI CEA Licence L3010858B</div>
+          <div class="agent-tags">
+            <span>Training</span>
+            <span>Market intelligence</span>
+            <span>Legal compliance</span>
+            <span>Negotiation</span>
+          </div>
+          <p class="agent-bio">The brain trust of the team. Kesang ensures every agent has the market intelligence, legal know-how, and negotiation skills to represent clients at the highest level.</p>
+          <div class="agent-actions">
+            <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20Kesang%20about%20my%20property%20plans." class="agent-btn agent-btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="/agent/kesang.html" class="agent-btn agent-btn-secondary">Enquire</a>
+          </div>
+        </div>
+      </article>
 
-      <div class="team-card">
-        <div class="team-avatar">W</div>
-        <div class="team-name">William Tan</div>
-        <div class="team-role">Top Producer & Team Lead</div>
-        <div class="team-bio">Leads the largest sub-team at INITIUM and consistently ranks as a top producer. William proves that systems, mentorship, and hustle scale together.</div>
+      <article class="agent-card">
+        <img class="agent-photo" src="assets/images/william.jpg" alt="William Tan" decoding="async" width="800" height="1200" loading="lazy">
+        <div class="agent-body">
+          <div class="agent-name">William Tan</div>
+          <div class="agent-title">Top Producer & Team Lead</div>
+          <div class="agent-cea">SRI CEA Licence L3010858B</div>
+          <div class="agent-tags">
+            <span>Sales leadership</span>
+            <span>New launches</span>
+            <span>Resale</span>
+            <span>Team mentorship</span>
+          </div>
+          <p class="agent-bio">Leads INITIUM's largest sub-team and consistently ranks as a top producer. William proves that systems, mentorship, and hustle scale together.</p>
+          <div class="agent-actions">
+            <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20William%20about%20my%20property%20plans." class="agent-btn agent-btn-primary" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="/agent/william-tan.html" class="agent-btn agent-btn-secondary">Enquire</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Stats & Credentials -->
+<section class="stats-section">
+  <div class="section-inner">
+    <div class="section-label">Credentials & Scale</div>
+    <h2 class="section-title">By The Numbers</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">70+</div>
+        <div class="stat-label">Licensed property advisors</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">SRI</div>
+        <div class="stat-label">Backed by SRI Pte Ltd, a top-performing Singapore agency</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">L3010858B</div>
+        <div class="stat-label">CEA Estate Agent Licence</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">1</div>
+        <div class="stat-label">Founder-led team with a visual-communication background</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">Top</div>
+        <div class="stat-label">Producer team lead mentoring the largest sub-team</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">24/7</div>
+        <div class="stat-label">WhatsApp access for market questions and viewings</div>
       </div>
     </div>
+    <p class="stats-note">INITIUM operates under SRI Pte Ltd (CEA Licence No. L3010858B). Every advisor is CEA-registered. Office: 1 Kim Seng Promenade #17-10/12, Great World City, West Tower, Singapore 237994.</p>
+  </div>
+</section>
+
+<!-- Three Pillars -->
+<section class="pillars-section">
+  <div class="section-inner">
+    <div class="section-label">Mission & Values</div>
+    <h2 class="section-title">Three Pillars That Guide Every Decision</h2>
+    <p class="section-text">INITIUM operates on three interconnected pillars. Each one informs how we serve clients, support our agents, and grow as a collective.</p>
+  </div>
+  <div class="pillars-grid">
+    <article class="pillar-card">
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="pillar-number">01</div>
+      <div class="pillar-title">Trust Before Transactions</div>
+      <div class="pillar-desc"><strong>Vision:</strong> To be remembered as Singapore's most trustworthy property partners — the people clients call for life decisions, not just house hunts.<br><br><strong>Mission:</strong> We tell the full truth about the market, the property, and the fit. We never script a pitch. We never push for a close that isn't right.</div>
+    </article>
+    <article class="pillar-card">
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div class="pillar-number">02</div>
+      <div class="pillar-title">Rise Together</div>
+      <div class="pillar-desc"><strong>Vision:</strong> A team culture where success is measured by how many people you pull up with you — not by individual rankings or personal glory.<br><br><strong>Mission:</strong> We share knowledge openly, celebrate each other's wins, and invest in people before we measure their output. No one rises alone.</div>
+    </article>
+    <article class="pillar-card">
+      <div class="pillar-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <div class="pillar-number">03</div>
+      <div class="pillar-title">Craft Over Noise</div>
+      <div class="pillar-desc"><strong>Vision:</strong> A future where property advice is treated as a discipline — deep, intentional, and rooted in genuine expertise rather than sales hype.<br><br><strong>Mission:</strong> We master the market through continuous study. We prepare rigorously. We deliver recommendations we would follow ourselves.</div>
+    </article>
   </div>
 </section>
 
