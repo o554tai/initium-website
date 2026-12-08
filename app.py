@@ -276,6 +276,20 @@ def data_deletion():
     return send_from_directory(app.static_folder, "data-deletion.html")
 
 
+@app.route("/assets/images/<path:filename>")
+def serve_assets_image(filename):
+    """Serve WebP if the browser supports it and a .webp fallback exists."""
+    accept = request.headers.get("Accept", "")
+    if "image/webp" in accept:
+        lower = filename.lower()
+        if lower.endswith((".jpg", ".jpeg", ".png")):
+            webp_filename = Path(filename).with_suffix(".webp").as_posix()
+            webp_path = BASE_DIR / "assets" / "images" / webp_filename
+            if webp_path.exists():
+                return send_from_directory(BASE_DIR / "assets" / "images", webp_filename, mimetype="image/webp")
+    return send_from_directory(BASE_DIR / "assets" / "images", filename)
+
+
 @app.route("/<path:path>")
 def static_files(path):
     if path.startswith("api/"):
