@@ -1,5 +1,15 @@
 User-agent: *
-Allow: /
-Disallow: /video-studio.html
+Disallow: /agent-hub.html
+Disallow: /agent-login.html
+Disallow: /honcho-studio-key.html
+Disallow: /video-editor.html
+Disallow: /intm-studio.html
+Disallow: /social-templates.html
+Disallow: /logo-cinematic-reveal.html
+Disallow: /logo-ignition.html
+Disallow: /logo-animation-preview.html
+Disallow: /logo-accurate-svg.html
+Disallow: /landing-page-template.html
+Disallow: /data-deletion/
 
 Sitemap: https://initium.sg/sitemap.xml
