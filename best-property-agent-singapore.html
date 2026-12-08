@@ -13,9 +13,10 @@
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/nav.css">
   <link rel="stylesheet" href="/css/apple-shared.css">
+  <link rel="stylesheet" href="css/premium-content.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,31 +31,17 @@
   }
   </script>
   <style>
-    :root { --accent: #50C878; --ink: #111; --bg: #fafafa; }
-    body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.6; }
+    :root { --accent: #50C878; --ink: #1A1A1A; --bg: #fafafa; }
+    .premium-hero { padding-top: 4vh !important; padding-bottom: 3vh !important; min-height: auto !important; }
+    .premium-hero__title { font-size: clamp(1.8rem, 4.5vw, 3rem); }
+    .premium-section:first-of-type { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .premium-hero__subtitle { margin-bottom: 1rem; }
+    body { font-family: 'Space Grotesk', system-ui, sans-serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.6; padding-bottom: 70px; }
     .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
-    .hero { padding: 8rem 0 4rem; background: linear-gradient(180deg, #eefdf2 0%, var(--bg) 100%); text-align: center; }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 1rem; }
-    .hero p { font-size: 1.15rem; color: #555; max-width: 680px; margin: 0 auto 1.5rem; }
-    .badge-row { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
-    .badge { background: #fff; border: 1px solid rgba(0,0,0,0.08); padding: 0.4rem 0.9rem; border-radius: 980px; font-size: 0.85rem; color: #444; }
-    .lead-form { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 1.25rem; padding: 2rem; max-width: 520px; margin: 0 auto; box-shadow: 0 12px 40px rgba(0,0,0,0.04); }
-    .lead-form h2 { margin: 0 0 1rem; font-family: 'Playfair Display', serif; }
-    .lead-form input { width: 100%; padding: 0.9rem 1rem; margin-bottom: 0.75rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 0.75rem; font-size: 1rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--accent); color: #000; font-weight: 600; text-decoration: none; border: none; padding: 1rem 1.5rem; border-radius: 980px; font-size: 1rem; cursor: pointer; width: 100%; }
-    .features { padding: 4rem 0; }
-    .features h2 { font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 2rem; }
-    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
-    .feature { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 1rem; padding: 1.5rem; }
-    .feature h3 { margin: 0 0 0.5rem; }
-    .feature p { color: #555; margin: 0; }
-    .stats { background: var(--ink); color: #fff; padding: 3rem 0; }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem; text-align: center; }
-    .stat h3 { font-size: 2rem; margin: 0; color: var(--accent); }
-    .stat p { margin: 0.25rem 0 0; color: rgba(255,255,255,0.75); }
-    .cta-section { padding: 4rem 0; text-align: center; }
-    .cta-section h2 { font-family: 'Playfair Display', serif; }
-    footer { text-align: center; padding: 2rem 0; color: #777; font-size: 0.9rem; }
+    .lead-form { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 1.25rem; padding: 1.5rem; max-width: 520px; margin: 0 auto; box-shadow: 0 12px 40px rgba(0,0,0,0.04); text-align: left; }
+    .lead-form h2 { margin: 0 0 1rem; font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; }
+    .lead-form input, .lead-form select { width: 100%; padding: 0.75rem 0.9rem; margin-bottom: 0.55rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 0.75rem; font-size: 1rem; font-family: inherit; }
+    @media (max-width: 640px) { }
   </style>
 </head>
 <body>
@@ -73,58 +60,70 @@
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container">
-      <div class="badge-row">
-        <span class="badge">70+ Licensed Agents</span>
-        <span class="badge">CEA L3010858B</span>
-        <span class="badge">Great World City</span>
+  <header class="premium-hero">
+    <div class="premium-hero__content">
+      <span class="premium-hero__label">Singapore Property Advisory</span>
+      <h1 class="premium-hero__title">A property agent team that puts your next move first</h1>
+      <p class="premium-hero__subtitle">INITIUM combines market data, transparent advice, and a 70+ agent network to help you buy, sell, or invest without the usual sales pressure.</p>
+      <div class="premium-trust-pills" style="margin-bottom:1.5rem;">
+        <span>70+ Licensed Advisors</span>
+        <span>CEA L3010858B</span>
+        <span>Great World City</span>
       </div>
-      <h1>A Singapore property agent team built on trust and honest advice</h1>
-      <p>INITIUM combines market data, transparent advice, and a 70+ agent network to help you buy, sell, or invest without the usual sales pressure.</p>
-      <form class="lead-form" id="agentForm" onsubmit="return handleLead(event, 'best_agent')">
+      <a href="https://wa.me/6596452234" class="premium-btn premium-btn-primary" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="premium-section">
+    <div class="premium-container">
+      <form class="lead-form" data-source="best_property_agent_singapore">
         <h2>Get matched with an advisor</h2>
         <input type="text" name="name" placeholder="Your name" required>
         <input type="tel" name="phone" placeholder="Phone number" required>
         <input type="email" name="email" placeholder="Email address">
-        <button type="submit" class="btn">Chat with an agent on WhatsApp</button>
-        <p style="font-size:0.8rem;color:#777;margin-top:1rem;">We reply within hours. No spam.</p>
+        <button type="submit" class="premium-btn premium-btn-primary" style="width:100%;">Chat with an agent on WhatsApp</button>
+        <p style="font-size:0.78rem;color:#777;margin-top:1rem;margin-bottom:0;">We reply within hours. No spam. By submitting, you agree to our <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms-of-service.html">Terms</a>.</p>
       </form>
     </div>
-  </header>
+  </section>
 
-  <section class="stats">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat"><h3>70+</h3><p>Agents</p></div>
-        <div class="stat"><h3>300+</h3><p>Projects listed</p></div>
-        <div class="stat"><h3>22</h3><p>District guides</p></div>
-        <div class="stat"><h3>1</h3><p>Team goal: your next home</p></div>
+  <section class="premium-section alt">
+    <div class="premium-container">
+      <h2 class="premium-h2">Why work with INITIUM</h2>
+      <p class="premium-lead">You do not need another pushy sales pitch. You need a team that listens, explains the trade-offs, and stays with you from the first search to the final handover.</p>
+      <div class="premium-card-grid">
+        <div class="premium-card"><h4>No hard selling</h4><p>We listen first. You get options that fit your budget, timeline, and goals — not our commission.</p></div>
+        <div class="premium-card"><h4>New launch + resale expertise</h4><p>From launch-day balloting to resale negotiation, our agents cover condos, HDB, landed, and commercial property.</p></div>
+        <div class="premium-card"><h4>End-to-end support</h4><p>Financing checks, shortlisting, viewings, offers, lawyers, stamp duty — we walk you through every step.</p></div>
+        <div class="premium-card"><h4>Transparent systems</h4><p>Market data, past transactions, and honest comparables so you can decide with confidence.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="features">
-    <div class="container">
-      <h2>Why work with INITIUM</h2>
-      <div class="feature-grid">
-        <div class="feature"><h3>No hard selling</h3><p>We listen first. You get options that fit your budget, timeline, and goals — not our commission.</p></div>
-        <div class="feature"><h3>New launch + resale expertise</h3><p>From launch-day balloting to resale negotiation, our agents cover condos, HDB, landed, and commercial property.</p></div>
-        <div class="feature"><h3>End-to-end support</h3><p>Financing checks, shortlisting, viewings, offers, lawyers, stamp duty — we walk you through every step.</p></div>
-        <div class="feature"><h3>Transparent systems</h3><p>Market data, past transactions, and honest comparables so you can decide with confidence.</p></div>
+  <section class="premium-section">
+    <div class="premium-container">
+      <h2 class="premium-h2">By the numbers</h2>
+      <div class="premium-card-grid" style="text-align:center;">
+        <div class="premium-card"><h4 style="font-size:2rem;color:#50C878;margin-bottom:0.25rem;">70+</h4><p>Licensed agents</p></div>
+        <div class="premium-card"><h4 style="font-size:2rem;color:#50C878;margin-bottom:0.25rem;">300+</h4><p>Projects listed</p></div>
+        <div class="premium-card"><h4 style="font-size:2rem;color:#50C878;margin-bottom:0.25rem;">22</h4><p>District guides</p></div>
+        <div class="premium-card"><h4 style="font-size:2rem;color:#50C878;margin-bottom:0.25rem;">1</h4><p>Goal: your next home</p></div>
       </div>
     </div>
   </section>
 
-  <section class="cta-section">
-    <div class="container">
-      <h2>Not sure which agent fits you?</h2>
-      <p>Tell us what you need and we will match you with the right INITIUM advisor.</p>
-      <a href="https://wa.me/6596452234" class="btn" style="width:auto;padding:1rem 2rem;" target="_blank" rel="noopener">Start on WhatsApp</a>
+  <section class="premium-section alt">
+    <div class="premium-container">
+      <h2 class="premium-h2">Not sure which agent fits you?</h2>
+      <p class="premium-lead">Tell us what you need and we will match you with the right INITIUM advisor.</p>
+      <div class="premium-cta-bar">
+        <h3>Start with a no-obligation chat</h3>
+        <p>There is no pressure and no spam — just honest advice for your situation.</p>
+        <a href="https://wa.me/6596452234" class="premium-btn premium-btn-primary" target="_blank" rel="noopener">WhatsApp INITIUM</a>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div>
@@ -170,22 +169,9 @@
     <span>CEA Licence No: L3010858B</span>
   </div>
 </footer>
-
   <script src="/js/nav.js" defer></script>
   <script src="/js/tracking.js" defer></script>
   <script src="/js/exit-intent.js" defer></script>
-  <script>
-    function handleLead(e, source) {
-      e.preventDefault();
-      const f = e.target;
-      const name = f.name.value.trim();
-      const phone = f.phone.value.trim();
-      const email = f.email.value.trim();
-      const msg = encodeURIComponent('Hi INITIUM, I found your "' + source.replace(/_/g, ' ') + '" page and would like to talk to an advisor.\n\nName: ' + name + '\nPhone: ' + phone + (email ? '\nEmail: ' + email : ''));
-      if (window.trackEvent) window.trackEvent('landing_lead', { source: source, name: name, phone: phone, email: email ? 'yes' : 'no' });
-      window.open('https://wa.me/6596452234?text=' + msg, '_blank');
-      return false;
-    }
-  </script>
+  <script src="/js/premium-lead.js" defer></script>
 </body>
 </html>

@@ -13,9 +13,10 @@
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/nav.css">
   <link rel="stylesheet" href="/css/apple-shared.css">
+  <link rel="stylesheet" href="css/premium-content.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,32 +31,17 @@
   }
   </script>
   <style>
-    :root { --accent: #50C878; --ink: #111; --bg: #fafafa; }
-    body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.6; }
+    :root { --accent: #50C878; --ink: #1A1A1A; --bg: #fafafa; }
+    .premium-hero { padding-top: 4vh !important; padding-bottom: 3vh !important; min-height: auto !important; }
+    .premium-hero__title { font-size: clamp(1.8rem, 4.5vw, 3rem); }
+    .premium-section:first-of-type { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .premium-hero__subtitle { margin-bottom: 1rem; }
+    body { font-family: 'Space Grotesk', system-ui, sans-serif; background: var(--bg); color: var(--ink); margin: 0; line-height: 1.6; padding-bottom: 70px; }
     .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
-    .hero { padding: 8rem 0 4rem; background: linear-gradient(180deg, #eefdf2 0%, var(--bg) 100%); }
-    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-    @media (max-width: 800px) { .hero-inner { grid-template-columns: 1fr; } }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
-    .hero p { color: #555; font-size: 1.1rem; margin: 0 0 1.5rem; }
-    .lead-form { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 1.25rem; padding: 2rem; box-shadow: 0 12px 40px rgba(0,0,0,0.04); }
-    .lead-form h2 { margin: 0 0 1rem; font-family: 'Playfair Display', serif; }
-    .lead-form input, .lead-form select { width: 100%; padding: 0.9rem 1rem; margin-bottom: 0.75rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 0.75rem; font-size: 1rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: var(--accent); color: #000; font-weight: 600; text-decoration: none; border: none; padding: 1rem 1.5rem; border-radius: 980px; font-size: 1rem; cursor: pointer; width: 100%; }
-    .steps { padding: 4rem 0; }
-    .steps h2 { font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 2rem; }
-    .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; counter-reset: step; }
-    .step { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 1rem; padding: 1.5rem; position: relative; }
-    .step::before { counter-increment: step; content: counter(step); position: absolute; top: -1rem; left: 1rem; background: var(--accent); color: #000; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; }
-    .step h3 { margin-top: 0.5rem; }
-    .faq { padding: 4rem 0; background: #fff; }
-    .faq h2 { font-family: 'Playfair Display', serif; text-align: center; margin-bottom: 2rem; }
-    .faq details { border-bottom: 1px solid rgba(0,0,0,0.08); padding: 1rem 0; }
-    .faq summary { font-weight: 600; cursor: pointer; }
-    .cta-section { padding: 4rem 0; text-align: center; background: var(--ink); color: #fff; }
-    .cta-section h2 { font-family: 'Playfair Display', serif; }
-    .btn-white { background: #fff; color: var(--ink); width: auto; padding: 1rem 2rem; }
-    footer { text-align: center; padding: 2rem 0; color: #777; font-size: 0.9rem; }
+    .lead-form { background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 1.25rem; padding: 1.5rem; max-width: 520px; margin: 0 auto; box-shadow: 0 12px 40px rgba(0,0,0,0.04); text-align: left; }
+    .lead-form h2 { margin: 0 0 1rem; font-family: 'Playfair Display', Georgia, serif; font-size: 1.35rem; }
+    .lead-form input, .lead-form select { width: 100%; padding: 0.75rem 0.9rem; margin-bottom: 0.55rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 0.75rem; font-size: 1rem; font-family: inherit; }
+    @media (max-width: 640px) { }
   </style>
 </head>
 <body>
@@ -74,18 +60,23 @@
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container hero-inner">
-      <div>
-        <h1>Sell your HDB flat at the right price</h1>
-        <p>Get a free valuation, professional marketing, and a clear timeline. Our agents handle viewings, offers, and paperwork so you can move on to your next home.</p>
-        <ul style="padding-left:1.2rem;color:#555;">
-          <li>Free HDB valuation based on recent transactions</li>
-          <li>Listing on PropertyGuru, 99.co and EdgeProp</li>
-          <li>Upgrade planning if you are buying next</li>
-        </ul>
+  <header class="premium-hero">
+    <div class="premium-hero__content" style="max-width:920px;">
+      <span class="premium-hero__label">HDB Resale Advisory</span>
+      <h1 class="premium-hero__title">Sell your HDB flat at the right price</h1>
+      <p class="premium-hero__subtitle">Get a free valuation, professional marketing, and a clear timeline. Our agents handle viewings, offers, and paperwork so you can move on to your next home.</p>
+      <div class="premium-trust-pills" style="margin-bottom:1.5rem;">
+        <span>Free HDB valuation</span>
+        <span>CEA L3010858B</span>
+        <span>70+ Licensed Advisors</span>
       </div>
-      <form class="lead-form" id="hdbForm" onsubmit="return handleLead(event, 'sell_hdb_fast')">
+      <a href="https://wa.me/6596452234" class="premium-btn premium-btn-primary" target="_blank" rel="noopener">Get a valuation on WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="premium-section">
+    <div class="premium-container">
+      <form class="lead-form" data-source="sell_hdb_fast_singapore">
         <h2>Get your free HDB valuation</h2>
         <input type="text" name="name" placeholder="Your name" required>
         <input type="tel" name="phone" placeholder="Phone number" required>
@@ -99,43 +90,47 @@
           <option value="Studio">Studio</option>
         </select>
         <input type="text" name="town" placeholder="HDB town / block (optional)">
-        <button type="submit" class="btn">Get my valuation on WhatsApp</button>
-        <p style="font-size:0.8rem;color:#777;margin-top:1rem;">No obligation. Reply within hours.</p>
+        <button type="submit" class="premium-btn premium-btn-primary" style="width:100%;">Get my valuation on WhatsApp</button>
+        <p style="font-size:0.78rem;color:#777;margin-top:1rem;margin-bottom:0;">No obligation. Reply within hours. By submitting, you agree to our <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms-of-service.html">Terms</a>.</p>
       </form>
     </div>
-  </header>
+  </section>
 
-  <section class="steps">
-    <div class="container">
-      <h2>How we sell your HDB fast</h2>
-      <div class="step-grid">
-        <div class="step"><h3>Valuation</h3><p>We run recent URA and HDB transaction data to set a competitive asking price.</p></div>
-        <div class="step"><h3>Marketing</h3><p>Professional photos, listing copy, and exposure across major property portals.</p></div>
-        <div class="step"><h3>Viewings</h3><p>We coordinate buyer viewings and filter serious enquiries to save you time.</p></div>
-        <div class="step"><h3>Close</h3><p>Negotiate offers, handle OTP, paperwork, and handover so nothing falls through.</p></div>
+  <section class="premium-section alt">
+    <div class="premium-container">
+      <h2 class="premium-h2">How we sell your HDB flat</h2>
+      <p class="premium-lead">A clear process that keeps you informed at every stage — from pricing to handover.</p>
+      <div class="premium-card-grid">
+        <div class="premium-card"><h4>1. Valuation</h4><p>We run recent URA and HDB transaction data to set a competitive asking price.</p></div>
+        <div class="premium-card"><h4>2. Marketing</h4><p>Professional photos, listing copy, and exposure across major property portals.</p></div>
+        <div class="premium-card"><h4>3. Viewings</h4><p>We coordinate buyer viewings and filter serious enquiries to save you time.</p></div>
+        <div class="premium-card"><h4>4. Close</h4><p>Negotiate offers, handle OTP, paperwork, and handover so nothing falls through.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="faq">
-    <div class="container">
-      <h2>Selling HDB: common questions</h2>
-      <details><summary>How long does it take to sell an HDB flat?</summary><p>Well-priced flats in popular estates often attract offers within 2–4 weeks. We set clear expectations based on your town, flat type, and current demand.</p></details>
-      <details><summary>Do I need to pay agent commission?</summary><p>For HDB resale, the seller typically pays a co-broke commission. We explain the structure upfront before you list.</p></details>
-      <details><summary>Can I sell before my MOP is complete?</summary><p>You must fulfil your Minimum Occupation Period before selling. We can check your eligibility and plan the timeline.</p></details>
-      <details><summary>Should I buy or sell first?</summary><p>It depends on your finances and timeline. We run both scenarios so you can decide with confidence.</p></details>
+  <section class="premium-section">
+    <div class="premium-container">
+      <h2 class="premium-h2">Selling HDB: common questions</h2>
+      <div class="premium-body">
+        <details><summary><strong>How long does it take to sell an HDB flat?</strong></summary><p>Well-priced flats in popular estates often attract offers within 2–4 weeks. We set clear expectations based on your town, flat type, and current demand.</p></details>
+        <details><summary><strong>Do I need to pay agent commission?</strong></summary><p>For HDB resale, the seller typically pays a co-broke commission. We explain the structure upfront before you list.</p></details>
+        <details><summary><strong>Can I sell before my MOP is complete?</strong></summary><p>You must fulfil your Minimum Occupation Period before selling. We can check your eligibility and plan the timeline.</p></details>
+        <details><summary><strong>Should I buy or sell first?</strong></summary><p>It depends on your finances and timeline. We run both scenarios so you can decide with confidence.</p></details>
+      </div>
     </div>
   </section>
 
-  <section class="cta-section">
-    <div class="container">
-      <h2>Ready to sell?</h2>
-      <p>Start with a free valuation. No pressure, no spam.</p>
-      <a href="https://wa.me/6596452234" class="btn btn-white" target="_blank" rel="noopener">WhatsApp INITIUM</a>
+  <section class="premium-section alt">
+    <div class="premium-container">
+      <div class="premium-cta-bar">
+        <h3>Ready to sell?</h3>
+        <p>Start with a free valuation. No pressure, no spam.</p>
+        <a href="https://wa.me/6596452234" class="premium-btn premium-btn-primary" target="_blank" rel="noopener">WhatsApp INITIUM</a>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div>
@@ -181,24 +176,9 @@
     <span>CEA Licence No: L3010858B</span>
   </div>
 </footer>
-
   <script src="/js/nav.js" defer></script>
   <script src="/js/tracking.js" defer></script>
   <script src="/js/exit-intent.js" defer></script>
-  <script>
-    function handleLead(e, source) {
-      e.preventDefault();
-      const f = e.target;
-      const name = f.name.value.trim();
-      const phone = f.phone.value.trim();
-      const email = f.email.value.trim();
-      const flat = f.flat_type ? f.flat_type.value : '';
-      const town = f.town ? f.town.value : '';
-      const msg = encodeURIComponent('Hi INITIUM, I want to sell my HDB flat.\n\nName: ' + name + '\nPhone: ' + phone + (email ? '\nEmail: ' + email : '') + (flat ? '\nFlat type: ' + flat : '') + (town ? '\nTown/block: ' + town : ''));
-      if (window.trackEvent) window.trackEvent('landing_lead', { source: source, name: name, phone: phone, email: email ? 'yes' : 'no' });
-      window.open('https://wa.me/6596452234?text=' + msg, '_blank');
-      return false;
-    }
-  </script>
+  <script src="/js/premium-lead.js" defer></script>
 </body>
 </html>
