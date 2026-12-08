@@ -176,6 +176,51 @@ def _save_submissions(subs):
         json.dump(subs, f, indent=2, default=str)
 
 
+# Submissions guardrails: block obvious test data and duplicate bursts.
+TEST_EMAIL_DOMAINS = {"example.com", "test.com"}
+TEST_NAMES = {"test user", "test", "testing"}
+DUPLICATE_WINDOW_SECONDS = 3600
+
+
+def _is_test_submission(email: str, name: str) -> bool:
+    email = (email or "").lower().strip()
+    name = (name or "").lower().strip()
+    if any(email.endswith("@" + d) for d in TEST_EMAIL_DOMAINS):
+        return True
+    if name in TEST_NAMES and any(d in email for d in TEST_EMAIL_DOMAINS):
+        return True
+    return False
+
+
+def _is_duplicate_submission(submission: dict) -> bool:
+    email = (submission.get("email") or "").lower().strip()
+    project = (submission.get("project") or "").strip() or "General"
+    if not email:
+        return False
+    cutoff = datetime.utcnow().timestamp() - DUPLICATE_WINDOW_SECONDS
+    for sub in _load_submissions():
+        if (sub.get("email") or "").lower().strip() != email:
+            continue
+        if (sub.get("project") or "").strip() or "General" != project:
+            continue
+        try:
+            ts = sub.get("timestamp", "")
+            if ts.endswith("Z"):
+                ts = ts[:-1] + "+00:00"
+            submitted_at = datetime.fromisoformat(ts).timestamp()
+        except Exception:
+            continue
+        if submitted_at >= cutoff:
+            return True
+    return False
+
+
+def _should_suppress_notification(submission: dict) -> bool:
+    return _is_test_submission(
+        submission.get("email"), submission.get("name")
+    ) or _is_duplicate_submission(submission)
+
+
 _load_jobs()
 
 import stripe
@@ -1514,12 +1559,19 @@ def contact_submit():
         "source": request.headers.get("Origin", "unknown"),
     }
     
+    if _should_suppress_notification(submission):
+        return jsonify({
+            "success": True,
+            "id": submission["id"],
+            "message": "Enquiry received. We will reply as soon as we can."
+        }), 201
+
     subs = _load_submissions()
     subs.insert(0, submission)
     _save_submissions(subs)
-    
+
     _send_telegram_notification(submission)
-    
+
     return jsonify({
         "success": True,
         "id": submission["id"],
@@ -1582,6 +1634,13 @@ def lead_capture():
         "timestamp": lead["timestamp"],
         "source": f"landing_page | utm: {utm['source']}/{utm['medium']}/{utm['campaign']}",
     }
+    if _should_suppress_notification(submission):
+        return jsonify({
+            "success": True,
+            "id": lead["id"],
+            "message": "Registration confirmed. We will contact you within 2 hours."
+        }), 201
+
     subs = _load_submissions()
     subs.insert(0, submission)
     _save_submissions(subs)
