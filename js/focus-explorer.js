@@ -2,9 +2,6 @@
 (function() {
   'use strict';
 
-  // ═══════════════════════════════════════════════════════════
-  // Helpers
-  // ═══════════════════════════════════════════════════════════
   function slugify(name) {
     return (name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').replace(/-+/g, '-');
   }
@@ -60,12 +57,10 @@
     return p.currency || '$';
   }
 
-  function districtLabel(p) {
-    return p.location || p.district || '';
-  }
-
   function subtitle(p) {
     const loc = p.location || p.district || '';
+    const street = p.street_address || '';
+    if (street && street !== p.project_title) return street;
     return loc && loc !== p.project_title ? loc : (p.district || '');
   }
 
@@ -77,9 +72,10 @@
     };
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // State
-  // ═══════════════════════════════════════════════════════════
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
   let allProjects = [];
   let filteredProjects = [];
   let displayCount = 6;
@@ -90,11 +86,23 @@
   const activeFilters = document.getElementById('activeFilters');
   const modal = document.getElementById('projectModal');
   const modalBody = document.getElementById('projectModalBody');
+  const moreFiltersBtn = document.getElementById('moreFiltersBtn');
+  const moreFiltersRow = document.getElementById('moreFiltersRow');
 
-  // ═══════════════════════════════════════════════════════════
-  // Load & filters
-  // ═══════════════════════════════════════════════════════════
+  function renderLoading() {
+    grid.innerHTML = `
+      <div class="state-box">
+        <div class="spinner"></div>
+        <h3>Curating launches...</h3>
+        <p>We're matching projects to your preferences. This takes just a moment.</p>
+      </div>
+    `;
+    countEl.textContent = 'Loading...';
+    loadMoreWrap.style.display = 'none';
+  }
+
   async function loadProjects() {
+    renderLoading();
     try {
       const res = await fetch('/api/focus/projects?limit=1000');
       if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
@@ -104,7 +112,14 @@
       applyFilters();
     } catch (e) {
       console.error('Failed to load Focus+ projects:', e);
-      grid.innerHTML = '<div class="projects-empty"><h3>Unable to load projects</h3><p>Please refresh or try again later.</p></div>';
+      grid.innerHTML = `
+        <div class="state-box">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <h3>We couldn't load the listings</h3>
+          <p>Something went wrong while fetching project data. Refresh the page, or reach out and we'll pull the latest launches for you directly.</p>
+          <button type="button" class="state-action" onclick="window.location.reload()">Try Again</button>
+        </div>
+      `;
       countEl.textContent = '0 projects';
       loadMoreWrap.style.display = 'none';
     }
@@ -113,7 +128,6 @@
   function populateDistricts() {
     const select = document.getElementById('districtFilter');
     const current = select.value;
-    // Keep first option
     while (select.options.length > 1) select.remove(1);
     const districts = [...new Set(allProjects.map(p => p.district).filter(Boolean))].sort();
     districts.forEach(d => {
@@ -206,14 +220,19 @@
     updateDistrictBanner();
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // Render grid
-  // ═══════════════════════════════════════════════════════════
   function renderProjects(projects) {
     countEl.textContent = `Showing ${Math.min(displayCount, projects.length)} of ${projects.length} projects`;
 
     if (!projects.length) {
-      grid.innerHTML = '<div class="projects-empty"><h3>No projects found</h3><p>Try adjusting your filters.</p></div>';
+      grid.innerHTML = `
+        <div class="state-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/></svg>
+          <h3>No launches match your filters</h3>
+          <p>Try widening your search — or tell us what you're looking for and we'll shortlist the best options for you.</p>
+          <button type="button" class="state-action" id="emptyClearFilters">Clear Filters</button>
+        </div>
+      `;
+      document.getElementById('emptyClearFilters').addEventListener('click', clearFilters);
       loadMoreWrap.style.display = 'none';
       return;
     }
@@ -227,23 +246,24 @@
       const staggerClass = `stagger-${(i % 6) + 1}`;
       const br = bedroomRange(p);
       const psfText = formatPSF(averagePSF(p));
+      const img = projectImage(p);
 
       return `
-        <article class="project-card reveal ${soldOutClass} ${staggerClass}" data-id="${p.project_id}" data-name="${(p.project_title || '').toLowerCase()}" data-district="${p.district || ''}" data-type="${type}">
+        <article class="project-card reveal ${soldOutClass} ${staggerClass}" data-id="${escapeHtml(p.project_id)}" data-name="${escapeHtml((p.project_title || '').toLowerCase())}" data-district="${escapeHtml(p.district || '')}" data-type="${escapeHtml(type)}">
           <div class="project-img">
-            <img src="${projectImage(p)}" alt="${p.project_title || ''}" loading="lazy" onerror="this.style.display='none'" decoding="async">
+            ${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(p.project_title || '')}" loading="lazy" onerror="this.style.display='none'" decoding="async">` : ''}
             <div class="project-badges">
-              <span class="project-badge ${p.sold_out ? 'sold' : ''}">${p.sold_out ? 'Sold Out' : type}</span>
-              <span class="project-badge" style="${p.sold_out ? 'display:none;' : ''}">${p.district || ''}</span>
+              <span class="project-badge ${p.sold_out ? 'sold' : 'accent'}">${p.sold_out ? 'Sold Out' : escapeHtml(type)}</span>
+              ${p.district ? `<span class="project-badge">${escapeHtml(p.district)}</span>` : ''}
             </div>
           </div>
           <div class="project-info">
-            <div class="project-name">${p.project_title || ''}</div>
-            <div class="project-loc">${subtitle(p)}</div>
+            <div class="project-name">${escapeHtml(p.project_title || '')}</div>
+            <div class="project-loc">${escapeHtml(subtitle(p))}</div>
             <div class="project-specs">
               <span class="project-spec">
                 <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-                ${p.tenure || 'TBC'}
+                ${escapeHtml(p.tenure || 'TBC')}
               </span>
               <span class="project-spec">
                 <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -256,8 +276,8 @@
               ${br ? `<span class="project-spec">${br}</span>` : ''}
             </div>
             ${psfText ? `<div class="project-meta"><span>${psfText}</span></div>` : ''}
-            <div class="project-price ${isPOE ? 'po-eq' : ''}">${priceText}</div>
-            <button type="button" class="project-btn" data-id="${p.project_id}">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+            <div class="project-price ${isPOE ? 'po-eq' : ''}">${isPOE ? priceText : priceText}${isPOE ? '' : '<span class="project-price-note">est.</span>'}</div>
+            <button type="button" class="project-btn" data-id="${escapeHtml(p.project_id)}">View Details <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
           </div>
         </article>
       `;
@@ -280,14 +300,17 @@
     return values.reduce((a, b) => a + b, 0) / values.length;
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // Modal detail
-  // ═══════════════════════════════════════════════════════════
   async function openModal(projectId) {
     if (!modal || !modalBody) return;
     modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    modalBody.innerHTML = '<div class="modal-loading">Loading project details...</div>';
+    modalBody.innerHTML = `
+      <div class="modal-loading">
+        <div class="spinner"></div>
+        <p>Loading project details...</p>
+      </div>
+    `;
 
     try {
       const [pRes, uRes] = await Promise.all([
@@ -298,19 +321,32 @@
       const unitsData = uRes.ok ? await uRes.json() : { units: [] };
 
       if (!project || project.error) {
-        modalBody.innerHTML = '<div class="modal-loading">Project not found.</div>';
+        modalBody.innerHTML = `
+          <div class="modal-loading">
+            <svg viewBox="0 0 24 24" style="width:40px;height:40px;stroke:var(--accent);fill:none;stroke-width:1.5;margin-bottom:0.75rem;"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            <h3 style="font-family:'Playfair Display',serif;font-weight:500;margin-bottom:0.25rem;">Project not found</h3>
+            <p>We couldn't find details for this project. It may have been removed or the listing updated.</p>
+          </div>
+        `;
         return;
       }
       modalBody.innerHTML = renderModal(project, unitsData.units || []);
     } catch (e) {
       console.error(e);
-      modalBody.innerHTML = '<div class="modal-loading">Unable to load details.</div>';
+      modalBody.innerHTML = `
+        <div class="modal-loading">
+          <svg viewBox="0 0 24 24" style="width:40px;height:40px;stroke:var(--accent);fill:none;stroke-width:1.5;margin-bottom:0.75rem;"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <h3 style="font-family:'Playfair Display',serif;font-weight:500;margin-bottom:0.25rem;">Unable to load details</h3>
+          <p>Something went wrong. Please try again, or contact us for the latest information.</p>
+        </div>
+      `;
     }
   }
 
   function closeModal() {
     if (!modal) return;
     modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -323,10 +359,13 @@
     const salesRatio = (typeof p.sales_ratio === 'number' && p.sales_ratio > 0) ? Math.round(p.sales_ratio * 100) : null;
     const rawLoc = p.street_address || p.location || p.district || '';
     const locationLine = rawLoc && rawLoc !== p.project_title ? rawLoc : (p.district || '');
+    const img = projectImage(p);
+
+    const availableUnits = units.filter(u => /available/i.test(u.purchase_status || ''));
 
     const unitRows = units.slice(0, 50).map(u => `
       <tr>
-        <td>${u.unit_type_name || u.unit_type || '—'}</td>
+        <td>${escapeHtml(u.unit_type_name || u.unit_type || '—')}</td>
         <td>${u.bedroom || '—'}</td>
         <td>${u.bathroom || '—'}</td>
         <td>${u.area ? Number(u.area).toLocaleString() + ' sqft' : '—'}</td>
@@ -336,25 +375,27 @@
       </tr>
     `).join('');
 
+    const waText = encodeURIComponent(`Hi INITIUM, I'm interested in ${p.project_title || 'this new launch'} and would like to know more about availability, pricing, and floor plans.`);
+
     return `
-      <div class="modal-hero" style="background-image:url('${projectImage(p)}')">
+      <div class="modal-hero" style="${img ? `background-image:url('${escapeHtml(img)}')` : 'background:linear-gradient(135deg,#1d1d1f,#3a3a3c)'}" role="img" aria-label="${escapeHtml(p.project_title || '')}">
         <div class="modal-hero__overlay"></div>
         <div class="modal-hero__content">
           <div class="modal-badges">
-            <span class="project-badge ${p.sold_out ? 'sold' : ''}">${p.sold_out ? 'Sold Out' : type}</span>
-            <span class="project-badge">${p.district || ''}</span>
-            ${p.is_sri_exclusive ? '<span class="project-badge">SRI Exclusive</span>' : ''}
+            <span class="project-badge ${p.sold_out ? 'sold' : 'accent'}">${p.sold_out ? 'Sold Out' : escapeHtml(type)}</span>
+            ${p.district ? `<span class="project-badge">${escapeHtml(p.district)}</span>` : ''}
+            ${p.is_sri_exclusive ? '<span class="project-badge accent">SRI Exclusive</span>' : ''}
           </div>
-          <h2 class="modal-title">${p.project_title || ''}</h2>
-          <p class="modal-loc">${locationLine}</p>
+          <h2 class="modal-title">${escapeHtml(p.project_title || '')}</h2>
+          <p class="modal-loc">${escapeHtml(locationLine)}</p>
         </div>
       </div>
       <div class="modal-body">
         <div class="modal-stats">
           <div><strong>${priceText}</strong><span>Price range</span></div>
           <div><strong>${p.total_units || '—'}</strong><span>Total units</span></div>
-          <div><strong>${top}</strong><span>Expected TOP</span></div>
-          <div><strong>${p.tenure || 'TBC'}</strong><span>Tenure</span></div>
+          <div><strong>${escapeHtml(top)}</strong><span>Expected TOP</span></div>
+          <div><strong>${escapeHtml(p.tenure || 'TBC')}</strong><span>Tenure</span></div>
           ${psf ? `<div><strong>${psf}</strong><span>Avg PSF</span></div>` : ''}
           ${salesRatio !== null ? `<div><strong>${salesRatio}%</strong><span>Sold</span></div>` : ''}
           ${br ? `<div><strong>${br}</strong><span>Bedrooms</span></div>` : ''}
@@ -363,20 +404,20 @@
         <div class="modal-section">
           <h3>About</h3>
           <dl class="modal-defs">
-            ${p.developer ? `<dt>Developer</dt><dd>${p.developer}</dd>` : ''}
-            ${p.project_type ? `<dt>Type</dt><dd>${p.project_type}</dd>` : ''}
-            ${p.tenure ? `<dt>Tenure</dt><dd>${p.tenure}</dd>` : ''}
-            ${p.project_area ? `<dt>Market segment</dt><dd>${p.project_area}</dd>` : ''}
+            ${p.developer ? `<dt>Developer</dt><dd>${escapeHtml(p.developer)}</dd>` : ''}
+            ${p.project_type ? `<dt>Type</dt><dd>${escapeHtml(p.project_type)}</dd>` : ''}
+            ${p.tenure ? `<dt>Tenure</dt><dd>${escapeHtml(p.tenure)}</dd>` : ''}
+            ${p.project_area ? `<dt>Market segment</dt><dd>${escapeHtml(p.project_area)}</dd>` : ''}
             ${p.total_units ? `<dt>Total units</dt><dd>${p.total_units}</dd>` : ''}
             ${p.launch_date ? `<dt>Launch</dt><dd>${new Date(p.launch_date).toLocaleDateString('en-SG')}</dd>` : ''}
             ${p.preview_date ? `<dt>Preview</dt><dd>${new Date(p.preview_date).toLocaleDateString('en-SG')}</dd>` : ''}
-            ${p.district ? `<dt>District</dt><dd>${p.district}</dd>` : ''}
+            ${p.district ? `<dt>District</dt><dd>${escapeHtml(p.district)}</dd>` : ''}
           </dl>
         </div>
 
         ${units.length ? `
         <div class="modal-section">
-          <h3>Available Units (${units.length})</h3>
+          <h3>Available Units (${availableUnits.length} of ${units.length})</h3>
           <div class="units-table-wrap">
             <table class="units-table">
               <thead><tr><th>Type</th><th>Bed</th><th>Bath</th><th>Area</th><th>Price</th><th>PSF</th><th>Status</th></tr></thead>
@@ -384,19 +425,26 @@
             </table>
           </div>
         </div>
-        ` : ''}
+        ` : `
+        <div class="modal-section">
+          <h3>Available Units</h3>
+          <div class="modal-empty-units">
+            No live unit data for this project. Message us for the latest availability, floor plans, and pricing.
+          </div>
+        </div>
+        `}
 
         <div class="modal-cta">
-          <a class="project-btn" href="https://wa.me/6596452234?text=${encodeURIComponent('Hi INITIUM, I\'m interested in ' + (p.project_title || 'this project') + '.')}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+          <a class="project-btn project-btn--whatsapp" href="https://wa.me/6596452234?text=${waText}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enquire on WhatsApp
+          </a>
           <a class="project-btn project-btn--outline" href="/contact.html">Request Details</a>
         </div>
       </div>
     `;
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // Active filters & banner
-  // ═══════════════════════════════════════════════════════════
   function renderActiveFilters() {
     const chips = [];
     const query = document.getElementById('searchInput').value.trim();
@@ -418,7 +466,7 @@
 
     activeFilters.innerHTML = chips.map((c, i) => `
       <span class="active-filter-chip">
-        ${c.label}
+        ${escapeHtml(c.label)}
         <button type="button" data-idx="${i}" aria-label="Remove filter">&times;</button>
       </span>
     `).join('');
@@ -466,9 +514,6 @@
     }
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // Scroll reveal
-  // ═══════════════════════════════════════════════════════════
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -479,9 +524,6 @@
     document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // Events
-  // ═══════════════════════════════════════════════════════════
   document.getElementById('searchInput').addEventListener('input', debounce(applyFilters, 200));
   document.getElementById('districtFilter').addEventListener('change', applyFilters);
   document.getElementById('tenureFilter').addEventListener('change', applyFilters);
@@ -491,6 +533,14 @@
   document.getElementById('sortFilter').addEventListener('change', applyFilters);
   document.getElementById('soldOutFilter').addEventListener('change', applyFilters);
   document.getElementById('clearFiltersBtn').addEventListener('click', clearFilters);
+
+  if (moreFiltersBtn && moreFiltersRow) {
+    moreFiltersBtn.addEventListener('click', () => {
+      const open = moreFiltersRow.classList.toggle('open');
+      moreFiltersBtn.classList.toggle('open', open);
+      moreFiltersBtn.innerHTML = open ? `Less filters <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>` : `More filters <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
+    });
+  }
 
   document.getElementById('typePills').addEventListener('click', e => {
     if (e.target.classList.contains('filter-pill')) {
@@ -520,9 +570,6 @@
     });
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // Init
-  // ═══════════════════════════════════════════════════════════
   loadProjects();
   observeReveals();
 })();
