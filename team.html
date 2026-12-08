@@ -416,14 +416,14 @@
   }
 
   /* Hero */
-  .page-hero { min-height: auto; padding: 84px 24px 12px; }
+  .page-hero { min-height: auto; padding: 80px 24px 8px; }
   .page-hero-title { font-size: clamp(28px, 4vw, 48px); margin-bottom: 10px; }
   .page-hero-sub { font-size: clamp(14px, 1.6vw, 17px); max-width: 620px; }
 
   /* Leadership strip */
   .leadership-strip {
     background: #fff;
-    padding: 24px 48px 0;
+    padding: 16px 24px 0;
   }
   .leadership-strip-inner {
     max-width: 1200px;
@@ -431,15 +431,16 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 16px 32px;
+    gap: 12px 20px;
   }
   .leadership-strip-item {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     text-decoration: none;
     color: var(--ig-ink);
     transition: transform 0.3s ease;
+    flex: 0 0 auto;
   }
   .leadership-strip-item:hover { transform: translateY(-3px); }
   .leadership-strip-item img {
@@ -448,16 +449,17 @@
     border-radius: 50%;
     object-fit: cover;
     object-position: center 15%;
-    border: 2px solid rgba(80,200,120,0.15);
+    border: 2px solid var(--ig);
+    background: var(--ig-surface);
   }
   .leadership-strip-info { display: flex; flex-direction: column; }
   .leadership-strip-name {
     font-family: var(--font-display);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
   }
   .leadership-strip-title {
-    font-size: 11px;
+    font-size: 10px;
     color: var(--ig-ink-2);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -465,9 +467,9 @@
 
   /* Agent cards */
   .agents-section { background: #fff; padding: 0 48px 80px; }
-  .agents-section .section-label { margin-bottom: 8px; }
-  .agents-section .section-title { font-size: clamp(28px, 3.5vw, 44px); margin-bottom: 8px; }
-  .agents-section .section-text { font-size: 15px; margin-bottom: 0; }
+  .agents-section .section-label { margin-bottom: 6px; }
+  .agents-section .section-title { font-size: clamp(26px, 3vw, 40px); margin-bottom: 6px; }
+  .agents-section .section-text { font-size: 14px; margin-bottom: 0; }
   .agents-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -488,37 +490,37 @@
   }
   .agent-photo {
     width: 100%;
-    aspect-ratio: 4/5;
+    aspect-ratio: 1/1;
     object-fit: cover;
     object-position: center 15%;
     display: block;
   }
-  .agent-body { padding: 28px; }
+  .agent-body { padding: 22px; }
   .agent-name {
     font-family: var(--font-display);
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     color: var(--ig-ink);
   }
   .agent-title {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ig);
-    margin-bottom: 10px;
+    margin-bottom: 6px;
   }
   .agent-cea {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--ig-ink-3);
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
   .agent-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 20px;
+    gap: 6px;
+    margin-bottom: 14px;
   }
   .agent-tags span {
     font-size: 12px;
@@ -528,10 +530,10 @@
     border-radius: 100px;
   }
   .agent-bio {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 13px;
+    line-height: 1.6;
     color: var(--ig-ink-2);
-    margin-bottom: 20px;
+    margin-bottom: 14px;
   }
   .agent-actions {
     display: flex;
@@ -775,35 +777,35 @@
 <section class="leadership-strip">
   <div class="leadership-strip-inner">
     <a href="/agent/tasso-chan.html" class="leadership-strip-item">
-      <img src="assets/images/tasso-chan.jpg" alt="Tasso Chan" loading="lazy" decoding="async">
+      <img src="assets/images/tasso-chan.jpg" alt="Tasso Chan" loading="eager" decoding="sync">
       <div class="leadership-strip-info">
         <span class="leadership-strip-name">Tasso Chan</span>
         <span class="leadership-strip-title">Founder & Vision Lead</span>
       </div>
     </a>
     <a href="/agent/ainsley-chong.html" class="leadership-strip-item">
-      <img src="assets/images/ainsley.jpg" alt="Ainsley Chong" loading="lazy" decoding="async">
+      <img src="assets/images/ainsley.jpg" alt="Ainsley Chong" loading="eager" decoding="sync">
       <div class="leadership-strip-info">
         <span class="leadership-strip-name">Ainsley Chong</span>
         <span class="leadership-strip-title">Planning & Execution</span>
       </div>
     </a>
     <a href="/agent/grace-yong.html" class="leadership-strip-item">
-      <img src="assets/images/grace-v3.jpg" alt="Grace Yong" loading="lazy" decoding="async">
+      <img src="assets/images/grace-v3.jpg" alt="Grace Yong" loading="eager" decoding="sync">
       <div class="leadership-strip-info">
         <span class="leadership-strip-name">Grace Yong</span>
         <span class="leadership-strip-title">Events & Culture</span>
       </div>
     </a>
     <a href="/agent/kesang.html" class="leadership-strip-item">
-      <img src="assets/images/kesang.jpg" alt="Kesang Labattu" loading="lazy" decoding="async">
+      <img src="assets/images/kesang.jpg" alt="Kesang Labattu" loading="eager" decoding="sync">
       <div class="leadership-strip-info">
         <span class="leadership-strip-name">Kesang Labattu</span>
         <span class="leadership-strip-title">Strategist & Mentor</span>
       </div>
     </a>
     <a href="/agent/william-tan.html" class="leadership-strip-item">
-      <img src="assets/images/william.jpg" alt="William Tan" loading="lazy" decoding="async">
+      <img src="assets/images/william.jpg" alt="William Tan" loading="eager" decoding="sync" style="object-position:center 25%;">
       <div class="leadership-strip-info">
         <span class="leadership-strip-name">William Tan</span>
         <span class="leadership-strip-title">Top Producer & Team Lead</span>
@@ -899,7 +901,7 @@
       </article>
 
       <article class="agent-card">
-        <img class="agent-photo" src="assets/images/william.jpg" alt="William Tan" decoding="async" width="800" height="1200" loading="lazy">
+        <img class="agent-photo" src="assets/images/william.jpg" alt="William Tan" decoding="async" width="800" height="1200" loading="lazy" style="object-position:center 25%;">
         <div class="agent-body">
           <div class="agent-name">William Tan</div>
           <div class="agent-title">Top Producer & Team Lead</div>
