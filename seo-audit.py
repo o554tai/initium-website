@@ -39,7 +39,7 @@ def audit_file(path: Path):
     elif len(title.group(1)) > 70:
         ISSUES.append(f"{rel}: title too long ({len(title.group(1))} chars)")
 
-    desc = re.search(r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']+)', text, re.IGNORECASE)
+    desc = re.search(r'<meta[^>]+(?:name=["\']description["\'][^>]+content=["\']([^"\']+)|content=["\']([^"\']+)["\'][^>]+name=["\']description["\'])', text, re.IGNORECASE)
     if not desc:
         ISSUES.append(f"{rel}: missing meta description")
 
