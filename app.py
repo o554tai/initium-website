@@ -165,18 +165,15 @@ def _save_jobs():
 
 
 def _load_submissions():
-    if SUBMISSIONS_FILE.exists():
-        try:
-            with open(SUBMISSIONS_FILE) as f:
-                return json.load(f)
-        except:
-            return []
-    return []
+    return db.load_submissions()
 
 
 def _save_submissions(subs):
-    with open(SUBMISSIONS_FILE, "w") as f:
-        json.dump(subs, f, indent=2, default=str)
+    # Keep JSON fallback in sync when Supabase is not configured.
+    # Individual saves already go through db.save_submission().
+    if not db.USE_REST:
+        with open(SUBMISSIONS_FILE, "w") as f:
+            json.dump(subs, f, indent=2, default=str)
 
 
 # Submissions guardrails: block obvious test data and duplicate bursts.
@@ -196,26 +193,11 @@ def _is_test_submission(email: str, name: str) -> bool:
 
 
 def _is_duplicate_submission(submission: dict) -> bool:
-    email = (submission.get("email") or "").lower().strip()
-    project = (submission.get("project") or "").strip() or "General"
-    if not email:
-        return False
-    cutoff = datetime.utcnow().timestamp() - DUPLICATE_WINDOW_SECONDS
-    for sub in _load_submissions():
-        if (sub.get("email") or "").lower().strip() != email:
-            continue
-        if ((sub.get("project") or "").strip() or "General") != project:
-            continue
-        try:
-            ts = sub.get("timestamp", "")
-            if ts.endswith("Z"):
-                ts = ts[:-1] + "+00:00"
-            submitted_at = datetime.fromisoformat(ts).timestamp()
-        except Exception:
-            continue
-        if submitted_at >= cutoff:
-            return True
-    return False
+    return db.is_duplicate_submission(
+        submission.get("email"),
+        submission.get("project"),
+        DUPLICATE_WINDOW_SECONDS,
+    )
 
 
 def _should_suppress_notification(submission: dict) -> bool:
@@ -1669,9 +1651,7 @@ def contact_submit():
             "message": "Enquiry received. We will reply as soon as we can."
         }), 201
 
-    subs = _load_submissions()
-    subs.insert(0, submission)
-    _save_submissions(subs)
+    db.save_submission(submission)
 
     _send_telegram_notification(submission)
 
@@ -1756,9 +1736,7 @@ def lead_capture():
             "message": "Registration confirmed. We will contact you within 2 hours."
         }), 201
 
-    subs = _load_submissions()
-    subs.insert(0, submission)
-    _save_submissions(subs)
+    db.save_submission(submission)
 
     _send_telegram_notification(submission)
 
@@ -1837,9 +1815,7 @@ def meta_leadgen_webhook():
                 "source": f"meta_leadgen | page:{page_id} | form:{form_id}",
             }
 
-            subs = _load_submissions()
-            subs.insert(0, submission)
-            _save_submissions(subs)
+            db.save_submission(submission)
             _send_telegram_notification(submission)
 
     return jsonify({"success": True}), 200
@@ -1910,9 +1886,7 @@ def school_lead_capture():
             "timestamp": now,
             "source": f"school-finder | {page_url}",
         }
-        subs = _load_submissions()
-        subs.insert(0, submission)
-        _save_submissions(subs)
+        db.save_submission(submission)
 
         _send_telegram_notification(submission)
     except Exception as e:

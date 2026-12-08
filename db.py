@@ -176,6 +176,95 @@ def lead_stats() -> dict:
 
 
 # ═════════════════════════════════════════════════════════════════════════════
+#  SUBMISSIONS (contact / valuation / landing-page leads for Telegram inbox)
+# ═════════════════════════════════════════════════════════════════════════════
+
+SUBMISSIONS_JSON = BASE_DIR / "submissions.json"
+
+
+def _submissions_to_row(data: dict) -> dict:
+    now = datetime.utcnow().isoformat()
+    return {
+        "id": data.get("id") or str(uuid.uuid4()),
+        "name": data.get("name", ""),
+        "mobile": data.get("mobile", ""),
+        "email": data.get("email", ""),
+        "enquiry_type": data.get("enquiryType", ""),
+        "district": data.get("district", ""),
+        "message": data.get("message", ""),
+        "project": (data.get("project") or "").strip() or "General",
+        "source": data.get("source", ""),
+        "timestamp": data.get("timestamp") or now,
+        "created_at": now,
+    }
+
+
+def save_submission(data: dict) -> str:
+    payload = _submissions_to_row(data)
+    if USE_REST:
+        try:
+            _rest_post("submissions", payload)
+            return payload["id"]
+        except requests.HTTPError as e:
+            if e.response.status_code == 409:
+                _rest_patch("submissions", payload["id"], payload)
+                return payload["id"]
+            pass
+    subs = _load_json(SUBMISSIONS_JSON)
+    subs.insert(0, payload)
+    _save_json(SUBMISSIONS_JSON, subs)
+    return payload["id"]
+
+
+def load_submissions() -> list:
+    if USE_REST:
+        try:
+            return _rest_get("submissions", {"select": "*", "order": "timestamp.desc"})
+        except Exception:
+            pass
+    return _load_json(SUBMISSIONS_JSON)
+
+
+def is_duplicate_submission(email: str, project: str, window_seconds: int = 3600) -> bool:
+    email = (email or "").lower().strip()
+    project = (project or "").strip() or "General"
+    if not email:
+        return False
+    cutoff = datetime.utcnow().timestamp() - window_seconds
+
+    if USE_REST:
+        try:
+            since = datetime.utcfromtimestamp(cutoff).isoformat()
+            params = {
+                "select": "id",
+                "email": f"eq.{email}",
+                "project": f"eq.{project}",
+                "timestamp": f"gte.{since}",
+                "limit": 1,
+            }
+            rows = _rest_get("submissions", params)
+            return bool(rows)
+        except Exception:
+            pass
+
+    for sub in _load_json(SUBMISSIONS_JSON):
+        if (sub.get("email") or "").lower().strip() != email:
+            continue
+        if ((sub.get("project") or "").strip() or "General") != project:
+            continue
+        try:
+            ts = sub.get("timestamp", "")
+            if ts.endswith("Z"):
+                ts = ts[:-1] + "+00:00"
+            submitted_at = datetime.fromisoformat(ts).timestamp()
+        except Exception:
+            continue
+        if submitted_at >= cutoff:
+            return True
+    return False
+
+
+# ═════════════════════════════════════════════════════════════════════════════
 #  BRIEFS
 # ═════════════════════════════════════════════════════════════════════════════
 
