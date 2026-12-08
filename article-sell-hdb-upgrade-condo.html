@@ -1,481 +1,63 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>How to Sell Your HDB and Upgrade to a Condo | INITIUM</title>
-<meta name="description" content="Step-by-step guide to selling your HDB flat and upgrading to a condo in Singapore: timeline, CPF refunds, ABSD, loan, and common mistakes.">
-<meta name="theme-color" content="#50C878">
-<link rel="canonical" href="https://initium.sg/article-sell-hdb-upgrade-condo.html">
-
-<meta property="og:title" content="How to Sell Your HDB and Upgrade to a Condo">
-<meta property="og:description" content="Step-by-step guide to selling your HDB flat and upgrading to a condo in Singapore: timeline, CPF refunds, ABSD, loan, and common mistakes.">
-<meta property="og:image" content="https://initium.sg/assets/images/blog/guide-resale.jpg">
-<meta property="og:url" content="https://initium.sg/article-sell-hdb-upgrade-condo.html">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="INITIUM">
-<meta property="og:locale" content="en_SG">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How to Sell Your HDB and Upgrade to a Condo">
-<meta name="twitter:description" content="Step-by-step guide to selling your HDB flat and upgrading to a condo in Singapore: timeline, CPF refunds, ABSD, loan, and common mistakes.">
-<meta name="twitter:image" content="https://initium.sg/assets/images/blog/guide-resale.jpg">
-<link rel="icon" type="image/png" href="assets/images/initium-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta content="Step-by-step guide to selling your HDB flat and upgrading to a condo in Singapore: timeline, CPF refunds, ABSD, loan, and common mistakes." name="description"/>
+<meta content="#50C878" name="theme-color"/>
+<link href="https://initium.sg/article-sell-hdb-upgrade-condo.html" rel="canonical"/>
+<meta content="How to Sell Your HDB and Upgrade to a Condo | INITIUM" property="og:title"/>
+<meta content="Step-by-step guide to selling your HDB flat and upgrading to a condo in Singapore: timeline, CPF refunds, ABSD, loan, and common mistakes." property="og:description"/>
+<meta content="https://initium.sg/assets/images/blog/guide-resale.jpg" property="og:image"/>
+<meta content="https://initium.sg/article-sell-hdb-upgrade-condo.html" property="og:url"/>
+<meta content="article" property="og:type"/>
+<meta content="INITIUM" property="og:site_name"/>
+<meta content="en_SG" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="How to Sell Your HDB and Upgrade to a Condo | INITIUM" name="twitter:title"/>
+<meta content="Step-by-step guide to selling your HDB flat and upgrading to a condo in Singapore: timeline, CPF refunds, ABSD, loan, and common mistakes." name="twitter:description"/>
+<meta content="https://initium.sg/assets/images/blog/guide-resale.jpg" name="twitter:image"/>
+<link href="assets/images/initium-icon.png" rel="icon" type="image/png"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/apple-shared.css" rel="stylesheet"/>
+<link href="css/premium-content.css" rel="stylesheet"/>
 <style>
-  :root {
-    --ig: #50C878;
-    --ig-dark: #3DA25F;
-    --ig-light: #E8F5EE;
-    --ig-surface: #F7F8F5;
-    --ig-ink: #1A1A1A;
-    --ig-ink-2: #6B7B6E;
-    --ig-ink-3: #A8B5AC;
-    --font-editorial: 'Playfair Display', serif;
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'DM Sans', sans-serif;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--font-body);
-    color: var(--ig-ink);
-    background: #fff;
-    overflow-x: hidden;
-    line-height: 1.7;
-  }
-
-  /* Progress bar */
-  .progress-bar {
-    position: fixed;
-    top: 0; left: 0;
-    height: 3px;
-    background: var(--ig);
-    z-index: 10001;
-    width: 0%;
-    transition: width 0.1s linear;
-  }
-
-  /* Navigation */
-  nav {
-    position: fixed;
-    top:0; left:0; right:0;
-    z-index: 1000;
-    padding: 20px 48px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: background 0.4s ease, backdrop-filter 0.4s ease;
-  }
-  nav.scrolled {
-    background: rgba(255,255,255,0.95);
-    backdrop-filter: blur(20px) saturate(1.4);
-    -webkit-backdrop-filter: blur(20px) saturate(1.4);
-    border-bottom: 1px solid rgba(80,200,120,0.08);
-  }
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 16px;
-    letter-spacing: 1.5px;
-    color: var(--ig);
-    text-decoration: none;
-  }
-  .nav-logo img { height: 64px; width: auto; display: block; background: transparent; }
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-  .nav-links a {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    color: var(--ig-ink-2);
-    position: relative;
-    padding-bottom: 4px;
-    transition: color 0.3s ease;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom:0; left:0;
-    width: 0; height: 1.5px;
-    background: var(--ig);
-    transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
-  }
-  .nav-links a:hover { color: var(--ig); }
-  .nav-links a:hover::after { width: 100%; }
-
-  /* Hero */
-  .article-hero {
-    position: relative;
-    width: 100%;
-    height: 60vh;
-    min-height: 420px;
-    max-height: 640px;
-    overflow: hidden;
-  }
-  .article-hero img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.65);
-  }
-  .article-hero-content {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    padding: 80px 48px 48px;
-    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
-    color: #fff;
-  }
-  .article-tag {
-    display: inline-block;
-    padding: 6px 14px;
-    background: var(--ig);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-radius: 100px;
-    margin-bottom: 16px;
-  }
-  .article-title {
-    font-family: var(--font-editorial);
-    font-size: clamp(32px, 4.5vw, 52px);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    max-width: 780px;
-    margin-bottom: 16px;
-    color: #fff;
-  }
-  .article-meta {
-    font-size: 14px;
-    color: rgba(255,255,255,0.8);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .article-meta-dot {
-    width: 4px; height: 4px;
-    background: rgba(255,255,255,0.5);
-    border-radius: 50%;
-  }
-
-  /* Share */
-  .share-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 20px;
-  }
-  .share-row span {
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: rgba(255,255,255,0.6);
-  }
-  .share-row a {
-    width: 36px; height: 36px;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    transition: all 0.3s ease;
-    text-decoration: none;
-  }
-  .share-row a:hover {
-    background: var(--ig);
-    transform: translateY(-2px);
-  }
-  .share-row svg {
-    width: 16px; height: 16px;
-  }
-
-  /* Layout */
-  .article-wrap {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 64px 48px;
-    display: grid;
-    grid-template-columns: 1fr 280px;
-    gap: 64px;
-    align-items: start;
-  }
-
-  /* Body */
-  .article-body {
-    max-width: 680px;
-  }
-  .article-body > p:first-of-type {
-    font-size: 20px;
-    line-height: 1.7;
-    color: var(--ig-ink-2);
-    margin-bottom: 40px;
-  }
-  .article-body h2 {
-    font-family: var(--font-display);
-    font-size: 26px;
-    font-weight: 700;
-    margin: 48px 0 20px;
-    color: var(--ig-ink);
-    line-height: 1.25;
-    scroll-margin-top: 100px;
-  }
-  .article-body h3 {
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 600;
-    margin: 32px 0 12px;
-    color: var(--ig-ink);
-  }
-  .article-body p {
-    font-size: 17px;
-    line-height: 1.8;
-    color: var(--ig-ink-2);
-    margin-bottom: 20px;
-  }
-  .article-body ul, .article-body ol {
-    margin: 0 0 24px 24px;
-    color: var(--ig-ink-2);
-  }
-  .article-body li {
-    margin-bottom: 12px;
-    font-size: 17px;
-    line-height: 1.7;
-  }
-  .article-body strong {
-    color: var(--ig-ink);
-    font-weight: 600;
-  }
-  .article-body a {
-    color: var(--ig);
-    text-decoration: none;
-    border-bottom: 1px solid var(--ig);
-  }
-  .article-body a:hover {
-    border-bottom-width: 2px;
-  }
-
-  /* Sidebar TOC */
-  .article-sidebar {
-    position: sticky;
-    top: 100px;
-    padding: 28px;
-    background: var(--ig-surface);
-    border-radius: 16px;
-  }
-  .toc-label {
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ig-ink-3);
-    margin-bottom: 16px;
-  }
-  .toc-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .toc-list li {
-    margin-bottom: 10px;
-  }
-  .toc-list a {
-    font-size: 14px;
-    color: var(--ig-ink-2);
-    text-decoration: none;
-    display: block;
-    padding: 4px 0;
-    border-left: 2px solid transparent;
-    padding-left: 12px;
-    margin-left: -14px;
-    transition: all 0.3s ease;
-    line-height: 1.5;
-  }
-  .toc-list a:hover, .toc-list a.active {
-    color: var(--ig);
-    border-left-color: var(--ig);
-  }
-
-  /* CTA */
-  .article-cta {
-    background: var(--ig);
-    color: #fff;
-    border-radius: 20px;
-    padding: 48px 40px;
-    text-align: center;
-    margin-top: 64px;
-  }
-  .article-cta h3 {
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: #fff;
-  }
-  .article-cta p {
-    font-size: 16px;
-    opacity: 0.9;
-    margin-bottom: 28px;
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
-    color: #fff;
-  }
-  .article-cta a {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 16px 36px;
-    background: #fff;
-    color: var(--ig);
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-radius: 100px;
-    transition: all 0.3s ease;
-    border: none;
-  }
-  .article-cta a:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
-  }
-
-  /* Related */
-  .related-section {
-    background: var(--ig-surface);
-    padding: 80px 48px;
-  }
-  .related-header {
-    max-width: 1200px;
-    margin: 0 auto 40px;
-  }
-  .related-label {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ig);
-    margin-bottom: 8px;
-  }
-  .related-title {
-    font-family: var(--font-display);
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--ig-ink);
-  }
-  .related-grid {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-  .related-card {
-    display: block;
-    background: #fff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    transition: all 0.3s ease;
-    text-decoration: none;
-    color: inherit;
-  }
-  .related-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.1);
-  }
-  .related-img {
-    aspect-ratio: 16/10;
-    overflow: hidden;
-    background: var(--ig-surface);
-  }
-  .related-img img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-  }
-  .related-card:hover .related-img img {
-    transform: scale(1.04);
-  }
-  .related-body {
-    padding: 24px;
-  }
-  .related-tag {
-    display: inline-block;
-    padding: 4px 10px;
-    background: var(--ig-light);
-    color: var(--ig-dark);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    border-radius: 6px;
-    margin-bottom: 10px;
-  }
-  .related-card-title {
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 600;
-    line-height: 1.35;
-    color: var(--ig-ink);
-  }
-
-  /* Mobile */
-  @media (max-width: 1024px) {
-    .article-wrap {
-      grid-template-columns: 1fr;
-      gap: 40px;
-    }
-    .article-sidebar {
-      display: none;
-    }
-    .related-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-  @media (max-width: 900px) {
-    nav { padding: 16px 24px; }
-    .nav-logo img { height: 48px; }
-    .nav-links { display: none; }
-    .article-hero { height: 50vh; min-height: 360px; }
-    .article-hero-content { padding: 60px 24px 32px; }
-    .article-wrap { padding: 40px 24px; }
-    .article-body h2 { font-size: 22px; }
-    .related-section { padding: 60px 24px; }
-    .related-grid { grid-template-columns: 1fr; }
-  }
+  :root { --ig:#50C878; --ig-dark:#3DA25F; --ig-light:#E8F5EE; --ig-surface:#F7F8F5; --ig-ink:#1A1A1A; --ig-ink-2:#6B7B6E; }
+  .premium-hero__media img { filter: brightness(0.7); }
+  .content-table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:0.95rem; }
+  .content-table th { text-align:left; padding:0.75rem; background:var(--ig-surface); font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--ig-ink-2); border-bottom:2px solid rgba(0,0,0,0.1); }
+  .content-table td { padding:0.75rem; border-bottom:1px solid rgba(0,0,0,0.08); color:var(--ig-ink-2); }
+  .content-table tr:hover td { background:var(--ig-surface); }
+  .premium-body a { color:var(--ig-dark); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px; }
+  .premium-body a:hover { color:var(--ig); }
 </style>
-  <link rel="stylesheet" href="css/apple-shared.css">
-  <link rel="stylesheet" href="css/apple-articles.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How to Sell Your HDB and Upgrade to a Condo in Singapore",
-    "description": "First-time buyer's guide to condos in Singapore. Eligibility, financing, ABSD, cash & CPF needed, and common mistakes to avoid.",
-    "author": { "@type": "Organization", "name": "INITIUM" },
-    "publisher": { "@type": "Organization", "name": "INITIUM", "logo": { "@type": "ImageObject", "url": "https://initium.sg/logo-nav-crop.png" } },
-    "datePublished": "2026-05-01",
-    "dateModified": "2026-12-01",
-    "image": "https://initium.sg/assets/images/blog/guide-condo.jpg"
-  }
-  </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Sell Your HDB and Upgrade to a Condo in Singapore",
+  "description": "Step-by-step guide to selling your HDB flat and upgrading to a condo in Singapore: timeline, CPF refunds, ABSD, loan, and common mistakes.",
+  "author": {
+    "@type": "Organization",
+    "name": "INITIUM"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "INITIUM",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://initium.sg/logo-nav-crop.png"
+    }
+  },
+  "datePublished": "2026-05-01",
+  "dateModified": "2026-12-01",
+  "image": "https://initium.sg/assets/images/blog/guide-resale.jpg"
+}
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -509,257 +91,159 @@
 </script>
 </head>
 <body>
-
-<div class="progress-bar" id="progressBar"></div>
-
-<nav id="navbar">
-  <a href="/index.html" class="nav-logo">
-    <img src="logo-nav-crop.png" alt="INITIUM" height="48" style="background:transparent;" decoding="async" loading="lazy">
-  </a>
-  <ul class="nav-links">
-    <li><a href="/index.html">Home</a></li>
-    <li><a href="/new-launches.html">New Launches</a></li>
-    <li><a href="/services.html">Services</a></li>
-    <li><a href="/calculators.html">Calculators</a></li>
-    <li><a href="/school-finder.html">School Finder</a></li>
-    <li><a href="/about.html">About</a></li>
-    <li><a href="/team.html">Team</a></li>
-    <li><a href="/contact.html">Contact</a></li>
-  </ul>
-</nav>
-
-<div class="article-hero">
-  <img src="assets/images/blog/guide-resale.jpg" alt="Selling HDB and upgrading to condo in Singapore" width="1200" height="675" decoding="async" loading="lazy">
-  <div class="article-hero-content">
-    <span class="article-tag">Upgrader Guide</span>
-    <h1 class="article-title">How to Sell Your HDB and Upgrade to a Condo in Singapore</h1>
-    <div class="article-meta">
-      <span>December 2026</span>
-      <span class="article-meta-dot"></span>
-      <span>INITIUM Team</span>
-      <span class="article-meta-dot"></span>
-      <span>7 min read</span>
-    </div>
-    <div class="share-row">
-      <span>Share</span>
-      <a href="https://wa.me/?text=How%20to%20Sell%20Your%20HDB%20and%20Upgrade%20to%20a%20Condo%20in%20Singapore%20-%20https://initium.sg/article-sell-hdb-upgrade-condo.html" target="_blank" aria-label="WhatsApp">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      </a>
-      <a href="https://www.facebook.com/sharer/sharer.php?u=https://initium.sg/article-sell-hdb-upgrade-condo.html" target="_blank" aria-label="Facebook">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-      </a>
-      <a href="https://twitter.com/intent/tweet?text=How%20to%20Sell%20Your%20HDB%20and%20Upgrade%20to%20a%20Condo%20in%20Singapore&url=https://initium.sg/article-sell-hdb-upgrade-condo.html" target="_blank" aria-label="X">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </a>
-      <a href="#" onclick="navigator.clipboard.writeText('https://initium.sg/article-sell-hdb-upgrade-condo.html');alert('Link copied');return false;" aria-label="Copy link">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      </a>
-    </div>
-  </div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/index.html">INITI<span>U</span>M</a>
+<button aria-label="Toggle menu" class="nav-toggle" id="navToggle">
+<span></span><span></span><span></span>
+</button>
+<div class="nav-links" id="navLinks">
+<a class="nav-link" data-page="index" href="/index.html">Home</a>
+<a class="nav-link" data-page="new-launches" href="/new-launches.html">New Launches</a>
+<a class="nav-link" data-page="services" href="/services.html">Services</a>
+<a class="nav-link" data-page="calculators" href="/calculators.html">Calculators</a>
+<a class="nav-link" data-page="school-finder" href="/school-finder.html">School Finder</a>
+<a class="nav-link" data-page="about" href="/about.html">About</a>
+<a class="nav-link" data-page="team" href="/team.html">Team</a>
+<a class="nav-link" data-page="contact" href="/contact.html">Contact</a>
+<a class="nav-link nav-cta" data-page="contact" href="/contact.html">Enquire</a>
 </div>
-
-<div class="article-wrap">
-  <article class="article-body">
-
+</div>
+</nav>
+<header class="premium-hero">
+<div class="premium-hero__media">
+<img alt="Selling HDB and upgrading to condo in Singapore" decoding="async" loading="eager" src="assets/images/blog/guide-resale.jpg"/>
+</div>
+<div class="premium-hero__content">
+<span class="premium-hero__label">Upgrader Guide</span>
+<h1 class="premium-hero__title light">How to Sell Your HDB and Upgrade to a Condo in Singapore</h1>
+<p class="premium-hero__subtitle light">Step-by-step guide to selling your HDB flat and upgrading to a condo in Singapore: timeline, CPF refunds, ABSD, loan, and common mistakes.</p>
+<div class="premium-meta light">
+<span>December 2026</span>
+<span>7 min read</span>
+<span>INITIUM Team</span>
+</div>
+</div>
+</header>
+<main>
+<section class="premium-section">
+<div class="premium-container premium-body">
 <p>Upgrading from an HDB flat to a private condo is a major milestone. Done right, it unlocks better capital appreciation, more flexibility, and access to premium locations. Done wrong, it creates cashflow crunches and missed opportunities. Here is the practical roadmap.</p>
-
 <h2 id="timeline">The typical timeline</h2>
 <p>Most upgraders follow this sequence: list HDB for sale, exercise OTP on condo, complete HDB sale, complete condo purchase within 6 months.</p>
 <ul>
-  <li><strong>Month 0–1:</strong> Get IPA, list HDB, start condo search.</li>
-  <li><strong>Month 1–3:</strong> Sell HDB, secure condo OTP.</li>
-  <li><strong>Month 4–6:</strong> Complete HDB sale, return CPF used, receive cash proceeds.</li>
-  <li><strong>Month 6:</strong> Complete condo purchase.</li>
+<li><strong>Month 0–1:</strong> Get IPA, list HDB, start condo search.</li>
+<li><strong>Month 1–3:</strong> Sell HDB, secure condo OTP.</li>
+<li><strong>Month 4–6:</strong> Complete HDB sale, return CPF used, receive cash proceeds.</li>
+<li><strong>Month 6:</strong> Complete condo purchase.</li>
 </ul>
-
 <h2 id="cpf">CPF refund and proceeds</h2>
 <p>When you sell your HDB, all CPF used for the purchase plus accrued interest must be returned to your CPF account first. Whatever remains is your cash proceeds. This cash, plus any new savings, forms your condo down payment.</p>
-
 <h2 id="absd">ABSD and how to avoid it</h2>
 <p>Singapore Citizens pay 0% ABSD on their first private property. If you buy the condo before selling the HDB, you pay 20% ABSD upfront but can get it refunded if you sell the HDB within 6 months of completing the condo purchase.</p>
 <p>PRs pay 5% ABSD on their first property and cannot avoid it.</p>
-
 <h2 id="loan">Bank loan and TDSR</h2>
 <p>Your new condo loan is subject to TDSR (55% of gross income) and LTV (75% for first property). If you still have an HDB loan during the transition, both mortgages count toward TDSR.</p>
-
 <h2 id="mistakes">Common mistakes to avoid</h2>
 <ul>
-  <li>Buying a condo before confirming HDB sale timeline.</li>
-  <li>Forgetting to budget for ABSD, BSD, and legal fees.</li>
-  <li>Not getting an IPA before house hunting.</li>
-  <li>Missing the 6-month ABSD refund window.</li>
+<li>Buying a condo before confirming HDB sale timeline.</li>
+<li>Forgetting to budget for ABSD, BSD, and legal fees.</li>
+<li>Not getting an IPA before house hunting.</li>
+<li>Missing the 6-month ABSD refund window.</li>
 </ul>
-
-<div class="related-resources-section" style="background:#f5f5f7;border-radius:16px;padding:1.75rem;margin:2rem 0;">
-    <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:1rem;">Related resources</h3>
-    <ul style="margin:0;padding-left:1.25rem;line-height:1.8;">
-      <li><a href="/services.html">Seller marketing & buyer advisory</a></li>
-      <li><a href="/new-launches.html">Browse new launches for upgraders</a></li>
-      <li><a href="/district-15-property-guide.html">District 15 — popular for HDB upgraders</a></li>
-      <li><a href="/district-18-property-guide.html">District 18 — value picks for upgraders</a></li>
-      <li><a href="/article-cash-needed-condo.html">Cash needed for a condo purchase</a></li>
-    </ul>
-  </div>
-<div class="article-cta">
-  <h3>Planning your upgrade?</h3>
-  <p>We coordinate the sale and purchase so you never end up owning two homes or paying unnecessary stamp duties.</p>
-  <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27m%20planning%20to%20sell%20my%20HDB%20and%20upgrade%20to%20a%20condo.%20Can%20we%20talk?">Chat on WhatsApp</a>
+<div class="premium-author">
+<img alt="Tasso Chan" decoding="async" height="56" loading="lazy" src="assets/images/tasso-chan.jpg" width="56"/>
+<div class="premium-author__text">
+<strong>Written by Tasso Chan</strong>
+<span>Founder, INITIUM · CEA-licensed property advisor</span>
 </div>
-    </article>
-
-  <aside class="article-sidebar">
-    <div class="toc-label">In this guide</div>
-    <ul class="toc-list">
-      <li><a href="#timeline" class="toc-link">The typical timeline</a></li>
-      <li><a href="#cpf" class="toc-link">CPF refund and proceeds</a></li>
-      <li><a href="#absd" class="toc-link">ABSD and how to avoid it</a></li>
-      <li><a href="#loan" class="toc-link">Bank loan and TDSR</a></li>
-      <li><a href="#mistakes" class="toc-link">Common mistakes to avoid</a></li>
-      </aside>
 </div>
-
-<section class="related-section">
-  <div class="related-header">
-    <div class="related-label">More from The Post</div>
-    <h2 class="related-title">Keep Reading</h2>
-  </div>
-  <div class="related-grid">
-    <a href="/article-cash-needed-condo.html" class="related-card">
-      <div class="related-img">
-        <img src="assets/images/blog/news-prices.jpg" alt="Cash Needed to Buy a Condo in Singapore" loading="lazy" decoding="async" width="800" height="500">
-      </div>
-      <div class="related-body">
-        <span class="related-tag">Buying Guide</span>
-        <div class="related-card-title">Cash Needed to Buy a Condo in Singapore</div>
-      </div>
-    </a>
-    <a href="/article-ec-bto-condo.html" class="related-card">
-      <div class="related-img">
-        <img src="assets/images/blog/news-hdb.jpg" alt="EC vs BTO vs Condo: What to Buy in 2026" loading="lazy" decoding="async" width="800" height="500">
-      </div>
-      <div class="related-body">
-        <span class="related-tag">Strategy</span>
-        <div class="related-card-title">EC vs BTO vs Condo: What to Buy in 2026</div>
-      </div>
-    </a>
-  </div>
+</div>
 </section>
-
-<!-- Footer -->
-<footer class="site-footer">
-  <div class="site-footer__inner">
-    <div>
-      <div class="site-footer__brand">INITI<span>U</span>M</div>
-      <p>Real estate advisory built on trust, craft, and honest guidance.</p>
-      <div class="site-footer__socials">
-        <a href="https://www.instagram.com/initium.grp" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-        <a href="https://www.facebook.com/Initiumsg/" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-        </a>
-      </div>
-    </div>
-    <div>
-      <div class="site-footer__col-title">Explore</div>
-      <div class="site-footer__links">
-        <a href="/new-launches.html">New Launches</a>
-        <a href="/services.html">Services</a>
-        <a href="/calculators.html">Calculators</a>
-        <a href="/school-finder.html">School Finder</a>
-      </div>
-    </div>
-    <div>
-      <div class="site-footer__col-title">Company</div>
-      <div class="site-footer__links">
-        <a href="/about.html">About</a>
-        <a href="/team.html">Team</a>
-        <a href="/contact.html">Contact</a>
-        <a href="/review-us.html">Review Us</a>
-      </div>
-    </div>
-    <div>
-      <div class="site-footer__col-title">Legal</div>
-      <div class="site-footer__links">
-        <a href="/privacy-policy.html">Privacy Policy</a>
-        <a href="/terms-of-service.html">Terms of Service</a>
-      </div>
-    </div>
-  </div>
-  <div class="site-footer__bottom">
-    <span>&copy; 2026 INITIUM. All rights reserved.</span>
-    <span>CEA Licence No: L3010858B</span>
-  </div>
-</footer>
-
-<script>
-  // Progress bar
-  window.addEventListener('scroll', function() {
-    var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-    var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    var scrolled = (winScroll / height) * 100;
-    document.getElementById('progressBar').style.width = scrolled + '%';
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
-  });
-
-  // TOC active state
-  var sections = document.querySelectorAll('.article-body h2[id]');
-  var tocLinks = document.querySelectorAll('.toc-link');
-  window.addEventListener('scroll', function() {
-    var current = '';
-    sections.forEach(function(section) {
-      var sectionTop = section.offsetTop;
-      if (pageYOffset >= sectionTop - 120) {
-        current = section.getAttribute('id');
-      }
-    });
-    tocLinks.forEach(function(link) {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === '#' + current) {
-        link.classList.add('active');
-      }
-    });
-  });
-</script>
-
-
-<script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal, .page-hero, .article-hero, .hero, .hero-section, section h2, section h3, .card, .article-card');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-  reveals.forEach(el => {
-    el.classList.add('reveal');
-    observer.observe(el);
-  });
-</script>
-<!-- Sticky CTA -->
-<div class="sticky-cta" id="stickyCta">
-  <span>Need help? <strong>Fast replies, 7 days a week</strong></span>
-  <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27m%20interested%20in%20your%20services." class="sticky-cta-btn" target="_blank" rel="noopener">Chat on WhatsApp</a>
+<section class="premium-section alt">
+<div class="premium-container">
+<div class="premium-cta-bar">
+<h3>Planning your upgrade?</h3>
+<p>We coordinate the sale and purchase so you never end up owning two homes or paying unnecessary stamp duties.</p>
+<div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.5rem;">
+<a class="premium-btn premium-btn-primary" href="/contact.html">Enquire Now</a>
+<a class="premium-btn premium-btn-light" href="https://wa.me/6596452234" rel="noopener" target="_blank">WhatsApp Us</a>
 </div>
-
+</div>
+</div>
+</section>
+<section class="premium-section">
+<div class="premium-container wide">
+<h2 class="premium-h2">Related Resources</h2>
+<p class="premium-lead">Tools, guides, and services to help you move forward.</p>
+<div class="premium-card-grid">
+<a class="premium-card" href="/new-launches.html">
+<h4>Browse New Launches</h4>
+<p>Curated new launch condos across Singapore.</p>
+</a>
+<a class="premium-card" href="/calculators.html">
+<h4>Property Calculators</h4>
+<p>BSD, ABSD, mortgage, and rental yield calculators.</p>
+</a>
+<a class="premium-card" href="/valuation.html">
+<h4>Free Valuation</h4>
+<p>Find out what your property is worth today.</p>
+</a>
+<a class="premium-card" href="/services.html">
+<h4>Our Services</h4>
+<p>Buyer, seller, and investor advisory for every stage.</p>
+</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="site-footer__inner">
+<div>
+<div class="site-footer__brand">INITI<span>U</span>M</div>
+<p>Built on trust, systems, and the drive to lift everyone higher. Singapore, since 2010.</p>
+<div class="site-footer__socials">
+<a aria-label="Instagram" href="https://www.instagram.com/initium.grp" rel="noopener" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="Facebook" href="https://www.facebook.com/Initiumsg/" rel="noopener" target="_blank">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+</a>
+</div>
+</div>
+<div>
+<div class="site-footer__col-title">Explore</div>
+<div class="site-footer__links">
+<a href="/new-launches.html">New Launches</a>
+<a href="/services.html">Services</a>
+<a href="/calculators.html">Calculators</a>
+<a href="/school-finder.html">School Finder</a>
+</div>
+</div>
+<div>
+<div class="site-footer__col-title">Resources</div>
+<div class="site-footer__links">
+<a href="/the-post.html">The Post</a>
+<a href="/team.html">Team</a>
+<a href="/contact.html">Contact</a>
+<a href="/review-us.html">Review Us</a>
+</div>
+</div>
+<div>
+<div class="site-footer__col-title">Legal</div>
+<div class="site-footer__links">
+<a href="/privacy-policy.html">Privacy Policy</a>
+<a href="/terms-of-service.html">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="site-footer__bottom">
+<span>© 2026 INITIUM. All rights reserved.</span>
+<span>CEA Licence No: L3010858B</span>
+</div>
+</footer>
 <script src="js/nav.js"></script>
-<script>
-  // Sticky CTA
-  (function() {
-    const sticky = document.getElementById('stickyCta');
-    if (!sticky) return;
-    let shown = false;
-    window.addEventListener('scroll', () => {
-      if (!shown && window.scrollY > 600) {
-        sticky.classList.add('visible');
-        shown = true;
-      }
-    });
-  })();
-</script>
-  <script src="/js/tracking.js" defer></script>
-  <script src="/js/exit-intent.js" defer></script>
+<script defer="" src="/js/tracking.js"></script>
+<script defer="" src="/js/exit-intent.js"></script>
 </body>
 </html>
