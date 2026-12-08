@@ -42,3 +42,9 @@ submissions.json
 # GBP Place ID monitor state (generated)
 logs/gbp_place_id_status.json
 
+
+# Generated logs and CSV outputs
+logs/
+*.log
+data/meta_ad_spend.csv
+scripts/meta_daily.csv
