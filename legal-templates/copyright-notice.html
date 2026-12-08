@@ -7,7 +7,10 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://initium.sg/legal-templates/copyright-notice.html">
 <title>Copyright Notice & Watermark Standards — INITIUM</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/apple-shared.css">
+<link rel="stylesheet" href="../css/premium-content.css">
 <style>
 :root { --accent:#50C878; --dark:#1A1A1A; --surface:#F7F8F5; --ink:#1A1A1A; --ink-secondary:#6B7B6E; --border:#E2E8E4; --radius:2px; }
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -21,15 +24,44 @@ p { margin-bottom:12px; font-size:0.95rem; }
 .code-block { background:var(--dark); color:#fff; padding:16px 20px; border-radius:var(--radius); font-family:'SF Mono',monospace; font-size:0.82rem; line-height:1.6; overflow-x:auto; margin:12px 0; }
 .code-block .comment { color:var(--ink-tertiary); }
 .preview-box { border:1px solid var(--border); padding:20px; border-radius:var(--radius); margin:12px 0; text-align:center; }
-.print-btn { position:fixed; top:20px; right:20px; background:var(--accent); color:#fff; border:none; padding:10px 20px; font-family:'Space Grotesk',sans-serif; font-weight:600; cursor:pointer; border-radius:var(--radius); }
+.print-btn { position:fixed; top:72px; right:20px; z-index:1001; background:var(--accent); color:#fff; border:none; padding:10px 20px; font-family:'Space Grotesk',sans-serif; font-weight:600; cursor:pointer; border-radius:var(--radius); }
 .print-btn:hover { background:var(--dark); }
-@media print { .print-btn { display:none; } .doc { border:none; padding:0; } body { background:#fff; padding:0; } }
+@media print { .nav, .premium-hero, .site-footer, .print-btn { display:none; } .doc { border:none; padding:0; max-width:none; } .premium-container { padding:0; max-width:none; } body { background:#fff; padding:0; } }
 </style>
 </head>
 <body>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/index.html" class="nav-logo">INITI<span>U</span>M</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="/index.html" class="nav-link" data-page="index">Home</a>
+      <a href="/new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
+      <a href="/services.html" class="nav-link" data-page="services">Services</a>
+      <a href="/calculators.html" class="nav-link" data-page="calculators">Calculators</a>
+      <a href="/school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
+      <a href="/about.html" class="nav-link" data-page="about">About</a>
+      <a href="/team.html" class="nav-link" data-page="team">Team</a>
+      <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+      <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20an%20advisor." class="nav-cta" target="_blank" rel="noopener">Enquire</a>
+    </div>
+  </div>
+</nav>
+
 <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
 
-<div class="doc">
+<header class="premium-hero" style="min-height:30vh;padding-top:14vh;background:#F7F8F5;">
+  <div class="premium-hero__content">
+    <span class="premium-hero__label">Legal</span>
+    <h1 class="premium-hero__title">Copyright Notice & Watermark Standards</h1>
+    <p class="premium-hero__subtitle">Standard notices, metadata and watermark specifications for INITIUM content.</p>
+  </div>
+</header>
+
+<main class="premium-section">
+<div class="doc premium-container">
   <div class="doc-header">
     <img src="../assets/images/logo-main.png" alt="INITIUM" decoding="async" loading="lazy">
     <h1>COPYRIGHT NOTICE & WATERMARK STANDARDS</h1>
@@ -104,10 +136,58 @@ CopyrightNotice: © <span class="year-placeholder"></span> INITIUM
     INITIUM® — All Rights Reserved. This is an internal standards document.
   </p>
 </div>
+</main>
 
 <script>
   document.querySelectorAll('#year, .year-placeholder').forEach(el => el.textContent = new Date().getFullYear());
 </script>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <div class="site-footer__brand">INITI<span>U</span>M</div>
+      <p>Real estate advisory built on trust, craft, and honest guidance.</p>
+      <div class="site-footer__socials">
+        <a href="https://www.instagram.com/initium.grp" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/Initiumsg/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Explore</div>
+      <div class="site-footer__links">
+        <a href="/new-launches.html">New Launches</a>
+        <a href="/services.html">Services</a>
+        <a href="/calculators.html">Calculators</a>
+        <a href="/school-finder.html">School Finder</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Company</div>
+      <div class="site-footer__links">
+        <a href="/about.html">About</a>
+        <a href="/team.html">Team</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/review-us.html">Review Us</a>
+      </div>
+    </div>
+    <div>
+      <div class="site-footer__col-title">Legal</div>
+      <div class="site-footer__links">
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms-of-service.html">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <span>&copy; 2026 INITIUM. All rights reserved.</span>
+    <span>CEA Licence No: L3010858B</span>
+  </div>
+</footer>
+  <script src="/js/nav.js" defer></script>
   <script src="/js/tracking.js" defer></script>
   <script src="/js/exit-intent.js" defer></script>
 </body>
