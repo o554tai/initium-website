@@ -537,6 +537,167 @@
       .calc-result-value.pass { color: var(--accent); }
     .calc-result-value.fail { color: #ff4d4f; }
 
+  
+    /* Category tabs */
+    .calc-category-tabs {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+      flex-wrap: wrap;
+    }
+    .calc-category-tab {
+      padding: var(--space-3) var(--space-6);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--white);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .calc-category-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .calc-category-tab.active {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+
+    /* Calculator pills */
+    .calc-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-10);
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .calc-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+    .calc-pill:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(80,200,120,0.08);
+      transform: translateY(-2px);
+    }
+    .calc-pill.active {
+      background: var(--accent);
+      color: var(--white);
+      border-color: var(--accent);
+    }
+    .calc-pill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(80,200,120,0.1);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .calc-pill.active .calc-pill-icon {
+      background: rgba(255,255,255,0.2);
+      color: var(--white);
+    }
+    .calc-pill-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Panel header */
+    .calc-panel-header {
+      text-align: center;
+      margin-bottom: var(--space-8);
+    }
+    .calc-panel-header-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(80,200,120,0.1);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+    }
+    .calc-panel-header-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+    .calc-panel-header h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-2);
+    }
+    .calc-panel-header p {
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Stronger result callout */
+    .calc-result-box {
+      margin-top: var(--space-8);
+      padding: var(--space-8);
+    }
+    .calc-result-row.primary {
+      padding: var(--space-5) 0;
+      border-top: 2px solid var(--accent);
+      margin-top: var(--space-4);
+    }
+    .calc-result-value.large {
+      font-size: var(--text-3xl);
+    }
+
+    /* Nav CTA */
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white) !important;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-sm);
+      margin-left: var(--space-2);
+    }
+    .nav-cta:hover {
+      background: var(--accent-dark);
+      color: var(--white) !important;
+    }
+
+    @media (max-width: 900px) {
+      .calc-category-tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: var(--space-2);
+      }
+      .calc-category-tabs::-webkit-scrollbar { display: none; }
+      .calc-category-tab { flex: 0 0 auto; }
+      .calc-pills { grid-template-columns: 1fr; }
+      .nav-links .nav-cta { margin-left: 0; margin-top: var(--space-2); }
+    }
+
   </style>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
@@ -558,6 +719,7 @@
       <a href="/about.html" class="nav-link" data-page="about">About</a>
       <a href="/team.html" class="nav-link" data-page="team">Team</a>
       <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+      <a href="/contact.html" class="nav-link nav-cta">Enquire</a>
     </div>
   </div>
 </nav>
@@ -573,32 +735,20 @@
   <div class="hero-overlay"></div>
   <div class="container">
     <div class="label reveal">Tools</div>
-    <h1 class="headline-xl reveal">Run the Numbers.</h1>
-    <p class="body-lg reveal">Mortgage, stamp duty, yield — know exactly where you stand before you step forward.</p>
+    <h1 class="headline-xl reveal">Know every cost before your next property move.</h1>
+    <p class="body-lg reveal">Singapore mortgage, stamp duty, rental yield, and affordability calculators — so you can plan with confidence.</p>
   </div>
 </section>
 
 <!-- Calculator Tabs -->
 <section class="section" style="padding-bottom: 0;">
   <div class="container">
-    <div class="calc-tabs" id="calcTabs">
-      <button class="calc-tab active" data-calc="mortgage">Mortgage</button>
-      <button class="calc-tab" data-calc="bsd">Buyer's Stamp Duty</button>
-      <button class="calc-tab" data-calc="absd">Additional Buyer's Stamp Duty</button>
-      <button class="calc-tab" data-calc="ssd">Seller's Stamp Duty</button>
-      <button class="calc-tab" data-calc="yield">Rental Yield</button>
-      <button class="calc-tab" data-calc="renovation">Renovation</button>
-      <button class="calc-tab" data-calc="progressive">Progressive Payment</button>
-      <button class="calc-tab" data-calc="pledge">TDSR / Pledge</button>
-      <button class="calc-tab" data-calc="resale">Resale Timeline</button>
-      <button class="calc-tab" data-calc="rsd">Rental Stamp Duty</button>
-      <button class="calc-tab" data-calc="term">Term Loan</button>
-      <button class="calc-tab" data-calc="decouple">Decouple</button>
-      <button class="calc-tab" data-calc="affordability">Affordability</button>
-      <button class="calc-tab" data-calc="savings">Interest Savings</button>
-      <button class="calc-tab" data-calc="tax">Property Tax</button>
-      <button class="calc-tab" data-calc="tdsr">TDSR Stress Test</button>
+    <div class="calc-category-tabs" id="calcCategoryTabs">
+      <button class="calc-category-tab active" data-category="buying">Buying Costs</button>
+      <button class="calc-category-tab" data-category="financing">Financing</button>
+      <button class="calc-category-tab" data-category="rental">Rental & Ownership</button>
     </div>
+    <div class="calc-pills" id="calcPills"></div>
     <p class="calc-tab-desc" id="calcTabDesc">Estimate your monthly home loan repayment and total interest.</p>
   </div>
 </section>
@@ -609,6 +759,7 @@
 
     <!-- Mortgage Calculator -->
     <div class="calc-panel active" id="panel-mortgage">
+      <div class="calc-panel-header"></div>
       <div class="calc-card">
         <div class="calc-grid">
           <div class="calc-field">
@@ -655,6 +806,7 @@
 
     <!-- BSD Calculator -->
     <div class="calc-panel" id="panel-bsd">
+      <div class="calc-panel-header"></div>
       <div class="calc-card dark">
         <div class="calc-grid">
           <div class="calc-field full">
@@ -678,6 +830,7 @@
 
     <!-- ABSD Calculator -->
     <div class="calc-panel" id="panel-absd">
+      <div class="calc-panel-header"></div>
       <div class="calc-card dark">
         <div class="calc-grid">
           <div class="calc-field">
@@ -716,6 +869,7 @@
 
     <!-- SSD Calculator -->
     <div class="calc-panel" id="panel-ssd">
+      <div class="calc-panel-header"></div>
       <div class="calc-card">
         <div class="calc-grid">
           <div class="calc-field">
@@ -751,6 +905,7 @@
 
     <!-- Rental Yield Calculator -->
     <div class="calc-panel" id="panel-yield">
+      <div class="calc-panel-header"></div>
       <div class="calc-card dark">
         <div class="calc-grid">
           <div class="calc-field">
@@ -797,6 +952,7 @@
 
     <!-- Renovation Calculator -->
     <div class="calc-panel" id="panel-renovation">
+      <div class="calc-panel-header"></div>
       <div class="calc-card">
         <div class="calc-grid">
           <div class="calc-field">
@@ -879,6 +1035,7 @@
 
     <!-- Progressive Payment Calculator -->
     <div class="calc-panel" id="panel-progressive">
+      <div class="calc-panel-header"></div>
       <div class="calc-card dark">
         <div class="calc-grid">
           <div class="calc-field">
@@ -1006,6 +1163,7 @@
     </div>
     <!-- Pledge / Unpledge Calculator -->
     <div class="calc-panel" id="panel-pledge">
+      <div class="calc-panel-header"></div>
       <div class="calc-card dark">
         <div class="pledge-inner-tabs">
           <button class="pledge-inner-tab active" id="pledge-tab-income" onclick="switchPledgeTab('income')">Income To Pledge</button>
@@ -1158,6 +1316,7 @@
 
     <!-- Resale Timeline Calculator -->
     <div class="calc-panel" id="panel-resale">
+      <div class="calc-panel-header"></div>
       <div class="calc-card">
         <div class="calc-grid">
           <div class="calc-field">
@@ -1217,6 +1376,7 @@
 
     <!-- Rental Stamp Duty Calculator -->
     <div class="calc-panel" id="panel-rsd">
+      <div class="calc-panel-header"></div>
       <div class="calc-card dark">
         <div class="calc-grid">
           <div class="calc-field">
@@ -1247,6 +1407,7 @@
 
     <!-- Term Loan Calculator -->
     <div class="calc-panel" id="panel-term">
+      <div class="calc-panel-header"></div>
       <div class="calc-card">
         <div class="calc-grid">
           <div class="calc-field">
@@ -1289,6 +1450,7 @@
 
     <!-- Decouple Calculator -->
     <div class="calc-panel" id="panel-decouple">
+      <div class="calc-panel-header"></div>
       <div class="calc-card dark">
         <div class="calc-grid">
           <div class="calc-field">
@@ -1358,6 +1520,7 @@
 
     <!-- Affordability Calculator -->
     <div class="calc-panel" id="panel-affordability">
+      <div class="calc-panel-header"></div>
       <div class="calc-card">
         <div class="calc-grid">
           <div class="calc-field">
@@ -1419,6 +1582,7 @@
 
     <!-- Interest Savings Calculator -->
     <div class="calc-panel" id="panel-savings">
+      <div class="calc-panel-header"></div>
       <div class="calc-card dark">
         <div class="calc-grid">
           <div class="calc-field">
@@ -1473,6 +1637,7 @@
 
     <!-- Property Tax Calculator -->
     <div class="calc-panel" id="panel-tax">
+      <div class="calc-panel-header"></div>
       <div class="calc-card">
         <div class="calc-grid">
           <div class="calc-field">
@@ -1504,6 +1669,7 @@
 
     <!-- TDSR Stress Test Calculator -->
     <div class="calc-panel" id="panel-tdsr">
+      <div class="calc-panel-header"></div>
       <div class="calc-card dark">
         <div class="calc-grid">
           <div class="calc-field">
@@ -1571,10 +1737,10 @@
 <section class="section results-section">
   <div class="container text-center" style="max-width: 640px;">
     <div class="label reveal">Next Step</div>
-    <h2 class="headline-md reveal">Numbers Checked. What's the Move?</h2>
-    <p class="body-lg reveal" style="color: var(--text-on-dark-muted); margin-bottom: var(--space-8);">Talk to an agent who can turn these figures into a plan — whether you're buying, selling, or holding.</p>
+    <h2 class="headline-md reveal">Numbers done. Talk to an advisor.</h2>
+    <p class="body-lg reveal" style="color: var(--text-on-dark-muted); margin-bottom: var(--space-8);">Our team can turn these estimates into a clear plan — whether you are buying, selling, refinancing, or investing.</p>
     <div class="reveal" style="display:flex;gap:var(--space-4);justify-content:center;flex-wrap:wrap;">
-      <a href="/contact.html" class="btn btn-primary">Speak to an Agent</a>
+      <a href="/contact.html" class="btn btn-primary">Speak with an Advisor</a>
       <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27ve%20been%20using%20your%20calculators%20and%20have%20some%20questions." class="btn btn-outline-light" target="_blank" rel="noopener">WhatsApp Us</a>
     </div>
   </div>
@@ -1631,38 +1797,93 @@
 <script src="js/calculators-extra.js"></script>
 <script>
 /* ========== Tab Switching ========== */
-const tabs = document.querySelectorAll('.calc-tab');
-const panels = document.querySelectorAll('.calc-panel');
-const tabDesc = document.getElementById('calcTabDesc');
-const tabDescriptions = {
-  mortgage: 'Estimate your monthly home loan repayment and total interest.',
-  bsd: "Buyer\u2019s Stamp Duty (BSD) is a tax paid when you buy any property in Singapore.",
-  absd: "Additional Buyer\u2019s Stamp Duty (ABSD) applies on top of BSD based on your residency and property count.",
-  ssd: "Seller\u2019s Stamp Duty (SSD) applies if you sell a residential property within 3 years of purchase.",
-  yield: 'Estimate gross and net rental yield for an investment property.',
-  renovation: 'Get an indicative renovation budget based on property size, scope, and finish quality.',
-  progressive: 'See cashflow timeline and instalments for a new launch under construction.',
-  pledge: 'Check TDSR/MSR affordability and how much assets you may need to pledge.',
-  resale: 'Build a cashflow timeline for a resale private property purchase.',
-  rsd: 'Calculate rental stamp duty for a tenancy agreement in Singapore.',
-  term: 'Estimate monthly instalments for a term loan or equity term loan.',
-  decouple: 'Estimate the cost of transferring a property share to decouple ownership.',
-  affordability: 'Find the maximum property price you can afford under TDSR / MSR.',
-  savings: 'Compare interest savings between current and refinanced loan packages.',
-  tax: 'Estimate annual property tax based on Annual Value and occupancy type.',
-  tdsr: 'Stress-test a loan application against MAS TDSR / MSR limits.'
+const calculatorData = {
+  'buying': [
+    { id: 'bsd', label: 'Buyer\'s Stamp Duty', description: 'Tax on every property purchase in Singapore, tiered by price.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"16\" y1=\"13\" x2=\"8\" y2=\"13\"/><line x1=\"16\" y1=\"17\" x2=\"8\" y2=\"17\"/></svg>' },
+    { id: 'absd', label: 'Additional Buyer\'s Stamp Duty', description: 'Extra duty based on your residency and property count.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><path d=\"M9 13h.01\"/><path d=\"M15 13h.01\"/><path d=\"M9 17h6\"/></svg>' },
+    { id: 'ssd', label: 'Seller\'s Stamp Duty', description: 'Tax if you sell a residential property within 3 years.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>' },
+    { id: 'resale', label: 'Resale Timeline', description: 'Cashflow timeline for a resale private property purchase.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\" ry=\"2\"/><line x1=\"16\" y1=\"2\" x2=\"16\" y2=\"6\"/><line x1=\"8\" y1=\"2\" x2=\"8\" y2=\"6\"/><line x1=\"3\" y1=\"10\" x2=\"21\" y2=\"10\"/></svg>' },
+  ],
+  'financing': [
+    { id: 'mortgage', label: 'Mortgage', description: 'Monthly repayment and total interest for a home loan.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>' },
+    { id: 'term', label: 'Term Loan', description: 'Estimate instalments for a term loan or equity term loan.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><line x1=\"2\" y1=\"10\" x2=\"22\" y2=\"10\"/></svg>' },
+    { id: 'affordability', label: 'Affordability', description: 'Maximum property price you can afford under TDSR / MSR.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 1v22\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>' },
+    { id: 'tdsr', label: 'TDSR Stress Test', description: 'Stress-test a loan against MAS TDSR / MSR limits.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"M9 12l2 2 4-4\"/></svg>' },
+    { id: 'progressive', label: 'Progressive Payment', description: 'Cashflow schedule for a new launch under construction.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\" ry=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/></svg>' },
+    { id: 'savings', label: 'Interest Savings', description: 'Compare interest savings when refinancing your loan.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2v20\"/><path d=\"M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6\"/></svg>' },
+    { id: 'pledge', label: 'TDSR / Pledge', description: 'Check affordability and assets you may need to pledge.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/></svg>' },
+  ],
+  'rental': [
+    { id: 'yield', label: 'Rental Yield', description: 'Gross and net rental yield for an investment property.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"23 6 13.5 15.5 8.5 10.5 1 18\"/><polyline points=\"17 6 23 6 23 12\"/></svg>' },
+    { id: 'tax', label: 'Property Tax', description: 'Annual property tax based on Annual Value and occupancy.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><polyline points=\"14 2 14 8 20 8\"/><line x1=\"9\" y1=\"13\" x2=\"15\" y2=\"13\"/><line x1=\"9\" y1=\"17\" x2=\"15\" y2=\"17\"/></svg>' },
+    { id: 'renovation', label: 'Renovation', description: 'Indicative budget based on size, scope, and finish quality.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 19l7-7 3 3-7 7-3-3z\"/><path d=\"M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z\"/><path d=\"M2 2l7.586 7.586\"/><circle cx=\"11\" cy=\"11\" r=\"2\"/></svg>' },
+    { id: 'rsd', label: 'Rental Stamp Duty', description: 'Stamp duty payable on a tenancy agreement.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>' },
+    { id: 'decouple', label: 'Decouple', description: 'Cost estimate to transfer a share and free up a property count.', icon: '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3L4 7l4 4\"/><path d=\"M16 3l4 4-4 4\"/><line x1=\"12\" y1=\"21\" x2=\"12\" y2=\"9\"/><path d=\"M12 9l-4 4\"/><path d=\"M12 9l4 4\"/></svg>' },
+  ],
 };
 
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    const calc = tab.dataset.calc;
-    tabs.forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-    panels.forEach(p => p.classList.remove('active'));
-    document.getElementById('panel-' + calc).classList.add('active');
-    if (tabDesc) tabDesc.textContent = tabDescriptions[calc] || '';
-    autoCalculate(calc);
+const categoryLabels = {
+  'buying': 'Buying Costs',
+  'financing': 'Financing',
+  'rental': 'Rental & Ownership',
+};
+
+
+const categoryTabs = document.querySelectorAll('.calc-category-tab');
+const calcPillsContainer = document.getElementById('calcPills');
+const panels = document.querySelectorAll('.calc-panel');
+const tabDesc = document.getElementById('calcTabDesc');
+
+function getAllCalculators() {
+  return Object.values(calculatorData).flat();
+}
+
+function renderPills(category) {
+  calcPillsContainer.innerHTML = '';
+  const items = calculatorData[category] || [];
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'calc-pill';
+    btn.dataset.calc = item.id;
+    btn.innerHTML = '<span class="calc-pill-icon">' + item.icon + '</span><span>' + item.label + '</span>';
+    btn.addEventListener('click', () => selectCalculator(item.id));
+    calcPillsContainer.appendChild(btn);
   });
+}
+
+function populatePanelHeaders() {
+  panels.forEach(panel => {
+    const calc = panel.id.replace('panel-', '');
+    const data = getAllCalculators().find(c => c.id === calc);
+    if (data) {
+      const header = panel.querySelector('.calc-panel-header');
+      if (header) {
+        header.innerHTML = '<div class="calc-panel-header-icon">' + data.icon + '</div><h2>' + data.label + '</h2><p>' + data.description + '</p>';
+      }
+    }
+  });
+}
+
+function selectCalculator(calc) {
+  document.querySelectorAll('.calc-pill').forEach(p => p.classList.toggle('active', p.dataset.calc === calc));
+  panels.forEach(p => p.classList.remove('active'));
+  const activePanel = document.getElementById('panel-' + calc);
+  if (activePanel) activePanel.classList.add('active');
+  const data = getAllCalculators().find(c => c.id === calc);
+  if (tabDesc && data) tabDesc.textContent = data.description;
+  autoCalculate(calc);
+  window.scrollTo({ top: calcPillsContainer.offsetTop - 140, behavior: 'smooth' });
+}
+
+function selectCategory(category) {
+  categoryTabs.forEach(t => t.classList.toggle('active', t.dataset.category === category));
+  renderPills(category);
+  const first = calculatorData[category][0];
+  if (first) selectCalculator(first.id);
+}
+
+categoryTabs.forEach(tab => {
+  tab.addEventListener('click', () => selectCategory(tab.dataset.category));
 });
 
 function autoCalculate(calc) {
@@ -2222,8 +2443,9 @@ function calculatePledgeShortfall() {
   document.getElementById('pledge-shortfall-summary').style.display = 'block';
 }
 
-// Initial calculation for default tab
-calculateMortgage();
+// Initialise UI after all calculator functions are defined.
+populatePanelHeaders();
+selectCategory('buying');
 
 /* ========== Scroll Reveal ========== */
 const reveals = document.querySelectorAll('.reveal');
