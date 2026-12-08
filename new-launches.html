@@ -925,7 +925,13 @@
       display: flex;
       gap: 0.65rem;
       flex-wrap: wrap;
-      margin-top: 1.5rem;
+      margin-top: 1rem;
+      position: sticky;
+      bottom: 0;
+      background: #fff;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      z-index: 5;
     }
     .modal-cta .project-btn {
       padding: 0.75rem 1.15rem;
@@ -1014,7 +1020,7 @@
   <div class="filter-inner">
     <div class="filter-search">
       <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" id="searchInput" placeholder="Search project, district, or location...">
+      <input type="text" id="searchInput" placeholder="Search project or district...">
     </div>
     <select class="filter-select" id="districtFilter">
       <option value="">All Districts</option>
