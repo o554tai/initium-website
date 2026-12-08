@@ -201,7 +201,7 @@ def _is_duplicate_submission(submission: dict) -> bool:
     for sub in _load_submissions():
         if (sub.get("email") or "").lower().strip() != email:
             continue
-        if (sub.get("project") or "").strip() or "General" != project:
+        if ((sub.get("project") or "").strip() or "General") != project:
             continue
         try:
             ts = sub.get("timestamp", "")
