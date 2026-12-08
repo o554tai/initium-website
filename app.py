@@ -13,6 +13,7 @@ Or with gunicorn:
 
 import os
 import sys
+import re
 import json
 import uuid
 import threading
@@ -23,6 +24,8 @@ import urllib.parse
 import urllib.error
 from datetime import datetime
 from pathlib import Path
+
+import dns.resolver
 
 BASE_DIR = Path(__file__).parent
 
@@ -219,6 +222,78 @@ def _should_suppress_notification(submission: dict) -> bool:
     return _is_test_submission(
         submission.get("email"), submission.get("name")
     ) or _is_duplicate_submission(submission)
+
+
+# Lead validation & rate limiting
+_RATE_LIMITS: dict[str, list[float]] = {}
+RATE_LIMIT_MAX = 5
+RATE_LIMIT_WINDOW_SECONDS = 3600
+_EMAIL_RE = re.compile(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$")
+
+
+def _get_client_ip() -> str:
+    forwarded = request.headers.get("X-Forwarded-For", "")
+    if forwarded:
+        return forwarded.split(",")[0].strip()
+    return request.remote_addr or "unknown"
+
+
+def _check_rate_limit(ip: str) -> bool:
+    now = time.time()
+    timestamps = _RATE_LIMITS.get(ip, [])
+    timestamps = [t for t in timestamps if now - t < RATE_LIMIT_WINDOW_SECONDS]
+    _RATE_LIMITS[ip] = timestamps
+    if len(timestamps) >= RATE_LIMIT_MAX:
+        return False
+    timestamps.append(now)
+    return True
+
+
+def _validate_email(email: str) -> tuple[bool, str]:
+    email = (email or "").strip().lower()
+    if not email:
+        return False, "Email is required."
+    if not _EMAIL_RE.match(email):
+        return False, "Please enter a valid email address."
+    domain = email.split("@")[1]
+    try:
+        answers = dns.resolver.resolve(domain, "MX", lifetime=5)
+        if not answers:
+            return False, "That email domain does not accept mail."
+    except dns.resolver.NoAnswer:
+        # Some domains only have A/AAAA records; accept if domain resolves.
+        try:
+            dns.resolver.resolve(domain, "A", lifetime=5)
+        except Exception:
+            return False, "That email domain does not exist."
+    except Exception:
+        return False, "That email domain does not exist or cannot be reached."
+    return True, ""
+
+
+def _validate_mobile(mobile: str) -> tuple[bool, str]:
+    digits = re.sub(r"\D", "", mobile or "")
+    # Accept +65 8-digit or local 8-digit Singapore mobile
+    if digits.startswith("65") and len(digits) == 10:
+        digits = digits[2:]
+    if len(digits) != 8:
+        return False, "Please enter a valid 8-digit Singapore mobile number."
+    if digits[0] not in ("8", "9"):
+        return False, "Singapore mobile numbers must start with 8 or 9."
+    return True, "+65 " + digits[:4] + " " + digits[4:]
+
+
+def _validate_lead(name: str, email: str, mobile: str) -> tuple[bool, str, dict]:
+    name = (name or "").strip()
+    if len(name) < 2:
+        return False, "Please enter your full name.", {}
+    ok, msg = _validate_email(email)
+    if not ok:
+        return False, msg, {}
+    ok, mobile_norm = _validate_mobile(mobile)
+    if not ok:
+        return False, mobile_norm, {}
+    return True, "", {"name": name, "email": email.lower(), "mobile": mobile_norm}
 
 
 _load_jobs()
@@ -1573,6 +1648,20 @@ def contact_submit():
         "source": request.headers.get("Origin", "unknown"),
     }
     
+    # Validation & rate limiting
+    ip = _get_client_ip()
+    if not _check_rate_limit(ip):
+        return jsonify({"error": "Too many submissions. Please try again later."}), 429
+
+    ok, msg, cleaned = _validate_lead(
+        submission["name"], submission["email"], submission["mobile"]
+    )
+    if not ok:
+        return jsonify({"error": msg}), 400
+    submission["name"] = cleaned["name"]
+    submission["email"] = cleaned["email"]
+    submission["mobile"] = cleaned["mobile"]
+
     if _should_suppress_notification(submission):
         return jsonify({
             "success": True,
@@ -1630,6 +1719,18 @@ def lead_capture():
         "ip": request.headers.get("X-Forwarded-For", request.remote_addr),
         "user_agent": request.headers.get("User-Agent", ""),
     }
+
+    # Validation & rate limiting
+    ip = _get_client_ip()
+    if not _check_rate_limit(ip):
+        return jsonify({"error": "Too many submissions. Please try again later."}), 429
+
+    ok, msg, cleaned = _validate_lead(lead["name"], lead["email"], lead["phone"])
+    if not ok:
+        return jsonify({"error": msg}), 400
+    lead["name"] = cleaned["name"]
+    lead["email"] = cleaned["email"]
+    lead["phone"] = cleaned["mobile"]
 
     leads = db.load_leads()
     leads.insert(0, lead)
