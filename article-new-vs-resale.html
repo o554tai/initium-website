@@ -462,6 +462,7 @@
   }
 </style>
   <link rel="stylesheet" href="css/apple-shared.css">
+<link rel="stylesheet" href="css/premium-content.css">
   <link rel="stylesheet" href="css/apple-articles.css">
   <script type="application/ld+json">
   {
@@ -529,20 +530,24 @@
 
 <div class="progress-bar" id="progressBar"></div>
 
-<nav id="navbar">
-  <a href="/index.html" class="nav-logo">
-    <img src="logo-nav-crop.png" alt="INITIUM" height="48" style="background:transparent;" decoding="async" loading="lazy">
-  </a>
-  <ul class="nav-links">
-    <li><a href="/index.html">Home</a></li>
-    <li><a href="/new-launches.html">New Launches</a></li>
-    <li><a href="/services.html">Services</a></li>
-    <li><a href="/calculators.html">Calculators</a></li>
-    <li><a href="/school-finder.html">School Finder</a></li>
-    <li><a href="/about.html">About</a></li>
-    <li><a href="/team.html">Team</a></li>
-    <li><a href="/contact.html">Contact</a></li>
-  </ul>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/index.html" class="nav-logo">INITI<span>U</span>M</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="/index.html" class="nav-link" data-page="index">Home</a>
+      <a href="/new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
+      <a href="/services.html" class="nav-link" data-page="services">Services</a>
+      <a href="/calculators.html" class="nav-link" data-page="calculators">Calculators</a>
+      <a href="/school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
+      <a href="/about.html" class="nav-link" data-page="about">About</a>
+      <a href="/team.html" class="nav-link" data-page="team">Team</a>
+      <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+      <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20an%20advisor." class="nav-cta" target="_blank" rel="noopener">Enquire</a>
+    </div>
+  </div>
 </nav>
 
 <div class="article-hero">
@@ -617,8 +622,8 @@
     </ul>
   </div>
 <div class="article-cta">
-  <h3>Still Undecided?</h3>
-  <p>Talk to an INITIUM agent. We will run the numbers on both options and show you what makes sense for your situation.</p>
+  <h3>Still comparing?</h3>
+  <p>We will run the real numbers on new launch and resale options for your budget, timeline, and exit plan.</p>
   <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27m%20comparing%20new%20launch%20vs%20resale%20and%20I%20need%20advice.">Chat on WhatsApp</a>
 </div>
 
@@ -673,6 +678,18 @@
 </section>
 
 <!-- Footer -->
+<section class="premium-section alt">
+  <div class="premium-container wide">
+    <div class="premium-cta-bar">
+      <h3>Let's Begin.</h3>
+      <p>Whether you are buying, selling, or investing, an INITIUM advisor will reply with clear next steps.</p>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+        <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20an%20advisor." class="premium-btn premium-btn-primary" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a href="/contact.html" class="premium-btn premium-btn-light">Send an Enquiry</a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div>
@@ -726,7 +743,7 @@
     var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     var scrolled = (winScroll / height) * 100;
     document.getElementById('progressBar').style.width = scrolled + '%';
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('nav')?.classList.toggle('scrolled', window.scrollY > 40);
   });
 
   // TOC active state

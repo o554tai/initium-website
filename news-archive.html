@@ -380,33 +380,39 @@
   }
 </style>
   <link rel="stylesheet" href="css/apple-shared.css">
+<link rel="stylesheet" href="css/premium-content.css">
   <link rel="stylesheet" href="css/apple-articles.css">
 </head>
 <body>
 
-<nav id="navbar">
-  <a href="/index.html" class="nav-logo">
-    <img src="logo-nav-crop.png" alt="INITIUM" height="56" style="background:transparent;" decoding="async" loading="lazy">
-  </a>
-  <ul class="nav-links">
-    <li><a href="/index.html">Home</a></li>
-    <li><a href="/new-launches.html">New Launches</a></li>
-    <li><a href="/services.html">Services</a></li>
-    <li><a href="/calculators.html">Calculators</a></li>
-    <li><a href="/school-finder.html">School Finder</a></li>
-    <li><a href="/about.html">About</a></li>
-    <li><a href="/team.html">Team</a></li>
-    <li><a href="/contact.html">Contact</a></li>
-  </ul>
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="/index.html" class="nav-logo">INITI<span>U</span>M</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="/index.html" class="nav-link" data-page="index">Home</a>
+      <a href="/new-launches.html" class="nav-link" data-page="new-launches">New Launches</a>
+      <a href="/services.html" class="nav-link" data-page="services">Services</a>
+      <a href="/calculators.html" class="nav-link" data-page="calculators">Calculators</a>
+      <a href="/school-finder.html" class="nav-link" data-page="school-finder">School Finder</a>
+      <a href="/about.html" class="nav-link" data-page="about">About</a>
+      <a href="/team.html" class="nav-link" data-page="team">Team</a>
+      <a href="/contact.html" class="nav-link" data-page="contact">Contact</a>
+      <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20an%20advisor." class="nav-cta" target="_blank" rel="noopener">Enquire</a>
+    </div>
+  </div>
 </nav>
 
-<div class="page-hero">
-  <div class="page-hero-label">Market Watch</div>
-  <h1 class="page-hero-title">Property News Archive</h1>
-  <p class="page-hero-sub">Past headlines from The Straits Times, CNA, and EdgeProp.</p>
-  <a href="/the-post.html" class="archive-link">&larr; Back to Pulse</a>
-</div>
-
+<header class="premium-hero" style="min-height:38vh;padding-top:12vh;">
+  <div class="premium-hero__content">
+    <span class="premium-hero__label">Market Watch</span>
+    <h1 class="premium-hero__title">Property News Archive</h1>
+    <p class="premium-hero__subtitle">Headlines and market signals from the sources that matter. Filtered for Singapore property.</p>
+    <a href="/the-post.html" style="display:inline-block;margin-top:1rem;color:#50C878;font-weight:600;text-decoration:none;border-bottom:1px solid #50C878;">&larr; Back to Pulse</a>
+  </div>
+</header>
 <section style="background:#fff;">
   <div class="section-inner">
     <div class="section-header">
@@ -862,6 +868,18 @@
 </section>
 
 <!-- Footer -->
+<section class="premium-section alt">
+  <div class="premium-container wide">
+    <div class="premium-cta-bar">
+      <h3>Let's Begin.</h3>
+      <p>Whether you are buying, selling, or investing, an INITIUM advisor will reply with clear next steps.</p>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+        <a href="https://wa.me/6596452234?text=Hi%20INITIUM%2C%20I%27d%20like%20to%20speak%20to%20an%20advisor." class="premium-btn premium-btn-primary" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a href="/contact.html" class="premium-btn premium-btn-light">Send an Enquiry</a>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div>
@@ -911,7 +929,7 @@
 <script>
   // Nav scroll effect
   window.addEventListener('scroll', function() {
-    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('nav')?.classList.toggle('scrolled', window.scrollY > 40);
   });
 
   // Archive search
