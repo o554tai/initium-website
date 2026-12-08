@@ -100,15 +100,91 @@
 
   .app { display: flex; flex-direction: column; height: 100vh; }
 </style>
+
+<style>
+  /* INITIUM minimal header/footer for internal/tool pages */
+  .initium-mini-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 10000;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .initium-mini-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+  .initium-mini-header .logo svg {
+    width: 28px; height: 28px; border-radius: 7px; display: block;
+  }
+  .initium-mini-header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .initium-mini-header nav a {
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .initium-mini-header nav a:hover { color: #50C878; }
+  .initium-mini-header-spacer { height: 56px; flex-shrink: 0; }
+  .initium-mini-footer {
+    background: #0a0a0a;
+    color: #6b7280;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 24px;
+    font-size: 12px;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    flex-shrink: 0;
+  }
+  .initium-mini-footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .initium-mini-footer a {
+    color: #9ca3af;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .initium-mini-footer a:hover { color: #50C878; }
+  .initium-mini-footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 480px) {
+    .initium-mini-header { padding: 0 16px; }
+    .initium-mini-header nav a { font-size: 12px; }
+    .initium-mini-footer-inner { flex-direction: column; text-align: center; }
+  }
+</style>
 </head>
 <body>
 <h1 style="position:absolute;left:-9999px;">Video Editor — INITIUM</h1>
 <div class="app">
   <div class="topbar">
-    <a class="back" href="/agent-hub.html">&#x2190; Agent Hub</a>
+    <a class="back" href="/">&#x2190; Back to site</a>
     <div class="brand">
       <svg viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="20" fill="#50C878"/><path d="M30 70V30h8v32h24V30h8v40H30z" fill="#000"/></svg>
-      OpenCut
+      INITIUM
       <span class="badge">Beta</span>
     </div>
     <div style="width:70px;"></div>
@@ -120,6 +196,16 @@
       <a class="btn" href="https://opencut.app" target="_blank" rel="noopener">Open OpenCut &rarr;</a>
     </div>
   </div>
+<footer class="initium-mini-footer">
+  <div class="initium-mini-footer-inner">
+    <span>&copy; 2026 INITIUM. Internal use only.</span>
+    <div class="initium-mini-footer-links">
+      <a href="/">Home</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/terms-of-service.html">Terms</a>
+    </div>
+  </div>
+</footer>
 </div>
 
 <script>
