@@ -46,14 +46,14 @@
     /* Hero — compact so cards appear above the fold */
     .page-hero {
       position: relative;
-      height: 240px;
-      min-height: 240px;
+      height: 180px;
+      min-height: 180px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
       text-align: center;
-      padding: 2.5rem 6vw 2rem;
+      padding: 2rem 6vw 1.5rem;
       overflow: hidden;
     }
     .page-hero .hero-video-bg {
@@ -198,9 +198,9 @@
       color: var(--accent-dark);
     }
     .filter-pill.active {
-      background: var(--accent);
-      color: #000;
-      border-color: var(--accent);
+      background: #1d1d1f;
+      color: #fff;
+      border-color: #1d1d1f;
     }
     .filter-count {
       font-size: 0.8rem;
@@ -1020,7 +1020,7 @@
   <div class="filter-inner">
     <div class="filter-search">
       <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" id="searchInput" placeholder="Find projects...">
+      <input type="text" id="searchInput" placeholder="Search project, district, or developer">
     </div>
     <select class="filter-select" id="districtFilter">
       <option value="">All Districts</option>
@@ -1100,7 +1100,6 @@
 <!-- Projects Grid -->
 <section class="projects-section">
   <div class="section-header">
-    <div class="section-label">New Launches</div>
     <h2>Featured Developments</h2>
   </div>
   <div class="projects-grid" id="projectsGrid"></div>

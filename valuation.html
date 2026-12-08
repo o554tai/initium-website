@@ -49,13 +49,13 @@
     /* Hero — light, photography-led */
     .page-hero {
       position: relative;
-      min-height: 68vh;
+      min-height: 42vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-end;
       text-align: center;
-      padding: 14vh 6vw 10vh;
+      padding: 10vh 6vw 3vh;
       overflow: hidden;
       background: var(--surface);
     }
@@ -493,6 +493,34 @@
       color: #4a4a4a;
     }
 
+    .advisor-trust {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      max-width: 520px;
+      margin: 0 auto 1.5rem;
+      padding: 0.75rem 1rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: left;
+    }
+    .advisor-trust__photo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .advisor-trust__text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      font-size: 0.85rem;
+      color: #4a4a4a;
+    }
+    .advisor-trust__text strong { color: var(--apple-ink); font-weight: 600; }
+
     .trust-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -620,6 +648,14 @@
     <div class="advisory-bar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       <p>This tool produces an <strong>indicative estimate</strong>, not a guaranteed sale or rental price. Final pricing depends on condition, floor, facing, timing, and negotiation. For a formal appraisal, speak with one of our advisors.</p>
+    </div>
+
+    <div class="advisor-trust">
+      <img src="assets/images/tasso-chan.jpg" alt="Tasso Chan" class="advisor-trust__photo">
+      <div class="advisor-trust__text">
+        <strong>Reviewed by INITIUM advisors</strong>
+        <span>Your enquiry goes to a licensed SRI advisor, not a call centre. No spam.</span>
+      </div>
     </div>
 
     <div class="search-wrap">
