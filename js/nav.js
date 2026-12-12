@@ -14,6 +14,23 @@
     if (link.dataset.page === currentPage) link.classList.add('active');
   });
 
+  // Inject Sunlight nav link on older pages that were generated before the tool existed.
+  const navLinks = document.getElementById('navLinks');
+  if (navLinks && !navLinks.querySelector('[data-page="sunlight-model"]')) {
+    const calculatorsLink = navLinks.querySelector('[data-page="calculators"]');
+    const sunlightLink = document.createElement('a');
+    sunlightLink.href = '/sunlight-model.html';
+    sunlightLink.className = 'nav-link';
+    sunlightLink.dataset.page = 'sunlight-model';
+    sunlightLink.textContent = 'Sunlight';
+    if (calculatorsLink && calculatorsLink.nextSibling) {
+      navLinks.insertBefore(sunlightLink, calculatorsLink.nextSibling);
+    } else if (calculatorsLink) {
+      navLinks.appendChild(sunlightLink);
+    }
+    if (currentPage === 'sunlight-model') sunlightLink.classList.add('active');
+  }
+
   let lastScroll = 0;
   window.addEventListener('scroll', () => {
     const y = window.scrollY;
