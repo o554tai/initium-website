@@ -194,7 +194,7 @@ def _save_json_fallback(table, rows, conflict_key):
     logger.info("saved %d rows to %s", len(by_key), path)
 
 
-def upsert_rows(table, rows, conflict_key):
+def upsert_rows(table, rows, conflict_key, batch_size=500):
     """Upsert rows via Supabase REST on_conflict. Falls back to local JSON."""
     if not rows:
         return
@@ -203,11 +203,15 @@ def upsert_rows(table, rows, conflict_key):
         headers = dict(db.HEADERS)
         headers["Prefer"] = "resolution=merge-duplicates,return=representation"
         try:
-            r = requests.post(url, headers=headers, json=rows, timeout=60)
-            r.raise_for_status()
-            logger.info("upserted %d rows into %s", len(r.json()), table)
+            total_upserted = 0
+            for i in range(0, len(rows), batch_size):
+                batch = rows[i:i + batch_size]
+                r = requests.post(url, headers=headers, json=batch, timeout=120)
+                r.raise_for_status()
+                total_upserted += len(r.json())
+                logger.info("upserted %d/%d rows into %s", total_upserted, len(rows), table)
             return
-        except requests.exceptions.HTTPError as e:
+        except requests.exceptions.RequestException as e:
             logger.warning("Supabase upsert failed for %s: %s. Using JSON fallback.", table, e)
     _save_json_fallback(table, rows, conflict_key)
 
