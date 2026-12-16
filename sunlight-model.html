@@ -199,6 +199,55 @@
   </div>
 </section>
 
+<section class="tool-section" style="background:#fff;">
+  <div class="container">
+    <h2 class="headline-sm" style="text-align:center; margin-bottom:var(--space-4);">3D unit sunlight simulator</h2>
+    <p style="text-align:center; color:var(--text-secondary); max-width:640px; margin:0 auto var(--space-8);">Pick a stack and floor, then drag the time slider to see when direct sunlight hits that unit.</p>
+
+    <div class="tool-grid" style="grid-template-columns: 280px 1fr;">
+      <aside class="panel">
+        <h2>Building &amp; unit</h2>
+        <div class="field">
+          <label for="stackInput">Stack (facing)</label>
+          <select id="stackInput">
+            <option value="N">North</option>
+            <option value="NE">Northeast</option>
+            <option value="E" selected>East</option>
+            <option value="SE">Southeast</option>
+            <option value="S">South</option>
+            <option value="SW">Southwest</option>
+            <option value="W">West</option>
+            <option value="NW">Northwest</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="floorInput">Floor</label>
+          <input type="number" id="floorInput" min="1" max="40" value="10">
+        </div>
+        <div class="field">
+          <label for="buildingRotation">Building rotation (°)</label>
+          <input type="number" id="buildingRotation" value="0" step="5">
+        </div>
+        <div class="field">
+          <label for="timeSlider">Time of day</label>
+          <input type="range" id="timeSlider" min="6" max="20" step="0.05" value="9" style="width:100%;">
+          <div class="hint" id="timeDisplay">09:00</div>
+        </div>
+        <div class="field">
+          <button class="btn" id="playBtn">Play animation</button>
+        </div>
+        <div class="verdict" id="unitVerdict" style="display:block; margin-top:var(--space-4);">
+          <h3>Unit status</h3>
+          <p id="unitStatusText">Select a stack and floor, then drag the time slider.</p>
+        </div>
+      </aside>
+      <div class="panel" style="padding:0; overflow:hidden; min-height:520px;">
+        <div id="threeContainer" style="width:100%; height:520px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="cta-section">
   <h2 class="headline-sm">Want a unit-by-unit sunlight report?</h2>
   <p>We can model sun exposure for specific stacks and floors in any new launch. Useful when you are deciding between units.</p>
@@ -254,6 +303,8 @@
 
 <script src="js/nav.js"></script>
 <script src="/js/tracking.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (function() {
   const ORIENTATIONS = {
@@ -279,8 +330,6 @@
   }
 
   function toCompassAzimuth(rad) {
-    // SunCalc azimuth is measured from south, increasing to west.
-    // Convert to compass bearing: 0° = North, clockwise.
     return (rad * 180 / Math.PI + 180) % 360;
   }
 
@@ -289,7 +338,7 @@
     const positions = [];
     const start = new Date(times.sunrise);
     const end = new Date(times.sunset);
-    const step = 10; // minutes
+    const step = 10;
     for (let t = new Date(start); t <= end; t = new Date(t.getTime() + step*60000)) {
       const pos = SunCalc.getPosition(t, lat, lng);
       positions.push({ t, azimuth: toCompassAzimuth(pos.azimuth), altitude: pos.altitude * 180 / Math.PI });
@@ -450,6 +499,295 @@
   ['latInput','lngInput','dateInput','orientationInput'].forEach(id => document.getElementById(id).addEventListener('change', analyse));
 
   analyse();
+})();
+</script>
+
+<script>
+(function() {
+  const ORIENTATIONS_3D = { N:0, NE:45, E:90, SE:135, S:180, SW:225, W:270, NW:315 };
+  const FACE_NAMES = ['N','E','S','W'];
+  const FACE_NORMALS = [new THREE.Vector3(0,0,1), new THREE.Vector3(1,0,0), new THREE.Vector3(0,0,-1), new THREE.Vector3(-1,0,0)];
+
+  function toCompassAzimuth(rad) {
+    return (rad * 180 / Math.PI + 180) % 360;
+  }
+
+  function getSunDir(lat, lng, date) {
+    const pos = SunCalc.getPosition(date, lat, lng);
+    const az = toCompassAzimuth(pos.azimuth) * Math.PI / 180;
+    const alt = pos.altitude;
+    if (alt <= 0) return null;
+    return new THREE.Vector3(Math.sin(az) * Math.cos(alt), Math.sin(alt), Math.cos(az) * Math.cos(alt)).normalize();
+  }
+
+  let scene, camera, renderer, controls, building, sunLight, sunSphere, unitHighlight, shadowPlane;
+  let animFrame, playing = false;
+
+  function init3D() {
+    const container = document.getElementById('threeContainer');
+    if (!container || typeof THREE === 'undefined') return;
+
+    // In headless or off-screen render contexts the container may report 0 size.
+    const rect = container.getBoundingClientRect();
+    const w = rect.width || container.clientWidth || container.offsetWidth || 600;
+    const h = rect.height || container.clientHeight || container.offsetHeight || 520;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf7f8f5);
+    scene.fog = new THREE.Fog(0xf7f8f5, 60, 180);
+
+    camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 500);
+    camera.position.set(50, 45, 55);
+
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(w, h);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 12, 0);
+
+    // Ground
+    const groundGeo = new THREE.PlaneGeometry(200, 200);
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0xe8ebe5, roughness: 1 });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Grid
+    const grid = new THREE.GridHelper(200, 40, 0xccd1cc, 0xe0e4e0);
+    scene.add(grid);
+
+    // Ambient + hemisphere
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x555555, 0.75);
+    scene.add(hemi);
+
+    const ambient = new THREE.AmbientLight(0xffffff, 0.35);
+    scene.add(ambient);
+
+    // Sun light
+    sunLight = new THREE.DirectionalLight(0xfff4e0, 1.1);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.width = 2048;
+    sunLight.shadow.mapSize.height = 2048;
+    sunLight.shadow.camera.near = 0.5;
+    sunLight.shadow.camera.far = 300;
+    sunLight.shadow.camera.left = -60;
+    sunLight.shadow.camera.right = 60;
+    sunLight.shadow.camera.top = 60;
+    sunLight.shadow.camera.bottom = -60;
+    scene.add(sunLight);
+
+    // Sun sphere
+    const sunGeo = new THREE.SphereGeometry(4, 32, 32);
+    const sunMat = new THREE.MeshBasicMaterial({ color: 0xffd54f });
+    sunSphere = new THREE.Mesh(sunGeo, sunMat);
+    scene.add(sunSphere);
+
+    // Sky dome
+    const skyGeo = new THREE.SphereGeometry(250, 32, 32);
+    const skyMat = new THREE.MeshBasicMaterial({ color: 0xdbeafe, side: THREE.BackSide, transparent: true, opacity: 0.4 });
+    const sky = new THREE.Mesh(skyGeo, skyMat);
+    scene.add(sky);
+
+    createBuilding();
+
+    function animate() {
+      animFrame = requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      if (!container.clientWidth || !container.clientHeight) return;
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+  }
+
+  function createBuilding() {
+    if (building) scene.remove(building);
+    building = new THREE.Group();
+
+    const floors = 20;
+    const floorHeight = 3;
+    const width = 18;
+    const depth = 14;
+    const totalHeight = floors * floorHeight;
+
+    const boxGeo = new THREE.BoxGeometry(width, totalHeight, depth);
+    const boxMat = new THREE.MeshStandardMaterial({ color: 0xf2f4f0, roughness: 0.55, metalness: 0.05 });
+    const core = new THREE.Mesh(boxGeo, boxMat);
+    core.position.y = totalHeight / 2;
+    core.castShadow = true;
+    core.receiveShadow = true;
+    building.add(core);
+
+    // Edges
+    const edges = new THREE.EdgesGeometry(boxGeo);
+    const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xb8c2b9 }));
+    line.position.y = totalHeight / 2;
+    building.add(line);
+
+    // Face labels
+    const labelMat = new THREE.SpriteMaterial({ color: 0x6b7b6e });
+    // We skip text sprites to keep dependency-free; compass rose below shows directions.
+
+    // Unit highlight plane (selected unit window)
+    const hlGeo = new THREE.PlaneGeometry(3.5, 2.2);
+    const hlMat = new THREE.MeshBasicMaterial({ color: 0x50C878, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
+    unitHighlight = new THREE.Mesh(hlGeo, hlMat);
+    building.add(unitHighlight);
+
+    scene.add(building);
+    return { floors, floorHeight, width, depth, totalHeight };
+  }
+
+  function updateHighlight() {
+    if (!building) return;
+    const stack = document.getElementById('stackInput').value;
+    const floor = parseInt(document.getElementById('floorInput').value, 10) || 1;
+    const rotation = parseFloat(document.getElementById('buildingRotation').value) || 0;
+
+    const dims = createBuilding(); // rebuild to sync dimensions
+    building.rotation.y = -rotation * Math.PI / 180;
+
+    const orientDeg = ORIENTATIONS_3D[stack] || 0;
+    // Map stack to one of four faces: N/E/S/W based on nearest cardinal.
+    let faceIndex = 0;
+    let minDiff = Infinity;
+    [0, 90, 180, 270].forEach((deg, i) => {
+      let diff = Math.abs(deg - orientDeg);
+      if (diff > 180) diff = 360 - diff;
+      if (diff < minDiff) { minDiff = diff; faceIndex = i; }
+    });
+
+    const floorHeight = dims.floorHeight;
+    const halfH = dims.totalHeight / 2;
+    const y = (floor - 0.5) * floorHeight;
+    const w = dims.width;
+    const d = dims.depth;
+    const offset = 0.05;
+
+    unitHighlight.position.set(0, y, 0);
+    unitHighlight.rotation.set(0, 0, 0);
+
+    if (faceIndex === 0) { // North (+z)
+      unitHighlight.position.z = d / 2 + offset;
+      unitHighlight.rotation.y = 0;
+    } else if (faceIndex === 1) { // East (+x)
+      unitHighlight.position.x = w / 2 + offset;
+      unitHighlight.rotation.y = Math.PI / 2;
+    } else if (faceIndex === 2) { // South (-z)
+      unitHighlight.position.z = -d / 2 - offset;
+      unitHighlight.rotation.y = Math.PI;
+    } else { // West (-x)
+      unitHighlight.position.x = -w / 2 - offset;
+      unitHighlight.rotation.y = -Math.PI / 2;
+    }
+
+    updateSun();
+  }
+
+  function updateSun() {
+    if (!scene) return;
+    const lat = parseFloat(document.getElementById('latInput').value) || 1.3521;
+    const lng = parseFloat(document.getElementById('lngInput').value) || 103.8198;
+    const dateVal = document.getElementById('dateInput').value;
+    const baseDate = dateVal ? new Date(dateVal + 'T00:00:00+08:00') : new Date();
+    const timeVal = parseFloat(document.getElementById('timeSlider').value) || 9;
+    const hours = Math.floor(timeVal);
+    const minutes = Math.round((timeVal - hours) * 60);
+    baseDate.setUTCHours(baseDate.getUTCHours() + hours, minutes, 0, 0);
+
+    document.getElementById('timeDisplay').textContent = `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}`;
+
+    const sunDir = getSunDir(lat, lng, baseDate);
+    if (sunDir) {
+      const distance = 80;
+      sunLight.position.copy(sunDir).multiplyScalar(distance);
+      sunLight.intensity = 1.1;
+      sunSphere.position.copy(sunDir).multiplyScalar(distance * 0.95);
+      sunSphere.visible = true;
+    } else {
+      sunLight.intensity = 0;
+      sunSphere.visible = false;
+    }
+
+    checkUnitIllumination(sunDir);
+  }
+
+  function checkUnitIllumination(sunDir) {
+    const stack = document.getElementById('stackInput').value;
+    const textEl = document.getElementById('unitStatusText');
+    const hlMat = unitHighlight.material;
+    if (!sunDir) {
+      textEl.textContent = 'It is dark outside. The sun has set or not yet risen.';
+      hlMat.color.setHex(0x888888);
+      hlMat.opacity = 0.15;
+      return;
+    }
+    const orientDeg = ORIENTATIONS_3D[stack] || 0;
+    // Face normal in world space (building may be rotated)
+    let faceNormal;
+    let minDiff = Infinity;
+    FACE_NORMALS.forEach((n, i) => {
+      const worldN = n.clone().applyEuler(building.rotation);
+      const deg = (Math.atan2(worldN.x, worldN.z) * 180 / Math.PI + 360) % 360;
+      let diff = Math.abs(deg - orientDeg);
+      if (diff > 180) diff = 360 - diff;
+      if (diff < minDiff) { minDiff = diff; faceNormal = worldN; }
+    });
+    const dot = faceNormal.dot(sunDir);
+    const timeVal = parseFloat(document.getElementById('timeSlider').value);
+    if (dot > 0.15) {
+      textEl.textContent = `Direct sunlight on this ${stack}-facing unit at ${document.getElementById('timeDisplay').textContent}.`;
+      hlMat.color.setHex(0xffd54f);
+      hlMat.opacity = 0.55;
+    } else if (dot > 0) {
+      textEl.textContent = `Partial / glancing light on this ${stack}-facing unit.`;
+      hlMat.color.setHex(0xffe082);
+      hlMat.opacity = 0.35;
+    } else {
+      textEl.textContent = `This ${stack}-facing unit is in shade at ${document.getElementById('timeDisplay').textContent}.`;
+      hlMat.color.setHex(0x50C878);
+      hlMat.opacity = 0.2;
+    }
+  }
+
+  // Animation
+  document.getElementById('playBtn').addEventListener('click', () => {
+    playing = !playing;
+    document.getElementById('playBtn').textContent = playing ? 'Pause' : 'Play animation';
+    if (playing) playLoop();
+  });
+
+  function playLoop() {
+    if (!playing) return;
+    const slider = document.getElementById('timeSlider');
+    let v = parseFloat(slider.value) + 0.02;
+    if (v > 20) v = 6;
+    slider.value = v;
+    updateSun();
+    requestAnimationFrame(playLoop);
+  }
+
+  ['stackInput','floorInput','buildingRotation','timeSlider','dateInput','latInput','lngInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => { if (id === 'timeSlider') updateSun(); else updateHighlight(); });
+  });
+
+  // Init when DOM + scripts ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { init3D(); updateHighlight(); });
+  } else {
+    setTimeout(() => { init3D(); updateHighlight(); }, 100);
+  }
 })();
 </script>
 </body>
